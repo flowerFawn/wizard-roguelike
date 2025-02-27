@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2dtiwos0iym2"]
+
+[ext_resource type="Script" path="res://scripts/projectile_scripts/firebolt.gd" id="1_dmrex"]
+[ext_resource type="Texture2D" uid="uid://27gsadumjga8" path="res://icon.svg" id="1_uk274"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tifkb"]
+radius = 3.0
+
+[node name="Firebolt" type="Area2D"]
+script = ExtResource("1_dmrex")
+
+[node name="Icon" type="Sprite2D" parent="."]
+scale = Vector2(0.0439453, 0.0439453)
+texture = ExtResource("1_uk274")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_tifkb")

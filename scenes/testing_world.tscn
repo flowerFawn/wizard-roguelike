@@ -7,7 +7,9 @@
 [node name="CharacterBody2D" parent="." instance=ExtResource("1_lrm0n")]
 
 [node name="Panel" type="Panel" parent="."]
-offset_left = 57.0
-offset_top = 25.0
-offset_right = 97.0
-offset_bottom = 65.0
+offset_left = -23.0
+offset_top = -18.0
+offset_right = 17.0
+offset_bottom = 22.0
+
+[node name="Projectiles" type="Node2D" parent="."]
