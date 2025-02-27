@@ -1,14 +1,5 @@
 extends "res://scripts/spells/base_spell.gd"
 
-
-
-func _ready() -> void:
-	pass
-
-
-func _process(delta: float) -> void:
-	pass
-
 func instantiate_projectile(projectile_scene:String):
 	var projectile_instance = load(projectile_scene).instantiate()
 	return projectile_instance
