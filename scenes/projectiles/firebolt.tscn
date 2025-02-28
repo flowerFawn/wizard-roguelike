@@ -1,16 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://c2dtiwos0iym2"]
+[gd_scene load_steps=5 format=3 uid="uid://c2dtiwos0iym2"]
 
 [ext_resource type="Script" path="res://scripts/projectile_scripts/firebolt.gd" id="1_dmrex"]
 [ext_resource type="Texture2D" uid="uid://27gsadumjga8" path="res://icon.svg" id="1_uk274"]
-[ext_resource type="Script" path="res://resources/projectile_stats.gd" id="3_8bay6"]
-
-[sub_resource type="Resource" id="Resource_uacuf"]
-script = ExtResource("3_8bay6")
-speed = 300.0
-impact = 0.0
-damage = 10.0
-damage_type = "Fire"
-targeted_groups = Array[String](["Enemy", "Environment"])
+[ext_resource type="Resource" uid="uid://c7260j05m21vk" path="res://resources/projectiles/firebolt.tres" id="2_uj7ot"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tifkb"]
 radius = 3.0
@@ -19,7 +11,7 @@ radius = 3.0
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_dmrex")
-projectile_stats = SubResource("Resource_uacuf")
+projectile_stats = ExtResource("2_uj7ot")
 
 [node name="Icon" type="Sprite2D" parent="."]
 scale = Vector2(0.0439453, 0.0439453)

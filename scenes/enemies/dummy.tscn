@@ -1,11 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://ce5y0d4i3kas4"]
+[gd_scene load_steps=4 format=3 uid="uid://ce5y0d4i3kas4"]
 
+[ext_resource type="Script" path="res://scripts/enemies/dummy.gd" id="1_nk5vg"]
 [ext_resource type="Texture2D" uid="uid://27gsadumjga8" path="res://icon.svg" id="1_nwcwp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4xiwo"]
 radius = 13.0
 
 [node name="Dummy" type="StaticBody2D" groups=["Enemy"]]
+script = ExtResource("1_nk5vg")
 
 [node name="Icon" type="Sprite2D" parent="."]
 scale = Vector2(0.2, 0.2)

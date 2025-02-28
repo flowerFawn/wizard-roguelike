@@ -10,4 +10,4 @@ func _physics_process(delta: float) -> void:
 
 func on_body_entered(body):
 	if is_hit_body_targeted(body):
-		print("Hit!")
+		collision_impact(body)

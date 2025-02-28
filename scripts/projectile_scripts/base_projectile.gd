@@ -19,3 +19,6 @@ func is_hit_body_targeted(hit_body):
 			break
 	return body_is_targeted
 		
+func collision_impact(body):
+	if body is Enemy:
+		body.knock(Vector2(projectile_stats.impact, 0).rotated(rotation))
