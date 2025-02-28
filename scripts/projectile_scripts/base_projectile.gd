@@ -8,8 +8,11 @@ func move_speed_rotated(speed:float, delta:float):
 func connect_entered_signal_to_self():
 	connect(&"body_entered", on_body_entered)
 	
+
 func on_body_entered(body):
-	pass
+	if is_hit_body_targeted(body):
+		collision_impact(body)
+
 
 func is_hit_body_targeted(hit_body):
 	var body_is_targeted:bool = false
@@ -18,6 +21,7 @@ func is_hit_body_targeted(hit_body):
 			body_is_targeted = true
 			break
 	return body_is_targeted
+		
 		
 func collision_impact(body):
 	if body is Enemy:
