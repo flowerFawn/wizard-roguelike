@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://yclsmn5xj33w"]
+[gd_scene load_steps=3 format=3 uid="uid://yclsmn5xj33w"]
 
 [ext_resource type="PackedScene" uid="uid://bdjsvccruyuxm" path="res://scenes/wizard.tscn" id="1_lrm0n"]
+[ext_resource type="PackedScene" uid="uid://ce5y0d4i3kas4" path="res://scenes/enemies/dummy.tscn" id="2_bqm11"]
 
 [node name="Node2D" type="Node2D"]
 
@@ -13,3 +14,6 @@ offset_right = 17.0
 offset_bottom = 22.0
 
 [node name="Projectiles" type="Node2D" parent="."]
+
+[node name="Dummy" parent="." instance=ExtResource("2_bqm11")]
+position = Vector2(188, 85)

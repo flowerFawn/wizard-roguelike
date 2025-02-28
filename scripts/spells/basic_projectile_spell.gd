@@ -1,8 +1,7 @@
 extends "res://scripts/spells/base_spell.gd"
 
-func instantiate_projectile(projectile_scene:String):
-	var projectile_instance = load(projectile_scene).instantiate()
-	return projectile_instance
+func instantiate_projectile(projectile_scene:PackedScene):
+	return projectile_scene.instantiate()
 
 ##target position should be global
 func aim_projectile(projectile_instance, target:Vector2):

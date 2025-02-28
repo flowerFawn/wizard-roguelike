@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=3 format=3 uid="uid://bfhc1g0w4dgpb"]
+[gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://bfhc1g0w4dgpb"]
 
 [ext_resource type="Script" path="res://resources/spells/spell.gd" id="1_kfrfc"]
-[ext_resource type="Script" path="res://scripts/spells/cast_firebolt.gd" id="2_bxlg1"]
+[ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/firebolt.tscn" id="1_pnj4q"]
+[ext_resource type="Script" path="res://scripts/spells/cast_bolt.gd" id="3_s2tfw"]
 
 [resource]
 script = ExtResource("1_kfrfc")
-spell_script = ExtResource("2_bxlg1")
+spell_script = ExtResource("3_s2tfw")
 cooldown = 0.5
 mana_cost = 0
+projectile = ExtResource("1_pnj4q")

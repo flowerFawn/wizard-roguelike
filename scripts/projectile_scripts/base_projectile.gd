@@ -4,3 +4,18 @@ extends Area2D
 
 func move_speed_rotated(speed:float, delta:float):
 	position += Vector2(speed, 0).rotated(global_rotation) * delta
+
+func connect_entered_signal_to_self():
+	connect(&"body_entered", on_body_entered)
+	
+func on_body_entered(body):
+	pass
+
+func is_hit_body_targeted(hit_body):
+	var body_is_targeted:bool = false
+	for targeted_group in projectile_stats.targeted_groups:
+		if hit_body.is_in_group(targeted_group):
+			body_is_targeted = true
+			break
+	return body_is_targeted
+		

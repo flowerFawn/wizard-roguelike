@@ -24,6 +24,12 @@ window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 
+[global_group]
+
+Enemy=""
+Wizard="Player Character"
+Environment="Something in the environment that can be hit"
+
 [input]
 
 "Move Up"={
