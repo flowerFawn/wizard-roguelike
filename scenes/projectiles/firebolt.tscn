@@ -16,6 +16,8 @@ targeted_groups = Array[String](["Enemy", "Environment"])
 radius = 3.0
 
 [node name="Firebolt" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("1_dmrex")
 projectile_stats = SubResource("Resource_uacuf")
 
