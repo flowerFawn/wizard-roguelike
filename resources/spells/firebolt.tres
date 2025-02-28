@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=3 format=3 uid="uid://bfhc1g0w4dgpb"]
+
+[ext_resource type="Script" path="res://resources/spells/spell.gd" id="1_kfrfc"]
+[ext_resource type="Script" path="res://scripts/spells/cast_firebolt.gd" id="2_bxlg1"]
+
+[resource]
+script = ExtResource("1_kfrfc")
+spell_script = ExtResource("2_bxlg1")
+cooldown = 0.5
+mana_cost = 0

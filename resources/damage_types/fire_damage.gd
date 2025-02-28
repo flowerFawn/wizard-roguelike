@@ -1,0 +1,2 @@
+extends DamageType
+class_name FireDamage

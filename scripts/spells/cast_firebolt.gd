@@ -15,4 +15,4 @@ func cast():
 	firebolt_instance = place_projectile_at_wizard(firebolt_instance)
 	firebolt_instance = aim_projectile(firebolt_instance, get_global_mouse_position())
 	spawn_projectile(firebolt_instance)
-	start_cooldown(0.5)
+	start_cooldown(spell_stats.cooldown)

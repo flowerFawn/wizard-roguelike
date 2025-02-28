@@ -15,5 +15,5 @@ func spawn_projectile(projectile_instance):
 
 
 func place_projectile_at_wizard(projectile_instance):
-	projectile_instance.global_position = get_parent().get_parent().global_position #gets position of wizard
+	projectile_instance.global_position = get_wizard_node().global_position #gets position of wizard
 	return projectile_instance
