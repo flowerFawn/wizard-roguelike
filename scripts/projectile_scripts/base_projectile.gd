@@ -12,6 +12,7 @@ func connect_entered_signal_to_self():
 func on_body_entered(body):
 	if is_hit_body_targeted(body):
 		collision_impact(body)
+		deal_damage(body, projectile_stats.damage, projectile_stats.damage_type)
 
 
 func is_hit_body_targeted(hit_body):
@@ -26,3 +27,8 @@ func is_hit_body_targeted(hit_body):
 func collision_impact(body):
 	if body is Enemy:
 		body.knock(Vector2(projectile_stats.impact, 0).rotated(rotation))
+		
+		
+func deal_damage(body, damage, damage_type):
+	if body is Enemy:
+		body.take_damage(damage, damage_type)

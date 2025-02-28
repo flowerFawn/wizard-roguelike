@@ -1,0 +1,8 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bhnhsaigye7t"]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_stats.gd" id="1_h3xnj"]
+
+[resource]
+script = ExtResource("1_h3xnj")
+max_hp = 0
+knockback_resistance = 0.0
