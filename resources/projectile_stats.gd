@@ -1,0 +1,12 @@
+class_name ProjectileStats
+extends Resource
+
+@export_group("Movement")
+##how much the projectile will move (rotated by rotation) per second
+@export var speed:float
+
+@export_group("Impact")
+##How far and enemy will be moved (rotated by rotation) when hit.
+@export var impact:float
+##How much damage will be done to the enemy. This will be multiplied by the damage multiplier of the type
+@export var damage:float

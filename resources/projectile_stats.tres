@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ProjectileStats" load_steps=2 format=3 uid="uid://cwhyf22hb2np5"]
+
+[ext_resource type="Script" path="res://resources/projectile_stats.gd" id="1_pwqn2"]
+
+[resource]
+script = ExtResource("1_pwqn2")
+speed = 0.0
+impact = 0.0
+damage = 0.0
