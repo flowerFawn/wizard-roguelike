@@ -14,3 +14,4 @@ extends Resource
 ##Only set these values if they are noted as required by the selected spell script
 @export_group("As Required")
 @export var projectile:PackedScene
+@export var projectile_stats:ProjectileStats

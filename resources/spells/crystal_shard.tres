@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://c6jhns5slejrh"]
+
+[ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/bolt.tscn" id="1_ympc8"]
+[ext_resource type="Resource" uid="uid://b57vfnlowygwx" path="res://resources/projectiles/crystal_shard.tres" id="2_so0we"]
+[ext_resource type="Script" path="res://resources/spells/spell.gd" id="3_217ho"]
+[ext_resource type="Script" path="res://scripts/spells/cast_bolt.gd" id="4_xrsuo"]
+
+[resource]
+script = ExtResource("3_217ho")
+spell_script = ExtResource("4_xrsuo")
+cooldown = 0.05
+mana_cost = 0
+projectile = ExtResource("1_ympc8")
+projectile_stats = ExtResource("2_so0we")

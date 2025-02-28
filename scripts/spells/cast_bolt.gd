@@ -4,9 +4,10 @@ extends "res://scripts/spells/basic_projectile_spell.gd"
 
 
 func cast():
-	var firebolt_instance
-	firebolt_instance = instantiate_projectile(spell_stats.projectile)
-	firebolt_instance = place_projectile_at_wizard(firebolt_instance)
-	firebolt_instance = aim_projectile(firebolt_instance, get_global_mouse_position())
-	spawn_projectile(firebolt_instance)
+	var bolt_instance
+	bolt_instance = instantiate_projectile(spell_stats.projectile)
+	bolt_instance.projectile_stats = spell_stats.projectile_stats
+	bolt_instance = place_projectile_at_wizard(bolt_instance)
+	bolt_instance = aim_projectile(bolt_instance, get_global_mouse_position())
+	spawn_projectile(bolt_instance)
 	start_cooldown(spell_stats.cooldown)

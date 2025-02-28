@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ProjectileStats" load_steps=2 format=3 uid="uid://b57vfnlowygwx"]
+
+[ext_resource type="Script" path="res://resources/projectiles/projectile_stats.gd" id="1_084wf"]
+
+[resource]
+script = ExtResource("1_084wf")
+speed = 500.0
+impact = 0.0
+damage = 2.0
+damage_type = "Physical"
+targeted_groups = Array[String](["Enemy", "Environment"])

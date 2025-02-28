@@ -7,5 +7,5 @@ script = ExtResource("1_olvua")
 speed = 300.0
 impact = 0.0
 damage = 10.0
-damage_type = "Fire"
-targeted_groups = Array[String](["Enemy", "Environment", "Wizard"])
+damage_type = "Physical"
+targeted_groups = Array[String](["Enemy", "Environment"])
