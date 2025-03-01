@@ -2,6 +2,7 @@ extends StaticBody2D
 class_name Enemy
 var state:String = "idle"
 var velocity:Vector2 = Vector2(0, 0)
+var r = RandomNumberGenerator.new()
 @export var enemy_stats: EnemyStats
 
 var current_hp:int 
@@ -15,7 +16,7 @@ func knock(impact):
 		if state == "knocked":
 			velocity = velocity + (impact * enemy_stats.knockback_resistance)
 		else:
-			state = "knocked"
+			set_state("knocked")
 			velocity = impact * enemy_stats.knockback_resistance
 	
 
@@ -34,13 +35,16 @@ func idle_state(delta):
 	if is_wizard_in_los():
 		#that's where the wizard is
 		become_aware_of_wizard($RayCast.get_collider().global_position)
+	else:
+		idle_wander()
+		velocity = get_vector_to_move_towards_path_point()
+		move_and_collide(velocity * delta * 0.5)
 
 
 func aware_state(delta):
 	aim_length_limited_raycast(get_wizard_node().global_position - global_position)
-	if is_wizard_in_los():
-		set_pathfinding_target_position($RayCast.get_collider().global_position)
-	velocity = get_vector_to_path_point(enemy_stats.speed)
+	update_known_wizard_position()
+	velocity = get_vector_to_move_towards_path_point()
 	move_and_collide(velocity * delta)
 
 
@@ -50,10 +54,10 @@ func knocked_state(delta):
 	#the move_and_collide in this if statement makes them move
 	#if it doesn't collide then move_and_collide returns null, so it stops if it hits something
 	if velocity.length() < 10:
-		state = "idle"
+		set_state("idle")
 		velocity = Vector2(0, 0)
 	if  move_and_collide(velocity * delta) != null:
-		state = "idle"
+		set_state("idle")
 		take_damage(velocity.length() / 2, &"Physical")
 #endregion
 
@@ -66,7 +70,36 @@ func get_next_path_point():
 
 func get_vector_to_path_point(speed):
 	return Vector2(speed, 0).rotated(get_angle_to(get_next_path_point()))
+	
+func idle_wander():
+	if $PathfindingAgent.is_target_reached():
+		set_pathfinding_target_position(position + \
+		Vector2(randi_range(-enemy_stats.speed, enemy_stats.speed),\
+		randi_range(-enemy_stats.speed, enemy_stats.speed)))
+		while not $PathfindingAgent.is_target_reachable():
+			set_pathfinding_target_position(position + \
+			Vector2(randi_range(-enemy_stats.speed, enemy_stats.speed),\
+			randi_range(-enemy_stats.speed, enemy_stats.speed)))
+		
+		
+		
+func get_vector_to_move_towards_path_point():
+	velocity = get_vector_to_path_point(enemy_stats.speed)
+	if $PathfindingAgent.is_target_reached():
+		velocity = Vector2(0, 0)
+	return velocity
 #endregion
+
+
+func update_known_wizard_position():
+	if is_wizard_in_los():
+		set_pathfinding_target_position($RayCast.get_collider().global_position)
+	else:
+		if $PathfindingAgent.is_target_reached():
+			set_state("idle")
+
+
+
 
 func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:int):
 	return start_velocity - Vector2(decay_amount, 0).rotated(start_velocity.angle()) * delta
@@ -77,6 +110,10 @@ func take_damage(damage:int, damage_type:StringName):
 func aim_length_limited_raycast(target):
 	$RayCast.target_position = target
 	$RayCast.target_position = $RayCast.target_position.limit_length(250)
+	
+
+
+	
 	
 ##line of sight
 func is_wizard_in_los():
@@ -93,6 +130,14 @@ func get_wizard_node():
 #region STATE CHANGES
 func become_aware_of_wizard(wizard_position:Vector2):
 	set_pathfinding_target_position(wizard_position)
-	state = "aware"
+	set_state("aware")
 
+
+func set_state(new_state):
+	state = new_state
+	match new_state:
+		"idle":
+			$PathfindingAgent.set_target_desired_distance(30)
+		"aware":
+			$PathfindingAgent.set_target_desired_distance(10)
 #endregion
