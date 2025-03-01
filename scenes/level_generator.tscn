@@ -1,15 +1,16 @@
-[gd_scene load_steps=7 format=3 uid="uid://bff6ymejqprum"]
+[gd_scene load_steps=8 format=3 uid="uid://bff6ymejqprum"]
 
 [ext_resource type="Script" path="res://scripts/level_generator.gd" id="1_aowhw"]
 [ext_resource type="PackedScene" uid="uid://p6effuxkk35j" path="res://scenes/cells/cell1.tscn" id="2_kshaw"]
 [ext_resource type="Script" path="res://resources/custom_resources/generation_settings/generation_settings.gd" id="2_sqnih"]
+[ext_resource type="PackedScene" uid="uid://s0gehfrlidjl" path="res://scenes/cells/cell2.tscn" id="3_lk348"]
 [ext_resource type="PackedScene" uid="uid://bdjsvccruyuxm" path="res://scenes/wizard.tscn" id="4_bnq2a"]
 [ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="5_k0aod"]
 
 [sub_resource type="Resource" id="Resource_ox3xh"]
 script = ExtResource("2_sqnih")
 cell_count = 5
-possible_cells = Array[PackedScene]([ExtResource("2_kshaw")])
+possible_cells = Array[PackedScene]([ExtResource("2_kshaw"), ExtResource("3_lk348")])
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_aowhw")
