@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Spell" load_steps=3 format=3 uid="uid://b44s1726yiij5"]
 
-[ext_resource type="Script" path="res://resources/spells/spell.gd" id="1_jm84d"]
+[ext_resource type="Script" path="res://resources/custom_resources/spells/spell.gd" id="1_jm84d"]
 [ext_resource type="Script" path="res://scripts/spells/cast_bolt.gd" id="2_280ki"]
 
 [resource]

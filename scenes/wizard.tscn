@@ -4,12 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://dqj68gesb130j" path="res://assets/wizard sprites/wizard_placeholder.png" id="2_sic6b"]
 [ext_resource type="Script" path="res://scripts/spell_handler.gd" id="3_xigks"]
 [ext_resource type="Script" path="res://scripts/spell_slot.gd" id="4_3gmvh"]
-[ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/spells/firebolt.tres" id="5_ts7fc"]
+[ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/custom_resources/spells/firebolt.tres" id="5_ts7fc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1qeyr"]
 radius = 15.0
 
 [node name="Wizard" type="CharacterBody2D" groups=["Wizard"]]
+collision_layer = 2
+collision_mask = 4
 script = ExtResource("1_7wmjw")
 
 [node name="WizardPlaceholder" type="Sprite2D" parent="."]

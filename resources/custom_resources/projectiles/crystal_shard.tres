@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ProjectileStats" load_steps=2 format=3 uid="uid://b57vfnlowygwx"]
 
-[ext_resource type="Script" path="res://resources/projectiles/projectile_stats.gd" id="1_084wf"]
+[ext_resource type="Script" path="res://resources/custom_resources/projectiles/projectile_stats.gd" id="1_084wf"]
 
 [resource]
 script = ExtResource("1_084wf")
