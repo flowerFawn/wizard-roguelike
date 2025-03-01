@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="ProjectileStats" load_steps=2 format=3 uid="uid://c7260j05m21vk"]
 
-[ext_resource type="Script" path="res://resources/custom_resources/projectiles/projectile_stats.gd" id="1_olvua"]
+[ext_resource type="Script" path="res://resources/custom_resources/projectiles/projectile_stats.gd" id="1_8l7v3"]
 
 [resource]
-script = ExtResource("1_olvua")
+script = ExtResource("1_8l7v3")
 speed = 300.0
 impact = 0.0
 damage = 10.0

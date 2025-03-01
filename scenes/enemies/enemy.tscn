@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://ikceabt3cia7"]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1_ak40r"]
+[ext_resource type="Texture2D" uid="uid://dfd6act1rdr3p" path="res://assets/enemy_sprites/goblin_placeholder.png" id="2_dt2hs"]
+[ext_resource type="Script" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="2_owco6"]
+
+[sub_resource type="Resource" id="Resource_6ce13"]
+script = ExtResource("2_owco6")
+max_hp = 20
+speed = 100
+knockback_resistance = 1.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vvjbv"]
+radius = 16.0
+
+[node name="Enemy" type="StaticBody2D" groups=["Enemy"]]
+z_index = 1
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_ak40r")
+enemy_stats = SubResource("Resource_6ce13")
+
+[node name="GoblinPlaceholder" type="Sprite2D" parent="."]
+texture = ExtResource("2_dt2hs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vvjbv")
+
+[node name="PathfindingAgent" type="NavigationAgent2D" parent="."]
+target_desired_distance = 20.0
+debug_enabled = true

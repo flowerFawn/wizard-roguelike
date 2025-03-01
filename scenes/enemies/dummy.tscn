@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_7qhtb"]
 script = ExtResource("2_o8un1")
 max_hp = 999
+speed = 0
 knockback_resistance = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4xiwo"]

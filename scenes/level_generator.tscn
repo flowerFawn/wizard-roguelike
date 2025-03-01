@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://bff6ymejqprum"]
+[gd_scene load_steps=7 format=3 uid="uid://bff6ymejqprum"]
 
 [ext_resource type="Script" path="res://scripts/level_generator.gd" id="1_aowhw"]
 [ext_resource type="PackedScene" uid="uid://p6effuxkk35j" path="res://scenes/cells/cell1.tscn" id="2_kshaw"]
 [ext_resource type="Script" path="res://resources/custom_resources/generation_settings/generation_settings.gd" id="2_sqnih"]
 [ext_resource type="PackedScene" uid="uid://bdjsvccruyuxm" path="res://scenes/wizard.tscn" id="4_bnq2a"]
+[ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="5_k0aod"]
 
 [sub_resource type="Resource" id="Resource_ox3xh"]
 script = ExtResource("2_sqnih")
@@ -17,3 +18,8 @@ level_generation_settings = SubResource("Resource_ox3xh")
 [node name="Wizard" parent="." instance=ExtResource("4_bnq2a")]
 z_index = 1
 position = Vector2(140, -12)
+
+[node name="Enemy" parent="." instance=ExtResource("5_k0aod")]
+position = Vector2(537, -212)
+
+[node name="Projectiles" type="Node2D" parent="."]
