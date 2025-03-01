@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_8l7v3")
 speed = 300.0
+pierce = 0
+speed_gain = 0.0
 impact = 0.0
 damage = 10.0
 damage_type = "Physical"
