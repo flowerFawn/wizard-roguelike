@@ -14,11 +14,12 @@ func _process(delta: float) -> void:
 
 func _drop_data(at_position: Vector2, data: Variant) -> void:
 	var new_spell
-	new_spell = data.spell
-	if is_only_single_spell_takeable():
-		get_tree().call_group(&"pickable_spells", "lose_spell_choice")
-	data.change_spell(current_spell)
-	change_spell(new_spell)
+	if current_spell != data.spell:
+		new_spell = data.spell
+		if is_only_single_spell_takeable():
+			get_tree().call_group(&"pickable_spells", "lose_spell_choice")
+		data.change_spell(current_spell)
+		change_spell(new_spell)
 
 	
 	

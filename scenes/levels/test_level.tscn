@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cnhv560qqpvwo"]
+[gd_scene load_steps=6 format=3 uid="uid://cnhv560qqpvwo"]
 
 [ext_resource type="PackedScene" uid="uid://bff6ymejqprum" path="res://scenes/level_generator.tscn" id="1_flpg5"]
 [ext_resource type="Resource" uid="uid://c7yswxtqv7ccu" path="res://resources/level_generation_settings/basic.tres" id="2_isbm5"]
 [ext_resource type="PackedScene" uid="uid://dualtyllo73s1" path="res://scenes/wizard.tscn" id="2_not07"]
 [ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="4_g4q18"]
+[ext_resource type="PackedScene" uid="uid://vi247t7shxcs" path="res://scenes/ui/spell_selector.tscn" id="5_eyfr6"]
 
 [node name="Level" type="Node2D"]
 
@@ -17,3 +18,5 @@ position = Vector2(26, 0)
 
 [node name="Enemy" parent="." instance=ExtResource("4_g4q18")]
 position = Vector2(237, -11)
+
+[node name="CanvasLayer" parent="." instance=ExtResource("5_eyfr6")]
