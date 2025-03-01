@@ -106,6 +106,12 @@ func take_damage(damage:int, damage_type:StringName):
 	current_hp -= damage
 	if current_hp < 0:
 		destroy_self()
+	else:
+		for _x in range(4):
+			visible = false
+			await get_tree().create_timer(0.05).timeout
+			visible = true
+			await get_tree().create_timer(0.05).timeout
 	
 func destroy_self():
 	queue_free()
