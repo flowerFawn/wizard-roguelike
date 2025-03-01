@@ -10,8 +10,13 @@ func _ready():
 	current_hp = enemy_stats.max_hp
 	
 func knock(impact):
-	state = "knocked"
-	velocity = velocity + (impact * enemy_stats.knockback_resistance)
+	print(impact)
+	if impact.length() * enemy_stats.knockback_resistance > 15:
+		if state == "knocked":
+			velocity = velocity + (impact * enemy_stats.knockback_resistance)
+		else:
+			state = "knocked"
+			velocity = impact * enemy_stats.knockback_resistance
 	
 
 func _physics_process(delta: float) -> void:
@@ -30,8 +35,7 @@ func idle_state(delta):
 		#that's where the wizard is
 		become_aware_of_wizard($RayCast.get_collider().global_position)
 
-	
-	
+
 func aware_state(delta):
 	aim_length_limited_raycast(get_wizard_node().global_position - global_position)
 	if is_wizard_in_los():
@@ -39,13 +43,18 @@ func aware_state(delta):
 	velocity = get_vector_to_path_point(enemy_stats.speed)
 	move_and_collide(velocity * delta)
 
+
 func knocked_state(delta):
-	velocity = decay_current_velocity(velocity, delta)
+	const DECAY_AMOUNT:int = 50
+	velocity = decay_current_velocity(velocity, delta, DECAY_AMOUNT)
 	#the move_and_collide in this if statement makes them move
 	#if it doesn't collide then move_and_collide returns null, so it stops if it hits something
-	if velocity.length() < 10 or move_and_collide(velocity * delta) != null:
+	if velocity.length() < 10:
 		state = "idle"
 		velocity = Vector2(0, 0)
+	if  move_and_collide(velocity * delta) != null:
+		state = "idle"
+		take_damage(velocity.length() / 2, &"Physical")
 #endregion
 
 #region PATHFINDING
@@ -59,10 +68,10 @@ func get_vector_to_path_point(speed):
 	return Vector2(speed, 0).rotated(get_angle_to(get_next_path_point()))
 #endregion
 
-func decay_current_velocity(start_velocity:Vector2, delta:float):
-	return start_velocity - Vector2(10, 0).rotated(start_velocity.angle()) * delta
+func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:int):
+	return start_velocity - Vector2(decay_amount, 0).rotated(start_velocity.angle()) * delta
 
-func take_damage(damage, damage_type):
+func take_damage(damage:int, damage_type:StringName):
 	current_hp -= damage
 	
 func aim_length_limited_raycast(target):
