@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dqj68gesb130j" path="res://assets/wizard sprites/wizard_placeholder.png" id="2_sic6b"]
 [ext_resource type="Script" path="res://scripts/spell_handler.gd" id="3_xigks"]
 [ext_resource type="Script" path="res://scripts/spell_slot.gd" id="4_3gmvh"]
-[ext_resource type="Resource" uid="uid://un1e5dcmh6d5" path="res://resources/custom_resources/spells/rock.tres" id="5_mxqvq"]
+[ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/custom_resources/spells/firebolt.tres" id="5_ts7fc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1qeyr"]
 radius = 15.0
@@ -28,6 +28,6 @@ script = ExtResource("3_xigks")
 
 [node name="Spell1" type="Node2D" parent="Spells"]
 script = ExtResource("4_3gmvh")
-equipped_spell = ExtResource("5_mxqvq")
+equipped_spell = ExtResource("5_ts7fc")
 
 [node name="SpellScript1" type="Node2D" parent="Spells/Spell1"]
