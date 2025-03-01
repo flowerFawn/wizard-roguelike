@@ -15,8 +15,11 @@ func _process(delta: float) -> void:
 func _drop_data(at_position: Vector2, data: Variant) -> void:
 	var new_spell
 	new_spell = data.spell
+	if is_only_single_spell_takeable():
+		get_tree().call_group(&"pickable_spells", "lose_spell_choice")
 	data.change_spell(current_spell)
 	change_spell(new_spell)
+
 	
 	
 func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
@@ -29,3 +32,10 @@ func change_spell(new_spell):
 
 func display_spell():
 	$SpellIcon.texture = current_spell.icon
+
+func is_only_single_spell_takeable():
+	#gets the control root of the scene
+	if get_parent().get_parent().get_parent().single_spell_takeable:
+		return true
+	else:
+		return false

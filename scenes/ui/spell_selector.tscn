@@ -1,5 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://vi247t7shxcs"]
+[gd_scene load_steps=9 format=3 uid="uid://vi247t7shxcs"]
 
+[ext_resource type="Script" path="res://scenes/ui/spell_selector_root.gd" id="1_18grx"]
 [ext_resource type="PackedScene" uid="uid://tf8qmnugkbg8" path="res://scenes/ui/draggable_spell_selector.tscn" id="1_o412g"]
 [ext_resource type="Resource" uid="uid://c6jhns5slejrh" path="res://resources/custom_resources/spells/crystal_shard.tres" id="2_2jflr"]
 [ext_resource type="Resource" uid="uid://un1e5dcmh6d5" path="res://resources/custom_resources/spells/rock.tres" id="2_mu318"]
@@ -15,6 +16,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_18grx")
+single_spell_takeable = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 0
