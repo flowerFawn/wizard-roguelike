@@ -7,4 +7,4 @@ extends Resource
 ##How far it can travel in a straight line in a second
 @export var speed:int
 ##Impact from projectiles will be multiplied by this, 0 is none, 1 is standard, 2 is double, ect.
-@export var knockback_resistance:float
+@export var knockback_multiplier:float

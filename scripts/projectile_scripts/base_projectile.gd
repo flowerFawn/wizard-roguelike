@@ -25,7 +25,7 @@ func is_hit_body_targeted(hit_body):
 		
 		
 func collision_impact(body):
-	if body is Enemy:
+	if body is Enemy and projectile_stats.impact > 1:
 		body.knock(Vector2(projectile_stats.impact, 0).rotated(rotation))
 		
 		

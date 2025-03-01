@@ -8,7 +8,7 @@
 script = ExtResource("2_o8un1")
 max_hp = 999
 speed = 0
-knockback_resistance = 1.0
+knockback_multiplier = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4xiwo"]
 radius = 13.0

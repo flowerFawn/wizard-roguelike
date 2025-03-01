@@ -11,13 +11,12 @@ func _ready():
 	current_hp = enemy_stats.max_hp
 	
 func knock(impact):
-	print(impact)
-	if impact.length() * enemy_stats.knockback_resistance > 15:
+	if impact.length() * enemy_stats.knockback_multiplier > 15:
 		if state == "knocked":
-			velocity = velocity + (impact * enemy_stats.knockback_resistance)
+			velocity = velocity + (impact * enemy_stats.knockback_multiplier)
 		else:
 			set_state("knocked")
-			velocity = impact * enemy_stats.knockback_resistance
+			velocity = impact * enemy_stats.knockback_multiplier
 	
 
 func _physics_process(delta: float) -> void:
@@ -106,6 +105,7 @@ func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:in
 
 func take_damage(damage:int, damage_type:StringName):
 	current_hp -= damage
+	print(current_hp)
 	
 func aim_length_limited_raycast(target):
 	$RayCast.target_position = target

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://un1e5dcmh6d5"]
+
+[ext_resource type="Script" path="res://resources/custom_resources/spells/spell.gd" id="1_2fypj"]
+[ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/bolt.tscn" id="1_uplt7"]
+[ext_resource type="Resource" uid="uid://b6243jeatpd3e" path="res://resources/custom_resources/projectiles/rock.tres" id="2_re5ji"]
+[ext_resource type="Script" path="res://scripts/spells/cast_bolt.gd" id="4_m53o2"]
+
+[resource]
+script = ExtResource("1_2fypj")
+spell_script = ExtResource("4_m53o2")
+cooldown = 3.0
+mana_cost = 0
+projectile = ExtResource("1_uplt7")
+projectile_stats = ExtResource("2_re5ji")
