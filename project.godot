@@ -87,6 +87,7 @@ Sprint={
 
 2d_physics/layer_2="Projectiles Detect"
 2d_physics/layer_3="Walls"
+2d_physics/layer_4="Visibility"
 
 [rendering]
 
