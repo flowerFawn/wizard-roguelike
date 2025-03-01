@@ -1,6 +1,6 @@
 extends Area2D
-
 @export var projectile_stats:ProjectileStats
+var current_speed:float
 var remaining_pierce:int
 
 func move_speed_rotated(speed:float, delta:float):
@@ -45,4 +45,8 @@ func destroy_self():
 	self.queue_free()
 
 func setup():
+	current_speed = projectile_stats.speed
 	remaining_pierce = projectile_stats.pierce
+	
+func gain_speed_exponential(speed:int, gain:float, delta:float):
+	return speed + speed * gain * delta

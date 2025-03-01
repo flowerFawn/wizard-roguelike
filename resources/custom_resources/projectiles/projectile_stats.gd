@@ -7,6 +7,8 @@ extends Resource
 @export var speed:float
 ##How many times the projectile will hit an enemy without despawning. If set to -1 then will never despawn for this reason. Projectiles will always despawn upon colliding with the environment
 @export var pierce:int = 0
+##What percent, as a multiplier, the speed will increase by each second
+@export var speed_gain:float
 
 @export_group("Impact")
 ##How far and enemy will be moved (rotated by rotation) when hit. Enemies regain control at <10 total speed

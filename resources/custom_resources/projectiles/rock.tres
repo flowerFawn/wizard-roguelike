@@ -5,8 +5,9 @@
 
 [resource]
 script = ExtResource("1_glfrb")
-speed = 30.0
+speed = 100.0
 pierce = -1
+speed_gain = 0.1
 impact = 200.0
 damage = 30.0
 damage_type = "Physical"
