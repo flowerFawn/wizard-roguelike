@@ -3,8 +3,7 @@ extends TextureRect
 @export var spell:Spell
 
 func _ready() -> void:
-	pass
-	#texture = spell.icon
+	display_spell()
 	
 func _get_drag_data(at_position: Vector2) -> Variant:
 	var data = spell
@@ -15,3 +14,7 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 
 func change_spell(new_spell):
 	spell = new_spell
+	display_spell()
+
+func display_spell():
+	texture = spell.icon

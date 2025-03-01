@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://bfhc1g0w4dgpb"]
+[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://bfhc1g0w4dgpb"]
 
 [ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/bolt.tscn" id="1_eu4qp"]
+[ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="1_exr2f"]
 [ext_resource type="Resource" uid="uid://c7260j05m21vk" path="res://resources/custom_resources/projectiles/firebolt.tres" id="2_d4mbo"]
 [ext_resource type="Script" path="res://resources/custom_resources/spells/spell.gd" id="3_p07tf"]
 [ext_resource type="Script" path="res://scripts/spells/cast_bolt.gd" id="4_4ga1n"]
@@ -10,5 +11,6 @@ script = ExtResource("3_p07tf")
 spell_script = ExtResource("4_4ga1n")
 cooldown = 0.5
 mana_cost = 0
+icon = ExtResource("1_exr2f")
 projectile = ExtResource("1_eu4qp")
 projectile_stats = ExtResource("2_d4mbo")

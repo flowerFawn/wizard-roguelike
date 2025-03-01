@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://vi247t7shxcs"]
+[gd_scene load_steps=8 format=3 uid="uid://vi247t7shxcs"]
 
 [ext_resource type="PackedScene" uid="uid://tf8qmnugkbg8" path="res://scenes/ui/draggable_spell_selector.tscn" id="1_o412g"]
-[ext_resource type="Texture2D" uid="uid://dqj68gesb130j" path="res://assets/wizard sprites/wizard_placeholder.png" id="3_36ir1"]
-[ext_resource type="Script" path="res://scenes/ui/spell_slot_selector.gd" id="4_3ejc7"]
+[ext_resource type="Resource" uid="uid://c6jhns5slejrh" path="res://resources/custom_resources/spells/crystal_shard.tres" id="2_2jflr"]
+[ext_resource type="Resource" uid="uid://un1e5dcmh6d5" path="res://resources/custom_resources/spells/rock.tres" id="2_mu318"]
+[ext_resource type="PackedScene" uid="uid://r3ov6vsgb1rg" path="res://scenes/ui/spell_slot_selector.tscn" id="2_t5rda"]
+[ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/custom_resources/spells/firebolt.tres" id="3_fvftc"]
 [ext_resource type="Script" path="res://scripts/scene_loader_button.gd" id="4_st3o3"]
 [ext_resource type="PackedScene" uid="uid://cnhv560qqpvwo" path="res://scenes/levels/test_level.tscn" id="5_eemne"]
 
@@ -27,49 +29,38 @@ alignment = 1
 
 [node name="DraggableSpellSelector4" parent="VBoxContainer/HBoxContainer" instance=ExtResource("1_o412g")]
 layout_mode = 2
+spell = ExtResource("2_2jflr")
+
+[node name="DraggableSpellSelector" parent="VBoxContainer/HBoxContainer" instance=ExtResource("1_o412g")]
+layout_mode = 2
+spell = ExtResource("2_mu318")
+
+[node name="DraggableSpellSelector2" parent="VBoxContainer/HBoxContainer" instance=ExtResource("1_o412g")]
+layout_mode = 2
+spell = ExtResource("3_fvftc")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="SpellSlot" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+[node name="SpellSlot" parent="VBoxContainer/HBoxContainer2" instance=ExtResource("2_t5rda")]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-texture = ExtResource("3_36ir1")
-script = ExtResource("4_3ejc7")
 
-[node name="SpellSlot2" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+[node name="SpellSlot2" parent="VBoxContainer/HBoxContainer2" instance=ExtResource("2_t5rda")]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-texture = ExtResource("3_36ir1")
-script = ExtResource("4_3ejc7")
 slot = 2
 
-[node name="SpellSlot3" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+[node name="SpellSlot3" parent="VBoxContainer/HBoxContainer2" instance=ExtResource("2_t5rda")]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-texture = ExtResource("3_36ir1")
-script = ExtResource("4_3ejc7")
 slot = 3
 
-[node name="SpellSlot4" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+[node name="SpellSlot4" parent="VBoxContainer/HBoxContainer2" instance=ExtResource("2_t5rda")]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-texture = ExtResource("3_36ir1")
-script = ExtResource("4_3ejc7")
 slot = 4
 
-[node name="SpellSlot5" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+[node name="SpellSlot5" parent="VBoxContainer/HBoxContainer2" instance=ExtResource("2_t5rda")]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-texture = ExtResource("3_36ir1")
-script = ExtResource("4_3ejc7")
 slot = 5
 
 [node name="Button" type="Button" parent="."]

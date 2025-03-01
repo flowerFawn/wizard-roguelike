@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="1_e5mi1"]
 [ext_resource type="Script" path="res://scripts/ui/dragable_spell_select.gd" id="2_b1bth"]
-[ext_resource type="Resource" uid="uid://c6jhns5slejrh" path="res://resources/custom_resources/spells/crystal_shard.tres" id="3_x7md7"]
+[ext_resource type="Resource" uid="uid://g0b3y7r6fusb" path="res://resources/custom_resources/spells/blank_spell.tres" id="3_cn425"]
 
 [node name="DraggableSpellSelector" type="TextureRect"]
 size_flags_horizontal = 3
@@ -10,4 +10,4 @@ size_flags_vertical = 3
 texture = ExtResource("1_e5mi1")
 stretch_mode = 5
 script = ExtResource("2_b1bth")
-spell = ExtResource("3_x7md7")
+spell = ExtResource("3_cn425")
