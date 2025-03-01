@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://yclsmn5xj33w"]
 
-[ext_resource type="PackedScene" uid="uid://bdjsvccruyuxm" path="res://scenes/wizard.tscn" id="1_lrm0n"]
+[ext_resource type="PackedScene" uid="uid://dualtyllo73s1" path="res://scenes/wizard.tscn" id="1_lrm0n"]
 [ext_resource type="PackedScene" uid="uid://ce5y0d4i3kas4" path="res://scenes/enemies/dummy.tscn" id="2_bqm11"]
 [ext_resource type="Script" path="res://scripts/spell_setter_for_testing.gd" id="3_n3hyh"]
 

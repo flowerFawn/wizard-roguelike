@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bdjsvccruyuxm"]
+[gd_scene load_steps=7 format=3 uid="uid://dualtyllo73s1"]
 
 [ext_resource type="Script" path="res://scripts/wizard.gd" id="1_7wmjw"]
 [ext_resource type="Texture2D" uid="uid://dqj68gesb130j" path="res://assets/wizard sprites/wizard_placeholder.png" id="2_sic6b"]

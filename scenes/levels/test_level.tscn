@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bff6ymejqprum" path="res://scenes/level_generator.tscn" id="1_flpg5"]
 [ext_resource type="Resource" uid="uid://c7yswxtqv7ccu" path="res://resources/level_generation_settings/basic.tres" id="2_isbm5"]
-[ext_resource type="PackedScene" uid="uid://bdjsvccruyuxm" path="res://scenes/wizard.tscn" id="2_not07"]
+[ext_resource type="PackedScene" uid="uid://dualtyllo73s1" path="res://scenes/wizard.tscn" id="2_not07"]
 [ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="4_g4q18"]
 
 [node name="Level" type="Node2D"]
