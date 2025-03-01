@@ -1,0 +1,17 @@
+extends TextureRect
+
+@export var spell:Spell
+
+func _ready() -> void:
+	pass
+	#texture = spell.icon
+	
+func _get_drag_data(at_position: Vector2) -> Variant:
+	var data = spell
+	var prev = TextureRect.new()
+	prev.texture = texture
+	set_drag_preview(prev)
+	return self
+
+func change_spell(new_spell):
+	spell = new_spell

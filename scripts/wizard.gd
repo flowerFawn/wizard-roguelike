@@ -41,5 +41,10 @@ func change_spell_slot(new_spell: Spell, slot:int):
 	var spell_slot_node = $Spells.get_node_or_null("Spell%s" % slot_str)
 	if spell_slot_node != null:
 		spell_slot_node.change_spell(new_spell)
-		if len(WizardInfo.equipped_spells) >= slot:
-			WizardInfo.equipped_spells[slot - 1] = new_spell
+		WizardInfo.equipped_spells[slot - 1] = new_spell
+
+
+func set_spells_from_wizardinfo():
+	for i in range(5):
+		change_spell_slot(WizardInfo.equipped_spells[i], i + 1)
+		

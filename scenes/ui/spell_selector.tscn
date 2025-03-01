@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3 uid="uid://vi247t7shxcs"]
+
+[ext_resource type="PackedScene" uid="uid://tf8qmnugkbg8" path="res://scenes/ui/draggable_spell_selector.tscn" id="1_o412g"]
+[ext_resource type="Texture2D" uid="uid://dqj68gesb130j" path="res://assets/wizard sprites/wizard_placeholder.png" id="3_36ir1"]
+[ext_resource type="Script" path="res://scenes/ui/spell_slot_selector.gd" id="4_3ejc7"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="DraggableSpellSelector4" parent="VBoxContainer/HBoxContainer" instance=ExtResource("1_o412g")]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SpellSlot" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = ExtResource("3_36ir1")
+script = ExtResource("4_3ejc7")
+
+[node name="SpellSlot2" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = ExtResource("3_36ir1")
+script = ExtResource("4_3ejc7")
+slot = 2
+
+[node name="SpellSlot3" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = ExtResource("3_36ir1")
+script = ExtResource("4_3ejc7")
+slot = 3
+
+[node name="SpellSlot4" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = ExtResource("3_36ir1")
+script = ExtResource("4_3ejc7")
+slot = 4
+
+[node name="SpellSlot5" type="TextureRect" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = ExtResource("3_36ir1")
+script = ExtResource("4_3ejc7")
+slot = 5
