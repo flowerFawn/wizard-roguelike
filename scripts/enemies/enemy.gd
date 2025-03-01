@@ -104,6 +104,12 @@ func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:in
 
 func take_damage(damage:int, damage_type:StringName):
 	current_hp -= damage
+	if current_hp < 0:
+		destroy_self()
+	
+func destroy_self():
+	queue_free()
+	
 	
 func aim_length_limited_raycast(target):
 	$RayCast.target_position = target
