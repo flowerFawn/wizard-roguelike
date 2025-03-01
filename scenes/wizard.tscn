@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://dualtyllo73s1"]
+[gd_scene load_steps=8 format=3 uid="uid://dualtyllo73s1"]
 
 [ext_resource type="Script" path="res://scripts/wizard.gd" id="1_7wmjw"]
 [ext_resource type="Texture2D" uid="uid://dqj68gesb130j" path="res://assets/wizard sprites/wizard_placeholder.png" id="2_sic6b"]
 [ext_resource type="Script" path="res://scripts/spell_handler.gd" id="3_xigks"]
 [ext_resource type="Script" path="res://scripts/spell_slot.gd" id="4_3gmvh"]
+[ext_resource type="Resource" uid="uid://un1e5dcmh6d5" path="res://resources/custom_resources/spells/rock.tres" id="5_mxqvq"]
 [ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/custom_resources/spells/firebolt.tres" id="5_ts7fc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1qeyr"]
@@ -30,4 +31,28 @@ script = ExtResource("3_xigks")
 script = ExtResource("4_3gmvh")
 equipped_spell = ExtResource("5_ts7fc")
 
-[node name="SpellScript1" type="Node2D" parent="Spells/Spell1"]
+[node name="SpellScript" type="Node2D" parent="Spells/Spell1"]
+
+[node name="Spell2" type="Node2D" parent="Spells"]
+script = ExtResource("4_3gmvh")
+equipped_spell = ExtResource("5_mxqvq")
+
+[node name="SpellScript" type="Node2D" parent="Spells/Spell2"]
+
+[node name="Spell3" type="Node2D" parent="Spells"]
+script = ExtResource("4_3gmvh")
+equipped_spell = ExtResource("5_ts7fc")
+
+[node name="SpellScript" type="Node2D" parent="Spells/Spell3"]
+
+[node name="Spell4" type="Node2D" parent="Spells"]
+script = ExtResource("4_3gmvh")
+equipped_spell = ExtResource("5_ts7fc")
+
+[node name="SpellScript" type="Node2D" parent="Spells/Spell4"]
+
+[node name="Spell5" type="Node2D" parent="Spells"]
+script = ExtResource("4_3gmvh")
+equipped_spell = ExtResource("5_ts7fc")
+
+[node name="SpellScript" type="Node2D" parent="Spells/Spell5"]
