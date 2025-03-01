@@ -1,10 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://vi247t7shxcs"]
+[gd_scene load_steps=6 format=3 uid="uid://vi247t7shxcs"]
 
 [ext_resource type="PackedScene" uid="uid://tf8qmnugkbg8" path="res://scenes/ui/draggable_spell_selector.tscn" id="1_o412g"]
 [ext_resource type="Texture2D" uid="uid://dqj68gesb130j" path="res://assets/wizard sprites/wizard_placeholder.png" id="3_36ir1"]
 [ext_resource type="Script" path="res://scenes/ui/spell_slot_selector.gd" id="4_3ejc7"]
+[ext_resource type="Script" path="res://scripts/scene_loader_button.gd" id="4_st3o3"]
+[ext_resource type="PackedScene" uid="uid://cnhv560qqpvwo" path="res://scenes/levels/test_level.tscn" id="5_eemne"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" groups=["Spell Selector Root"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,3 +71,17 @@ size_flags_vertical = 4
 texture = ExtResource("3_36ir1")
 script = ExtResource("4_3ejc7")
 slot = 5
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.839
+anchor_top = 0.003
+anchor_right = 1.0
+anchor_bottom = 0.144
+offset_left = 0.039978
+offset_top = -0.08
+offset_bottom = 0.159996
+grow_vertical = 2
+script = ExtResource("4_st3o3")
+scene_to_load = ExtResource("5_eemne")

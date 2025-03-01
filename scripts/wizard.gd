@@ -3,7 +3,7 @@ var is_sprinting:bool = false
 
 
 func _ready() -> void:
-	pass
+	set_spells_from_wizardinfo()
 
 
 func _physics_process(delta: float) -> void:

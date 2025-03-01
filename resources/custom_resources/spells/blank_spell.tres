@@ -1,8 +1,10 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=2 format=3 uid="uid://g0b3y7r6fusb"]
+[gd_resource type="Resource" script_class="Spell" load_steps=3 format=3 uid="uid://g0b3y7r6fusb"]
 
 [ext_resource type="Script" path="res://resources/custom_resources/spells/spell.gd" id="1_sr5hb"]
+[ext_resource type="Script" path="res://scripts/spells/base_spell.gd" id="2_3u26m"]
 
 [resource]
 script = ExtResource("1_sr5hb")
+spell_script = ExtResource("2_3u26m")
 cooldown = 0.0
 mana_cost = 0
