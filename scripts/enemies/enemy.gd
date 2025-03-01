@@ -20,7 +20,6 @@ func knock(impact):
 	
 
 func _physics_process(delta: float) -> void:
-	#print(velocity)
 	if state == "idle":
 		idle_state(delta)
 	elif state == "knocked":
@@ -105,7 +104,6 @@ func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:in
 
 func take_damage(damage:int, damage_type:StringName):
 	current_hp -= damage
-	print(current_hp)
 	
 func aim_length_limited_raycast(target):
 	$RayCast.target_position = target

@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ProjectileStats" load_steps=2 format=3 uid="uid://c7260j05m21vk"]
+[gd_resource type="Resource" script_class="ProjectileStats" load_steps=3 format=3 uid="uid://c7260j05m21vk"]
 
 [ext_resource type="Script" path="res://resources/custom_resources/projectiles/projectile_stats.gd" id="1_8l7v3"]
+[ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="2_qwxid"]
 
 [resource]
 script = ExtResource("1_8l7v3")
@@ -9,3 +10,5 @@ impact = 0.0
 damage = 10.0
 damage_type = "Physical"
 targeted_groups = Array[String](["Enemy", "Environment"])
+hitbox_radius = 10
+texture = ExtResource("2_qwxid")

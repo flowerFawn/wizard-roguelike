@@ -1,6 +1,7 @@
 extends Area2D
 
 @export var projectile_stats:ProjectileStats
+var remaining_pierce:int
 
 func move_speed_rotated(speed:float, delta:float):
 	position += Vector2(speed, 0).rotated(global_rotation) * delta
@@ -13,6 +14,13 @@ func on_body_entered(body):
 	if is_hit_body_targeted(body):
 		collision_impact(body)
 		deal_damage(body, projectile_stats.damage, projectile_stats.damage_type)
+		if body.is_in_group("Environment"):
+			destroy_self()
+		elif remaining_pierce != -1:
+			remaining_pierce -= 1
+			if remaining_pierce < 0:
+				destroy_self()
+		
 
 
 func is_hit_body_targeted(hit_body):
@@ -32,3 +40,9 @@ func collision_impact(body):
 func deal_damage(body, damage, damage_type):
 	if body is Enemy:
 		body.take_damage(damage, damage_type)
+
+func destroy_self():
+	self.queue_free()
+
+func setup():
+	remaining_pierce = projectile_stats.pierce

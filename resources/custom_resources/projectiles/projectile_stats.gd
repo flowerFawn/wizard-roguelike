@@ -3,8 +3,10 @@ extends Resource
 
 
 @export_group("Movement")
-##how much the projectile will move (rotated by rotation) per second
+##How much the projectile will move (rotated by rotation) per second
 @export var speed:float
+##How many times the projectile will hit an enemy without despawning. If set to -1 then will never despawn for this reason. Projectiles will always despawn upon colliding with the environment
+@export var pierce:int = 0
 
 @export_group("Impact")
 ##How far and enemy will be moved (rotated by rotation) when hit. Enemies regain control at <10 total speed
@@ -15,3 +17,9 @@ extends Resource
 @export_enum(&"Fire", &"Ice", &"Physical") var damage_type:String
 ##Which groups the projectile will affect. Environment, Enemy, Wizard.
 @export var targeted_groups:Array[String]
+
+@export_group("Appearance & Size")
+##Radius of the circle that makes up the hitbox
+@export var hitbox_radius:int
+##Texture that is used for the projectile
+@export var texture:Texture2D

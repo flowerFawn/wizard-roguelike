@@ -1,11 +1,15 @@
-[gd_resource type="Resource" script_class="ProjectileStats" load_steps=2 format=3 uid="uid://b6243jeatpd3e"]
+[gd_resource type="Resource" script_class="ProjectileStats" load_steps=3 format=3 uid="uid://b6243jeatpd3e"]
 
 [ext_resource type="Script" path="res://resources/custom_resources/projectiles/projectile_stats.gd" id="1_glfrb"]
+[ext_resource type="Texture2D" uid="uid://dd5e3lxrrrbe" path="res://assets/projectile_sprites/rock.png" id="2_l0k56"]
 
 [resource]
 script = ExtResource("1_glfrb")
 speed = 30.0
+pierce = -1
 impact = 200.0
 damage = 30.0
 damage_type = "Physical"
-targeted_groups = Array[String](["Enemy", "Enviroment"])
+targeted_groups = Array[String](["Enemy", "Environment"])
+hitbox_radius = 15
+texture = ExtResource("2_l0k56")
