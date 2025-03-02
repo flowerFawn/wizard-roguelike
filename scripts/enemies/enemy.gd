@@ -22,13 +22,6 @@ func setup():
 	$Sprite.texture = enemy_stats.sprite
 	$CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
 	
-func knock(impact):
-	if impact.length() * enemy_stats.knockback_multiplier > 15:
-		if state == "knocked":
-			velocity = velocity + (impact * enemy_stats.knockback_multiplier)
-		else:
-			set_state("knocked")
-			velocity = impact * enemy_stats.knockback_multiplier
 	
 
 func _physics_process(delta: float) -> void:
@@ -173,4 +166,12 @@ func set_state(new_state:String):
 			$PathfindingAgent.set_target_desired_distance(20)
 		"aware":
 			$PathfindingAgent.set_target_desired_distance(10)
+			
+func knock(impact):
+	if impact.length() * enemy_stats.knockback_multiplier > 15:
+		if state == "knocked":
+			velocity = velocity + (impact * enemy_stats.knockback_multiplier)
+		else:
+			set_state("knocked")
+			velocity = impact * enemy_stats.knockback_multiplier
 #endregion
