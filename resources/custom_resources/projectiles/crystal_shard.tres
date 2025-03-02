@@ -9,6 +9,7 @@ speed = 500.0
 pierce = 0
 speed_gain = 0.0
 inaccuracy = 50
+decay_distance = 100
 impact = 0.0
 damage = 2.0
 damage_type = "Physical"

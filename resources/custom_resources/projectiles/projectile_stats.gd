@@ -11,6 +11,8 @@ extends Resource
 @export var speed_gain:float
 ##What rotation (half in either direction) the projectile can go from it's spawn position at ready
 @export var inaccuracy:int
+##How far the projectile will travel before destroying itself. Will never destroy itself it this is set to 0
+@export var decay_distance:int = 0
 
 @export_group("Impact")
 ##How far and enemy will be moved (rotated by rotation) when hit. Enemies regain control at <10 total speed

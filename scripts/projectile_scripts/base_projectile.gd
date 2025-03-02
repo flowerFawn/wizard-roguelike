@@ -2,10 +2,12 @@ extends Area2D
 @export var projectile_stats:ProjectileStats
 var current_speed:float
 var remaining_pierce:int
+var distance_traveled:int = 0
 var r = RandomNumberGenerator.new()
 
 func move_speed_rotated(speed:float, delta:float):
 	position += Vector2(speed, 0).rotated(global_rotation) * delta
+	distance_traveled += (Vector2(speed, 0).rotated(global_rotation) * delta).length()
 
 func connect_entered_signal_to_self():
 	connect(&"body_entered", on_body_entered)
@@ -46,9 +48,16 @@ func destroy_self():
 	self.queue_free()
 
 func setup():
+	r.randomize()
 	add_inaccuracy()
 	current_speed = projectile_stats.speed
 	remaining_pierce = projectile_stats.pierce
+	
+	
+func destroy_if_reached_decay_distance():
+	if projectile_stats.decay_distance != 0 and distance_traveled > projectile_stats.decay_distance:
+		destroy_self()
+		
 	
 	
 func add_inaccuracy():
