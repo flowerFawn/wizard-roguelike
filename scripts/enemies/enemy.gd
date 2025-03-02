@@ -11,7 +11,13 @@ var tome_scene:PackedScene = preload("res://scenes/objects/tome.tscn")
 var current_hp:int 
 
 func _ready():
+	setup()
+	
+	
+func setup():
 	current_hp = enemy_stats.max_hp
+	$Sprite.texture = enemy_stats.sprite
+	$CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
 	
 func knock(impact):
 	if impact.length() * enemy_stats.knockback_multiplier > 15:
@@ -149,7 +155,8 @@ func is_wizard_in_los():
 	
 #region GETTERS
 func get_wizard_node():
-	return get_parent().get_node("Wizard")
+	#should only be one wizard, which this will return
+	return get_tree().get_nodes_in_group(&"Wizard")[0]
 #endregion
 	
 #region STATE CHANGES

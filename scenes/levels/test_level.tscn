@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cl32m6w8bebgr" path="res://scenes/levels/level_nodes.tscn" id="1_h2qu3"]
 [ext_resource type="Resource" uid="uid://c7yswxtqv7ccu" path="res://resources/level_generation_settings/basic.tres" id="2_isbm5"]
 [ext_resource type="PackedScene" uid="uid://dualtyllo73s1" path="res://scenes/wizard.tscn" id="2_not07"]
-[ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="4_g4q18"]
 [ext_resource type="PackedScene" uid="uid://blgc3yb8u52lw" path="res://scenes/objects/tome.tscn" id="6_rxbal"]
+[ext_resource type="PackedScene" uid="uid://bqhfc41qljsaj" path="res://scenes/enemies/goblin.tscn" id="7_3ktlx"]
 [ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="7_32qqv"]
 
 [node name="Level" type="Node2D"]
@@ -15,9 +15,6 @@ level_generation_settings = ExtResource("2_isbm5")
 
 [node name="Wizard" parent="." instance=ExtResource("2_not07")]
 position = Vector2(26, 0)
-
-[node name="Enemy" parent="." instance=ExtResource("4_g4q18")]
-position = Vector2(237, -11)
 
 [node name="LevelNodes" parent="." instance=ExtResource("1_h2qu3")]
 
@@ -32,3 +29,6 @@ tome_settings = ExtResource("7_32qqv")
 [node name="Tome3" parent="." instance=ExtResource("6_rxbal")]
 position = Vector2(113, 10)
 tome_settings = ExtResource("7_32qqv")
+
+[node name="Node2D" parent="." instance=ExtResource("7_3ktlx")]
+position = Vector2(222, -23)

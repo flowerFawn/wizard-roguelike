@@ -1,17 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://ikceabt3cia7"]
+[gd_scene load_steps=3 format=3 uid="uid://ikceabt3cia7"]
 
-[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1_ak40r"]
-[ext_resource type="Texture2D" uid="uid://dfd6act1rdr3p" path="res://assets/enemy_sprites/goblin_placeholder.png" id="2_dt2hs"]
-[ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="2_k5smg"]
-[ext_resource type="Script" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="2_owco6"]
-
-[sub_resource type="Resource" id="Resource_6ce13"]
-script = ExtResource("2_owco6")
-max_hp = 100
-speed = 100
-knockback_multiplier = 1.0
-tome_chance_on_death = 100.0
-dropped_tome_settings = ExtResource("2_k5smg")
+[ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="1_6yqog"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vvjbv"]
 radius = 16.0
@@ -20,11 +9,9 @@ radius = 16.0
 z_index = 1
 collision_layer = 2
 collision_mask = 4
-script = ExtResource("1_ak40r")
-enemy_stats = SubResource("Resource_6ce13")
 
-[node name="GoblinPlaceholder" type="Sprite2D" parent="."]
-texture = ExtResource("2_dt2hs")
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_6yqog")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_vvjbv")
