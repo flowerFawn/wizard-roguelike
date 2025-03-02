@@ -1,14 +1,14 @@
 extends Area2D
 
-@export var spell_list:SpellList
-@export var gambling_tome:bool = true
-@export var single_spell_takeable:bool = true
+@export var tome_settings:TomeSettings
+
 func _ready() -> void:
 	connect("body_entered", on_body_entered)
 	
 func on_body_entered(body):
 	if body.is_in_group(&"Wizard"):
-		get_spell_selector_control().start_selection(gambling_tome, spell_list, single_spell_takeable)
+		get_spell_selector_control().start_selection(tome_settings.gambling_tome, \
+		tome_settings.spell_list, tome_settings.single_spell_takeable)
 		queue_free()
 		
 		

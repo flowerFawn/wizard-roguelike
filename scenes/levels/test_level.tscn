@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dualtyllo73s1" path="res://scenes/wizard.tscn" id="2_not07"]
 [ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="4_g4q18"]
 [ext_resource type="PackedScene" uid="uid://blgc3yb8u52lw" path="res://scenes/objects/tome.tscn" id="6_rxbal"]
-[ext_resource type="Resource" uid="uid://dljwcwmq2ldk1" path="res://resources/custom_resources/spell_lists/generic_spell_list.tres" id="7_kso3h"]
+[ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="7_32qqv"]
 
 [node name="Level" type="Node2D"]
 
@@ -22,5 +22,5 @@ position = Vector2(237, -11)
 [node name="LevelNodes" parent="." instance=ExtResource("1_h2qu3")]
 
 [node name="Tome" parent="." instance=ExtResource("6_rxbal")]
-position = Vector2(352, 11)
-spell_list = ExtResource("7_kso3h")
+position = Vector2(273, -15)
+tome_settings = ExtResource("7_32qqv")
