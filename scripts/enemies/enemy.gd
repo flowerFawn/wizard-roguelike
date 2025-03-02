@@ -1,9 +1,12 @@
 extends StaticBody2D
 class_name Enemy
+
 var state:String = "idle"
 var velocity:Vector2 = Vector2(0, 0)
 var r = RandomNumberGenerator.new()
+var tome_scene:PackedScene = preload("res://scenes/objects/tome.tscn")
 @export var enemy_stats: EnemyStats
+
 
 var current_hp:int 
 
@@ -114,7 +117,19 @@ func take_damage(damage:int, damage_type:StringName):
 			await get_tree().create_timer(0.05).timeout
 	
 func destroy_self():
+	state = "dying"
+	var tome_drop_roll = r.randi_range(1, 100)
+	if tome_drop_roll <= enemy_stats.tome_chance_on_death:
+		create_tome()
 	queue_free()
+	
+func create_tome():
+	var tome_instance:Node = tome_scene.instantiate()
+	tome_instance.global_position = global_position
+	tome_instance.tome_settings = enemy_stats.dropped_tome_settings
+	#gets the object holder node. should only be one
+	get_tree().get_nodes_in_group(&"Object Holder")[0].add_child(tome_instance)
+	
 	
 	
 func aim_length_limited_raycast(target):

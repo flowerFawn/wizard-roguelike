@@ -8,3 +8,9 @@ extends Resource
 @export var speed:int
 ##Impact from projectiles will be multiplied by this, 0 is none, 1 is standard, 2 is double, ect.
 @export var knockback_multiplier:float
+
+@export_group("Death")
+##Chance (as a percentage) that the enemy will drop a tome on death
+@export var tome_chance_on_death:float = 0
+##TomeSettings of a tome that is dropped on death
+@export var dropped_tome_settings:TomeSettings

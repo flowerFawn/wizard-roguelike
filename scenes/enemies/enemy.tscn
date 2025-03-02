@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://ikceabt3cia7"]
+[gd_scene load_steps=7 format=3 uid="uid://ikceabt3cia7"]
 
 [ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1_ak40r"]
 [ext_resource type="Texture2D" uid="uid://dfd6act1rdr3p" path="res://assets/enemy_sprites/goblin_placeholder.png" id="2_dt2hs"]
+[ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="2_k5smg"]
 [ext_resource type="Script" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="2_owco6"]
 
 [sub_resource type="Resource" id="Resource_6ce13"]
@@ -9,6 +10,8 @@ script = ExtResource("2_owco6")
 max_hp = 100
 speed = 100
 knockback_multiplier = 1.0
+tome_chance_on_death = 100.0
+dropped_tome_settings = ExtResource("2_k5smg")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vvjbv"]
 radius = 16.0

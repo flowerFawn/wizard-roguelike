@@ -8,3 +8,5 @@
 
 [node name="CanvasLayer" parent="." groups=["Spell Picker Canvas"] instance=ExtResource("1_h72b4")]
 visible = false
+
+[node name="Objects" type="Node2D" parent="." groups=["Object Holder"]]
