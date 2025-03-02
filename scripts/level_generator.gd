@@ -13,16 +13,23 @@ func create_cell(cell, link_point):
 	cell_instance = cell
 	cell_instance.global_position = link_point.global_position
 	$Cells.add_child(cell_instance)
-	populate_cell(cell_instance)
+	populate_cell(cell_instance, true)
 
 	return cell_instance.get_node("LinkPoint")
 
-func populate_cell(cell_instance):
+func populate_cell(cell_instance, random:bool=true):
 	var danger_points:int = level_generation_settings.danger_points
 	var enemy_spawners:Array[Node] = cell_instance.get_node("EnemySpawns").get_children()
 	while danger_points > 0:
-		for enemy_spawner in enemy_spawners:
-			danger_points = spawn_enemy_with_points(danger_points, enemy_spawner.global_position)
+		if random:
+			for enemy_spawner in enemy_spawners:
+				danger_points = spawn_random_enemy(danger_points, enemy_spawner.global_position)
+		else:
+			for enemy_spawner in enemy_spawners:
+				danger_points = spawn_enemy_with_points(danger_points, enemy_spawner.global_position)
+			
+			
+
 		
 func spawn_enemy_with_points(danger_points:int, spawn_position:Vector2):
 	var enemy_instance:Node
@@ -34,12 +41,24 @@ func spawn_enemy_with_points(danger_points:int, spawn_position:Vector2):
 			break
 	if not can_afford_any_spawn:
 		danger_points = 0
-		enemy_instance = level_generation_settings.possible_enemies[\
-		len(level_generation_settings.possible_enemies) - 1].instantiate()
+		enemy_instance = get_lowest_danger_enemy().instantiate()
 	if can_afford_any_spawn:
 		add_enemy_to_scene(enemy_instance, spawn_position)
 		danger_points -= enemy_instance.get_node("Enemy").enemy_stats.danger_points
 	return danger_points
+	
+func spawn_random_enemy(danger_points:int, spawn_position:Vector2):
+	var enemy_instance:Node
+	enemy_instance = level_generation_settings.possible_enemies.pick_random().instantiate()
+	if danger_points >= enemy_instance.get_node("Enemy").enemy_stats.danger_points:
+		add_enemy_to_scene(enemy_instance, spawn_position)
+		danger_points -= enemy_instance.get_node("Enemy").enemy_stats.danger_points
+	else:
+		enemy_instance.free()
+		if danger_points < get_danger_points(get_lowest_danger_enemy()):
+			danger_points = 0
+	return danger_points
+	
 	
 func add_enemy_to_scene(enemy, spawn_position):
 	enemy.global_position = spawn_position
@@ -48,6 +67,11 @@ func add_enemy_to_scene(enemy, spawn_position):
 func get_enemy_holder():
 	#should only be one enemy holder, which this will return
 	return get_tree().get_nodes_in_group(&"Enemy Holder")[0]
+
+func get_lowest_danger_enemy():
+	return level_generation_settings.possible_enemies[\
+	len(level_generation_settings.possible_enemies) - 1]
+
 
 
 func sort_enemy_list():
