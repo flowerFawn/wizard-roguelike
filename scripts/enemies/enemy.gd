@@ -51,6 +51,8 @@ func idle_state(delta):
 
 func aware_state(delta):
 	deal_damage()
+	aware_actions()
+	
 	aim_length_limited_raycast(get_wizard_node().global_position - global_position)
 	update_known_wizard_position()
 	set_pathfinding_target_position(get_new_target_position())
@@ -119,6 +121,11 @@ func deal_damage():
 				on_contact_damage_cooldown = true
 				await get_tree().create_timer(CONTACT_DAMAGE_COOLDOWN).timeout
 				on_contact_damage_cooldown = false
+
+func aware_actions():
+	pass
+
+
 
 func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:int):
 	return start_velocity - Vector2(decay_amount, 0).rotated(start_velocity.angle()) * delta

@@ -41,7 +41,7 @@ func collision_impact(body):
 		
 		
 func deal_damage(body, damage, damage_type):
-	if body is Enemy:
+	if body.has_method("take_damage"):
 		body.take_damage(damage, damage_type)
 
 func destroy_self():

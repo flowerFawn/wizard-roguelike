@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=5 format=3 uid="uid://chnmxolws78o2"]
+
+[ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/bolt.tscn" id="1_angbr"]
+[ext_resource type="Resource" uid="uid://dnbouf5mgsipi" path="res://resources/custom_resources/projectiles/goblin_pebble.tres" id="2_mssrd"]
+[ext_resource type="Script" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="3_sjacs"]
+[ext_resource type="Texture2D" uid="uid://dfd6act1rdr3p" path="res://assets/enemy_sprites/goblin_placeholder.png" id="4_pnhox"]
+
+[resource]
+script = ExtResource("3_sjacs")
+max_hp = 40
+speed = 50
+knockback_multiplier = 1.0
+danger_points = 15
+contact_damage = 5
+hitbox_radius = 16
+sprite = ExtResource("4_pnhox")
+tome_chance_on_death = 0.0
+projectile = ExtResource("1_angbr")
+projectile_stats = ExtResource("2_mssrd")
+projectile_cooldown = 1.0

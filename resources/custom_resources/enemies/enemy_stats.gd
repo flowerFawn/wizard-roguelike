@@ -30,3 +30,12 @@ extends Resource
 @export var tome_chance_on_death:float = 0
 ##TomeSettings of a tome that is dropped on death.
 @export var dropped_tome_settings:TomeSettings
+
+##Not all enemies will need these stats
+@export_group("As Required")
+##The projectile that will be instanced when a projectile is fired
+@export var projectile:PackedScene
+##The projectile stats used for the instanced projectile
+@export var projectile_stats:ProjectileStats
+##Time after creating a projectile that the enemy cannot fire for, in seconds.
+@export var projectile_cooldown:float

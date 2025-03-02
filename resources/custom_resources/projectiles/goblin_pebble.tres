@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ProjectileStats" load_steps=3 format=3 uid="uid://dnbouf5mgsipi"]
+
+[ext_resource type="Script" path="res://resources/custom_resources/projectiles/projectile_stats.gd" id="1_m4yp2"]
+[ext_resource type="Texture2D" uid="uid://mavwitkaao2u" path="res://assets/projectile_sprites/goblin_pebble.png" id="2_letpn"]
+
+[resource]
+script = ExtResource("1_m4yp2")
+speed = 150.0
+pierce = 0
+speed_gain = 0.0
+inaccuracy = 20
+decay_distance = 0
+impact = 0.0
+damage = 15.0
+damage_type = "Physical"
+targeted_groups = Array[String](["Wizard", "Environment"])
+hitbox_radius = 5
+texture = ExtResource("2_letpn")
