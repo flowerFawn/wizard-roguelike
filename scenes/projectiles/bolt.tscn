@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="2_7tc4p"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tifkb"]
+resource_local_to_scene = true
 
 [node name="Bolt" type="Area2D"]
 collision_layer = 0

@@ -18,5 +18,5 @@ position = Vector2(26, 0)
 [node name="LevelNodes" parent="." instance=ExtResource("1_h2qu3")]
 
 [node name="Tome" parent="." instance=ExtResource("6_rxbal")]
-position = Vector2(113, 10)
+position = Vector2(27, 1)
 tome_settings = ExtResource("7_32qqv")
