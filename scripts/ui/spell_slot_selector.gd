@@ -18,7 +18,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 		new_spell = data.spell
 		if is_only_single_spell_takeable():
 			get_tree().call_group(&"pickable_spells", "lose_spell_choice")
-			
+			remove_only_single_spell_takeable()
 		data.change_spell(current_spell)
 		change_spell(new_spell)
 
@@ -42,10 +42,7 @@ func display_spell():
 
 func is_only_single_spell_takeable():
 	#gets the control root of the scene
-	if get_parent().get_parent().get_parent().single_spell_takeable:
-		return true
-	else:
-		return false
+	return get_parent().get_parent().get_parent().single_spell_takeable
 
 func remove_only_single_spell_takeable():
 	#gets the control root of the scene
