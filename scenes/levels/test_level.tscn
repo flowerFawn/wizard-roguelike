@@ -24,3 +24,11 @@ position = Vector2(237, -11)
 [node name="Tome" parent="." instance=ExtResource("6_rxbal")]
 position = Vector2(273, -15)
 tome_settings = ExtResource("7_32qqv")
+
+[node name="Tome2" parent="." instance=ExtResource("6_rxbal")]
+position = Vector2(190, -49)
+tome_settings = ExtResource("7_32qqv")
+
+[node name="Tome3" parent="." instance=ExtResource("6_rxbal")]
+position = Vector2(113, 10)
+tome_settings = ExtResource("7_32qqv")

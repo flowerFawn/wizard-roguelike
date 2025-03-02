@@ -21,4 +21,3 @@ func display_spell():
 
 func lose_spell_choice():
 	change_spell(load("res://resources/custom_resources/spells/blank_spell.tres"))
-	display_spell()
