@@ -7,6 +7,7 @@ var r = RandomNumberGenerator.new()
 var tome_scene:PackedScene = preload("res://scenes/objects/tome.tscn")
 var old_position:Vector2
 var on_contact_damage_cooldown:bool = false
+var last_known_wizard_position:Vector2
 
 
 @export var enemy_stats: EnemyStats
@@ -52,6 +53,7 @@ func aware_state(delta):
 	deal_damage()
 	aim_length_limited_raycast(get_wizard_node().global_position - global_position)
 	update_known_wizard_position()
+	set_pathfinding_target_position(get_new_target_position())
 	
 	velocity = get_vector_to_move_towards_path_point()
 	move_and_collide(velocity * delta)
@@ -89,18 +91,20 @@ func idle_wander():
 	old_position = position
 		
 		
-		
 func get_vector_to_move_towards_path_point():
 	velocity = get_vector_to_path_point(enemy_stats.speed)
 	if $PathfindingAgent.is_target_reached():
 		velocity = Vector2(0, 0)
 	return velocity
+	
+func get_new_target_position():
+	return last_known_wizard_position
 #endregion
 
 
 func update_known_wizard_position():
 	if is_wizard_in_los():
-		set_pathfinding_target_position($RayCast.get_collider().global_position)
+		last_known_wizard_position = $RayCast.get_collider().global_position
 	else:
 		if $PathfindingAgent.is_target_reached():
 			set_state("idle")

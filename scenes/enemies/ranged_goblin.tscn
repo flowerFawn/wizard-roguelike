@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://deoxyci5vcjci"]
+
+[ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="1_ft85v"]
+[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="2_hhr38"]
+[ext_resource type="Script" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="3_aw503"]
+[ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="4_kbsow"]
+
+[sub_resource type="Resource" id="Resource_nkewf"]
+script = ExtResource("3_aw503")
+max_hp = 40
+speed = 50
+knockback_multiplier = 1.0
+danger_points = 15
+contact_damage = 5
+hitbox_radius = 16
+sprite = ExtResource("4_kbsow")
+tome_chance_on_death = 0.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_ft85v")]
+script = ExtResource("2_hhr38")
+enemy_stats = SubResource("Resource_nkewf")
