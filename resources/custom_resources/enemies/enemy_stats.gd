@@ -8,6 +8,8 @@ extends Resource
 @export var speed:int
 ##Impact from projectiles will be multiplied by this, 0 is none, 1 is standard, 2 is double, ect.
 @export var knockback_multiplier:float
+##The "cost" for a level generator to spawn this enemy
+@export var danger_points:int
 
 @export_group("Appearance")
 ##Radius of the hitbox. Normally half the width of the sprite.

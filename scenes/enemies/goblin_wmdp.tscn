@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://cvmd50q4mtl40"]
+
+[ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="1_ktrwh"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="2_8lf27"]
+[ext_resource type="Resource" uid="uid://c30mpgpy7lb77" path="res://resources/custom_resources/enemies/goblin_with_more_dangerpoints.tres" id="3_7ejd1"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_ktrwh")]
+script = ExtResource("2_8lf27")
+enemy_stats = ExtResource("3_7ejd1")

@@ -9,6 +9,7 @@ script = ExtResource("1_nutld")
 max_hp = 40
 speed = 120
 knockback_multiplier = 1.2
+danger_points = 10
 hitbox_radius = 16
 sprite = ExtResource("2_4716x")
 tome_chance_on_death = 5.0

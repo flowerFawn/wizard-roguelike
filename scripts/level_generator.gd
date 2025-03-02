@@ -2,11 +2,69 @@ extends Node2D
 
 @export var level_generation_settings: GenerationSettings
 func _ready() -> void:
+	sort_enemy_list()
 	var link_point = self
-	var cell_instance:Node
 	for i in range(level_generation_settings.cell_count):
-		cell_instance = level_generation_settings.possible_cells.pick_random().instantiate()
-		cell_instance.global_position = link_point.global_position
-		$Cells.add_child(cell_instance)
-		link_point = cell_instance.get_node("LinkPoint")
+		link_point = create_cell(level_generation_settings.possible_cells.pick_random().instantiate(), link_point)
 		
+#returns the link_point
+func create_cell(cell, link_point):
+	var cell_instance:Node
+	cell_instance = cell
+	cell_instance.global_position = link_point.global_position
+	populate_cell(cell_instance)
+	$Cells.add_child(cell_instance)
+
+	return cell_instance.get_node("LinkPoint")
+
+func populate_cell(cell_instance):
+	var danger_points:int = level_generation_settings.danger_points
+	var enemy_spawners:Array[Node] = cell_instance.get_node("EnemySpawns").get_children()
+	for enemy_spawner in enemy_spawners:
+		danger_points = spawn_enemy_with_points(danger_points, enemy_spawner.global_position)
+	print(danger_points)
+		
+func spawn_enemy_with_points(danger_points:int, spawn_position:Vector2):
+	var enemy_instance:Node
+	var can_afford_any_spawn:bool = false
+	for enemy in level_generation_settings.possible_enemies:
+		if get_danger_points(enemy) <= danger_points:
+			enemy_instance = enemy.instantiate()
+			can_afford_any_spawn = true
+			break
+	if not can_afford_any_spawn:
+		enemy_instance = level_generation_settings.possible_enemies[\
+		len(level_generation_settings.possible_enemies) - 1].instantiate()
+	if can_afford_any_spawn:
+		add_enemy_to_scene(enemy_instance, spawn_position)
+		danger_points -= enemy_instance.get_node("Enemy").enemy_stats.danger_points
+	return danger_points
+	
+func add_enemy_to_scene(enemy, spawn_position):
+	enemy.global_position = spawn_position
+	get_enemy_holder().add_child(enemy)
+
+func get_enemy_holder():
+	#should only be one enemy holder, which this will return
+	return get_tree().get_nodes_in_group(&"Enemy Holder")[0]
+
+
+func sort_enemy_list():
+	level_generation_settings.possible_enemies.sort_custom(sort_by_danger_points)
+
+func sort_by_danger_points(a, b):
+	#sorts in descending order
+	if get_danger_points(a) < get_danger_points(b):
+		return false
+	else:
+		return true
+
+
+func get_danger_points(enemy_packed_scene:PackedScene):
+	#instances them to get their danger points
+	#probably inefficient but idk any other way
+	#make it better if you can
+	var enemy_as_instance:Node = enemy_packed_scene.instantiate()
+	var danger_points:int = enemy_as_instance.get_node("Enemy").enemy_stats.danger_points
+	enemy_as_instance.free()
+	return danger_points

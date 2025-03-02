@@ -10,3 +10,14 @@ tile_set = ExtResource("1_iyyek")
 
 [node name="LinkPoint" type="Node2D" parent="."]
 position = Vector2(736, -448)
+
+[node name="EnemySpawns" type="Node2D" parent="."]
+
+[node name="Node2D" type="Node2D" parent="EnemySpawns"]
+position = Vector2(185, -104)
+
+[node name="Node2D2" type="Node2D" parent="EnemySpawns"]
+position = Vector2(306, -72)
+
+[node name="Node2D3" type="Node2D" parent="EnemySpawns"]
+position = Vector2(185, 48)
