@@ -9,6 +9,8 @@ extends Resource
 @export var pierce:int = 0
 ##What percent, as a multiplier, the speed will increase by each second
 @export var speed_gain:float
+##What rotation (half in either direction) the projectile can go from it's spawn position at ready
+@export var inaccuracy:int
 
 @export_group("Impact")
 ##How far and enemy will be moved (rotated by rotation) when hit. Enemies regain control at <10 total speed

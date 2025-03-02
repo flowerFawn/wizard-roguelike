@@ -2,6 +2,7 @@ extends Area2D
 @export var projectile_stats:ProjectileStats
 var current_speed:float
 var remaining_pierce:int
+var r = RandomNumberGenerator.new()
 
 func move_speed_rotated(speed:float, delta:float):
 	position += Vector2(speed, 0).rotated(global_rotation) * delta
@@ -45,8 +46,14 @@ func destroy_self():
 	self.queue_free()
 
 func setup():
+	add_inaccuracy()
 	current_speed = projectile_stats.speed
 	remaining_pierce = projectile_stats.pierce
+	
+	
+func add_inaccuracy():
+	#adds a number between nevative half the inaccuracy and positive half the inaccuracy
+	rotation_degrees += r.randi_range(-projectile_stats.inaccuracy / 2, projectile_stats.inaccuracy / 2)
 	
 func gain_speed_exponential(speed:int, gain:float, delta:float):
 	return speed + speed * gain * delta

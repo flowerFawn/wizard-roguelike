@@ -8,6 +8,7 @@ script = ExtResource("1_084wf")
 speed = 500.0
 pierce = 0
 speed_gain = 0.0
+inaccuracy = 50
 impact = 0.0
 damage = 2.0
 damage_type = "Physical"
