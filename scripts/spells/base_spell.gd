@@ -7,7 +7,9 @@ func try_cast():
 
 
 func get_projectile_holder_node():
-	return get_tree().get_current_scene().get_node("Projectiles")
+	#returns the first projectile holder node in the array
+	#there should only be one, but idk something might get messed up
+	return get_tree().get_nodes_in_group(&"Projectile Holder")[0]
 	
 ##will only work in trees set up how they should be, with the wizard as a child of the root
 func get_wizard_node():

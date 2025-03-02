@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellList" load_steps=7 format=3 uid="uid://dljwcwmq2ldk1"]
+
+[ext_resource type="Script" path="res://resources/custom_resources/spell_lists/spell_list.gd" id="1_kswt0"]
+[ext_resource type="Script" path="res://resources/custom_resources/spells/spell.gd" id="2_km3a2"]
+[ext_resource type="Resource" uid="uid://c6jhns5slejrh" path="res://resources/custom_resources/spells/crystal_shard.tres" id="3_ddlwn"]
+[ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/custom_resources/spells/firebolt.tres" id="4_xgrpj"]
+[ext_resource type="Resource" uid="uid://un1e5dcmh6d5" path="res://resources/custom_resources/spells/rock.tres" id="5_n1qe5"]
+[ext_resource type="Resource" uid="uid://g0b3y7r6fusb" path="res://resources/custom_resources/spells/blank_spell.tres" id="6_0l0k6"]
+
+[resource]
+script = ExtResource("1_kswt0")
+spell_list = Array[ExtResource("2_km3a2")]([ExtResource("3_ddlwn"), ExtResource("4_xgrpj"), ExtResource("5_n1qe5"), ExtResource("6_0l0k6")])

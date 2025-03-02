@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cl32m6w8bebgr"]
+
+[ext_resource type="PackedScene" uid="uid://vi247t7shxcs" path="res://scenes/ui/spell_selector.tscn" id="1_h72b4"]
+
+[node name="LevelNodes" type="Node2D"]
+
+[node name="Projectiles" type="Node2D" parent="." groups=["Projectile Holder"]]
+
+[node name="CanvasLayer" parent="." groups=["Spell Picker Canvas"] instance=ExtResource("1_h72b4")]
