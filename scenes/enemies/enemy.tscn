@@ -3,9 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="1_6yqog"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vvjbv"]
+resource_local_to_scene = true
 radius = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cbwh1"]
+resource_local_to_scene = true
 radius = 16.0
 
 [node name="Enemy" type="StaticBody2D" groups=["Enemy"]]
