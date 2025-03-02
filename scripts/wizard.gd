@@ -1,6 +1,7 @@
 extends CharacterBody2D
 var is_sprinting:bool = false
 var invincibility_frames:bool = false
+var dead:bool = false
 
 var current_hp:int = 100
 var max_hp:int = 100
@@ -12,8 +13,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	is_sprinting = update_sprinting_status()
-	velocity = set_wizard_velocity()
+	if not dead:
+		is_sprinting = update_sprinting_status()
+		velocity = set_wizard_velocity()
 	
 	move_and_slide()
 
@@ -55,9 +57,13 @@ func set_spells_from_wizardinfo():
 		
 		
 func take_damage(damage:int, damage_type:StringName):
-	if not invincibility_frames:
-		current_hp -= damage
-		print(current_hp)
-		invincibility_frames = true
-		await get_tree().create_timer(0.5).timeout
-		invincibility_frames = false
+	current_hp -= damage
+	print(current_hp)
+	if current_hp <= 0:
+		die()
+		
+func die():
+	dead = true
+	visible = false
+	velocity = Vector2(0, 0)
+	set_collision_layer_value(4, false)

@@ -6,6 +6,9 @@ var velocity:Vector2 = Vector2(0, 0)
 var r = RandomNumberGenerator.new()
 var tome_scene:PackedScene = preload("res://scenes/objects/tome.tscn")
 var old_position:Vector2
+var on_contact_damage_cooldown:bool = false
+
+
 @export var enemy_stats: EnemyStats
 
 
@@ -104,9 +107,14 @@ func update_known_wizard_position():
 
 
 func deal_damage():
-	for body in $DamageBox.get_overlapping_bodies():
-		if body.is_in_group(&"Wizard"):
-			body.take_damage(enemy_stats.contact_damage, &"Physical")
+	const CONTACT_DAMAGE_COOLDOWN:float = 0.5
+	if not on_contact_damage_cooldown:
+		for body in $DamageBox.get_overlapping_bodies():
+			if body.is_in_group(&"Wizard"):
+				body.take_damage(enemy_stats.contact_damage, &"Physical")
+				on_contact_damage_cooldown = true
+				await get_tree().create_timer(CONTACT_DAMAGE_COOLDOWN).timeout
+				on_contact_damage_cooldown = false
 
 func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:int):
 	return start_velocity - Vector2(decay_amount, 0).rotated(start_velocity.angle()) * delta
