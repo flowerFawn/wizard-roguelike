@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellList" load_steps=4 format=3 uid="uid://doq4wtc0dl2x4"]
+
+[ext_resource type="Script" path="res://resources/custom_resources/spell_lists/spell_list.gd" id="1_5v5gf"]
+[ext_resource type="Script" path="res://resources/custom_resources/spells/spell.gd" id="2_rlng3"]
+[ext_resource type="Resource" uid="uid://g0b3y7r6fusb" path="res://resources/custom_resources/spells/blank_spell.tres" id="3_db4r6"]
+
+[resource]
+script = ExtResource("1_5v5gf")
+spell_list = Array[ExtResource("2_rlng3")]([ExtResource("3_db4r6"), ExtResource("3_db4r6"), ExtResource("3_db4r6")])

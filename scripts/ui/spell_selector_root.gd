@@ -1,16 +1,18 @@
 extends Control
 
 @export var single_spell_takeable:bool = false
+var blank_spell_list:SpellList = preload("res://resources/custom_resources/spell_lists/blank_spells.tres")
 #@export var possible_gambled_spells: SpellList
 var r = RandomNumberGenerator.new()
 
 
 	
-func set_spells(gamble_for_spells:bool, spell_list:SpellList):
+func set_spells(gamble_for_spells:bool, spell_list:SpellList, single_spell_only:bool=true):
 	var choosable_spells:Array[Spell]
 
 	choosable_spells = get_spells_from_list_or_gamble(gamble_for_spells, spell_list)
 	set_spell_selector_spells(choosable_spells)
+	single_spell_takeable = single_spell_only
 
 func gamble_spells(possible_spells:Array[Spell]):
 	const SPELLS_TO_BE_CHOSEN_FROM_COUNT:int = 3
@@ -40,3 +42,11 @@ func get_spells_from_list_or_gamble(gamble_for_spells:bool, spell_list:SpellList
 	else:
 		return spell_list.spell_list
 			
+
+func finalise_spell_selection():
+	#gets the canvaslayer that contains the spell selection
+	get_parent().visible = false
+	#should only be one wizard, if this changes use an if statement or something
+	get_tree().get_nodes_in_group(&"Wizard")[0].set_spells_from_wizardinfo()
+	#makes all the spells blank when it goes just incase
+	set_spells(false, blank_spell_list)
