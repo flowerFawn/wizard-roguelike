@@ -20,9 +20,9 @@ func create_cell(cell, link_point):
 func populate_cell(cell_instance):
 	var danger_points:int = level_generation_settings.danger_points
 	var enemy_spawners:Array[Node] = cell_instance.get_node("EnemySpawns").get_children()
-	for enemy_spawner in enemy_spawners:
-		danger_points = spawn_enemy_with_points(danger_points, enemy_spawner.global_position)
-	print(danger_points)
+	while danger_points > 0:
+		for enemy_spawner in enemy_spawners:
+			danger_points = spawn_enemy_with_points(danger_points, enemy_spawner.global_position)
 		
 func spawn_enemy_with_points(danger_points:int, spawn_position:Vector2):
 	var enemy_instance:Node
@@ -33,6 +33,7 @@ func spawn_enemy_with_points(danger_points:int, spawn_position:Vector2):
 			can_afford_any_spawn = true
 			break
 	if not can_afford_any_spawn:
+		danger_points = 0
 		enemy_instance = level_generation_settings.possible_enemies[\
 		len(level_generation_settings.possible_enemies) - 1].instantiate()
 	if can_afford_any_spawn:
