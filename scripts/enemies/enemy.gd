@@ -36,6 +36,8 @@ func _physics_process(delta: float) -> void:
 		knocked_state(delta)
 	elif state == "aware":
 		aware_state(delta)
+	elif state == "stuck":
+		pass
 
 #region STATE FUNCTION
 func idle_state(delta):
@@ -191,6 +193,16 @@ func set_state(new_state:String):
 			$PathfindingAgent.set_target_desired_distance(20)
 		"aware":
 			$PathfindingAgent.set_target_desired_distance(10)
+			
+func make_stuck(time_stuck):
+	var previous_state = state
+	set_state("stuck")
+	velocity = Vector2(0, 0)
+	await get_tree().create_timer(time_stuck).timeout
+	if previous_state != "stuck":
+		set_state(previous_state)
+	else:
+		set_state("aware")
 			
 func knock(impact):
 	if impact.length() * enemy_stats.knockback_multiplier > 15:

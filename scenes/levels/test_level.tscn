@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="7_32qqv"]
 
 [node name="Level" type="Node2D"]
+texture_repeat = 2
 
 [node name="LevelGenerator" parent="." instance=ExtResource("1_flpg5")]
 level_generation_settings = ExtResource("2_isbm5")
@@ -19,4 +20,8 @@ position = Vector2(26, 0)
 
 [node name="Tome" parent="." instance=ExtResource("6_rxbal")]
 position = Vector2(27, 1)
+tome_settings = ExtResource("7_32qqv")
+
+[node name="Tome2" parent="." instance=ExtResource("6_rxbal")]
+position = Vector2(61, 2)
 tome_settings = ExtResource("7_32qqv")

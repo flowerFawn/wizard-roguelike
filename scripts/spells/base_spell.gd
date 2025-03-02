@@ -1,4 +1,6 @@
 extends Node2D
+class_name SpellScript
+
 var is_on_cooldown = false
 var spell_stats: Spell
 func try_cast():
