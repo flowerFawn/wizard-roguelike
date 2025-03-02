@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://blgc3yb8u52lw"]
+
+[ext_resource type="Script" path="res://scripts/objects/tome.gd" id="1_l27br"]
+[ext_resource type="Texture2D" uid="uid://daoig2c6dpdt8" path="res://assets/objects/tome.png" id="1_ppwo5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pe6eh"]
+size = Vector2(25, 25)
+
+[node name="Tome" type="Area2D" groups=["Tome"]]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("1_l27br")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pe6eh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ppwo5")

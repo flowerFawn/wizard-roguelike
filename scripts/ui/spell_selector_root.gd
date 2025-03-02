@@ -50,3 +50,11 @@ func finalise_spell_selection():
 	get_tree().get_nodes_in_group(&"Wizard")[0].set_spells_from_wizardinfo()
 	#makes all the spells blank when it goes just incase
 	set_spells(false, blank_spell_list)
+	get_tree().paused = false
+	
+	
+func start_selection(gambling:bool, spell_list:SpellList, single_spell_takeable:bool):
+	get_tree().paused = true
+	#gets the canvaslayer that contains the spell selection
+	get_parent().visible = true
+	set_spells(gambling, spell_list, single_spell_takeable)

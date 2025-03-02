@@ -7,3 +7,4 @@
 [node name="Projectiles" type="Node2D" parent="." groups=["Projectile Holder"]]
 
 [node name="CanvasLayer" parent="." groups=["Spell Picker Canvas"] instance=ExtResource("1_h72b4")]
+visible = false

@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://cnhv560qqpvwo"]
+[gd_scene load_steps=8 format=3 uid="uid://cnhv560qqpvwo"]
 
 [ext_resource type="PackedScene" uid="uid://bff6ymejqprum" path="res://scenes/level_generator.tscn" id="1_flpg5"]
 [ext_resource type="PackedScene" uid="uid://cl32m6w8bebgr" path="res://scenes/levels/level_nodes.tscn" id="1_h2qu3"]
 [ext_resource type="Resource" uid="uid://c7yswxtqv7ccu" path="res://resources/level_generation_settings/basic.tres" id="2_isbm5"]
 [ext_resource type="PackedScene" uid="uid://dualtyllo73s1" path="res://scenes/wizard.tscn" id="2_not07"]
 [ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="4_g4q18"]
+[ext_resource type="PackedScene" uid="uid://blgc3yb8u52lw" path="res://scenes/objects/tome.tscn" id="6_rxbal"]
+[ext_resource type="Resource" uid="uid://dljwcwmq2ldk1" path="res://resources/custom_resources/spell_lists/generic_spell_list.tres" id="7_kso3h"]
 
 [node name="Level" type="Node2D"]
 
@@ -18,3 +20,7 @@ position = Vector2(26, 0)
 position = Vector2(237, -11)
 
 [node name="LevelNodes" parent="." instance=ExtResource("1_h2qu3")]
+
+[node name="Tome" parent="." instance=ExtResource("6_rxbal")]
+position = Vector2(352, 11)
+spell_list = ExtResource("7_kso3h")
