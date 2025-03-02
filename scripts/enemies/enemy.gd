@@ -15,6 +15,7 @@ func _ready():
 	
 	
 func setup():
+	r.randomize()
 	current_hp = enemy_stats.max_hp
 	$Sprite.texture = enemy_stats.sprite
 	$CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
