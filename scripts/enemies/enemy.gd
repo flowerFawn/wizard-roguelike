@@ -21,6 +21,7 @@ func setup():
 	current_hp = enemy_stats.max_hp
 	$Sprite.texture = enemy_stats.sprite
 	$CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
+	$DamageBox/CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
 	
 	
 
@@ -45,8 +46,10 @@ func idle_state(delta):
 
 
 func aware_state(delta):
+	deal_damage()
 	aim_length_limited_raycast(get_wizard_node().global_position - global_position)
 	update_known_wizard_position()
+	
 	velocity = get_vector_to_move_towards_path_point()
 	move_and_collide(velocity * delta)
 
@@ -100,7 +103,10 @@ func update_known_wizard_position():
 			set_state("idle")
 
 
-
+func deal_damage():
+	for body in $DamageBox.get_overlapping_bodies():
+		if body.is_in_group(&"Wizard"):
+			body.take_damage(enemy_stats.contact_damage, &"Physical")
 
 func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:int):
 	return start_velocity - Vector2(decay_amount, 0).rotated(start_velocity.angle()) * delta

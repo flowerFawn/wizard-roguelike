@@ -1,7 +1,12 @@
 extends CharacterBody2D
 var is_sprinting:bool = false
+var invincibility_frames:bool = false
 
-
+var current_hp:int = 100
+var max_hp:int = 100
+	
+	
+	
 func _ready() -> void:
 	set_spells_from_wizardinfo()
 
@@ -48,3 +53,11 @@ func set_spells_from_wizardinfo():
 	for i in range(5):
 		change_spell_slot(WizardInfo.equipped_spells[i], i + 1)
 		
+		
+func take_damage(damage:int, damage_type:StringName):
+	if not invincibility_frames:
+		current_hp -= damage
+		print(current_hp)
+		invincibility_frames = true
+		await get_tree().create_timer(0.5).timeout
+		invincibility_frames = false

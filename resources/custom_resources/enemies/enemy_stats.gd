@@ -11,6 +11,12 @@ extends Resource
 ##The "cost" for a level generator to spawn this enemy
 @export var danger_points:int
 
+@export_group("Effects")
+##The amount of damage done when touching the player
+@export var contact_damage:int
+
+
+
 @export_group("Appearance")
 ##Radius of the hitbox. Normally half the width of the sprite.
 @export var hitbox_radius:int = 16

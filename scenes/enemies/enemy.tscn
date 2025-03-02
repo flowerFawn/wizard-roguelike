@@ -1,8 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://ikceabt3cia7"]
+[gd_scene load_steps=4 format=3 uid="uid://ikceabt3cia7"]
 
 [ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="1_6yqog"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vvjbv"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cbwh1"]
 radius = 16.0
 
 [node name="Enemy" type="StaticBody2D" groups=["Enemy"]]
@@ -28,3 +31,10 @@ neighbor_distance = 10000.0
 target_position = Vector2(0, 0)
 collision_mask = 8
 hit_from_inside = true
+
+[node name="DamageBox" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageBox"]
+shape = SubResource("CircleShape2D_cbwh1")
