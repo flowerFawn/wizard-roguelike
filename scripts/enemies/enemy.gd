@@ -5,6 +5,7 @@ var state:String = "idle"
 var velocity:Vector2 = Vector2(0, 0)
 var r = RandomNumberGenerator.new()
 var tome_scene:PackedScene = preload("res://scenes/objects/tome.tscn")
+var old_position:Vector2
 @export var enemy_stats: EnemyStats
 
 
@@ -16,6 +17,7 @@ func _ready():
 	
 func setup():
 	r.randomize()
+	set_state("idle")
 	current_hp = enemy_stats.max_hp
 	$Sprite.texture = enemy_stats.sprite
 	$CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
@@ -80,14 +82,12 @@ func get_vector_to_path_point(speed):
 	return Vector2(speed, 0).rotated(get_angle_to(get_next_path_point()))
 	
 func idle_wander():
-	if $PathfindingAgent.is_target_reached():
-		set_pathfinding_target_position(position + \
+	if $PathfindingAgent.is_navigation_finished() or old_position.distance_squared_to(position) < 0.5:
+		set_pathfinding_target_position(global_position + \
 		Vector2(randi_range(-enemy_stats.speed, enemy_stats.speed),\
 		randi_range(-enemy_stats.speed, enemy_stats.speed)))
-		while not $PathfindingAgent.is_target_reachable():
-			set_pathfinding_target_position(position + \
-			Vector2(randi_range(-enemy_stats.speed, enemy_stats.speed),\
-			randi_range(-enemy_stats.speed, enemy_stats.speed)))
+	#if they get stuck they go somewhere else.
+	old_position = position
 		
 		
 		
@@ -166,11 +166,11 @@ func become_aware_of_wizard(wizard_position:Vector2):
 	set_state("aware")
 
 
-func set_state(new_state):
+func set_state(new_state:String):
 	state = new_state
 	match new_state:
 		"idle":
-			$PathfindingAgent.set_target_desired_distance(30)
+			$PathfindingAgent.set_target_desired_distance(20)
 		"aware":
 			$PathfindingAgent.set_target_desired_distance(10)
 #endregion

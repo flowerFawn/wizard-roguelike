@@ -14,10 +14,10 @@ position = Vector2(384, -224)
 [node name="EnemySpawns" type="Node2D" parent="."]
 
 [node name="Node2D" type="Node2D" parent="EnemySpawns"]
-position = Vector2(185, -104)
+position = Vector2(190, -100)
 
 [node name="Node2D2" type="Node2D" parent="EnemySpawns"]
-position = Vector2(306, -72)
+position = Vector2(298, -125)
 
 [node name="Node2D3" type="Node2D" parent="EnemySpawns"]
-position = Vector2(185, 48)
+position = Vector2(182, 29)

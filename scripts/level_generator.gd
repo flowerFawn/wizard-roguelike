@@ -12,8 +12,8 @@ func create_cell(cell, link_point):
 	var cell_instance:Node
 	cell_instance = cell
 	cell_instance.global_position = link_point.global_position
-	populate_cell(cell_instance)
 	$Cells.add_child(cell_instance)
+	populate_cell(cell_instance)
 
 	return cell_instance.get_node("LinkPoint")
 
