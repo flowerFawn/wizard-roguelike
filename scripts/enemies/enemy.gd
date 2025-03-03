@@ -2,12 +2,14 @@ extends StaticBody2D
 class_name Enemy
 
 var state:String = "idle"
+var previous_state:String = "idle"
 var velocity:Vector2 = Vector2(0, 0)
 var r = RandomNumberGenerator.new()
 var tome_scene:PackedScene = preload("res://scenes/objects/tome.tscn")
 var old_position:Vector2
 var on_contact_damage_cooldown:bool = false
 var last_known_wizard_position:Vector2
+
 
 
 @export var enemy_stats: EnemyStats
@@ -69,10 +71,10 @@ func knocked_state(delta):
 	#the move_and_collide in this if statement makes them move
 	#if it doesn't collide then move_and_collide returns null, so it stops if it hits something
 	if velocity.length() < 10:
-		set_state("idle")
+		set_state(previous_state)
 		velocity = Vector2(0, 0)
 	if  move_and_collide(velocity * delta) != null:
-		set_state("idle")
+		set_state(previous_state)
 		take_damage(velocity.length() / 2, &"Physical")
 #endregion
 
@@ -187,6 +189,7 @@ func become_aware_of_wizard(wizard_position:Vector2):
 
 
 func set_state(new_state:String):
+	previous_state = state
 	state = new_state
 	match new_state:
 		"idle":
@@ -195,14 +198,15 @@ func set_state(new_state:String):
 			$PathfindingAgent.set_target_desired_distance(10)
 			
 func make_stuck(time_stuck):
-	var previous_state = state
+	previous_state = state
+	var pre_stuck_state:String = state
 	set_state("stuck")
 	velocity = Vector2(0, 0)
 	await get_tree().create_timer(time_stuck).timeout
 	if previous_state != "stuck":
-		set_state(previous_state)
+		set_state(pre_stuck_state)
 	else:
-		set_state("aware")
+		set_state("idle")
 			
 func knock(impact):
 	if impact.length() * enemy_stats.knockback_multiplier > 15:
