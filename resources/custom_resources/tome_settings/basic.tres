@@ -7,4 +7,5 @@
 script = ExtResource("1_t2oyc")
 spell_list = ExtResource("2_5g261")
 gambling_tome = true
+option_count = 3
 single_spell_takeable = true

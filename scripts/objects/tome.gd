@@ -8,7 +8,7 @@ func _ready() -> void:
 func on_body_entered(body):
 	if body.is_in_group(&"Wizard"):
 		get_spell_selector_control().start_selection(tome_settings.gambling_tome, \
-		tome_settings.spell_list, tome_settings.single_spell_takeable)
+		tome_settings.spell_list, tome_settings.option_count, tome_settings.single_spell_takeable)
 		queue_free()
 		
 		
