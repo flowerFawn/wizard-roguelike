@@ -1,14 +1,19 @@
 [gd_scene load_steps=6 format=3 uid="uid://ce5y0d4i3kas4"]
 
-[ext_resource type="Script" path="res://scripts/enemies/dummy.gd" id="1_nk5vg"]
+[ext_resource type="Script" uid="uid://dsnex7ghi6qye" path="res://scripts/enemies/dummy.gd" id="1_nk5vg"]
 [ext_resource type="Texture2D" uid="uid://27gsadumjga8" path="res://icon.svg" id="1_nwcwp"]
-[ext_resource type="Script" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="2_o8un1"]
+[ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="2_o8un1"]
 
 [sub_resource type="Resource" id="Resource_7qhtb"]
 script = ExtResource("2_o8un1")
 max_hp = 999
 speed = 0
 knockback_multiplier = 0.0
+danger_points = 0
+contact_damage = 0
+hitbox_radius = 16
+tome_chance_on_death = 0.0
+projectile_cooldown = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4xiwo"]
 radius = 13.0

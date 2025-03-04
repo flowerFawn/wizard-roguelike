@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://c30mpgpy7lb77"]
 
 [ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="1_xibn6"]
-[ext_resource type="Script" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="2_cx1ts"]
+[ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="2_cx1ts"]
 [ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="3_bm44m"]
 
 [resource]
@@ -15,3 +15,4 @@ hitbox_radius = 16
 sprite = ExtResource("3_bm44m")
 tome_chance_on_death = 5.0
 dropped_tome_settings = ExtResource("1_xibn6")
+projectile_cooldown = 0.0

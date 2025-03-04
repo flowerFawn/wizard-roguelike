@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://deoxyci5vcjci"]
 
 [ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="1_ft85v"]
-[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="2_hhr38"]
+[ext_resource type="Script" uid="uid://bvuxb5wklbv6g" path="res://scripts/enemies/ranged_enemy.gd" id="2_hhr38"]
 [ext_resource type="Resource" uid="uid://chnmxolws78o2" path="res://resources/custom_resources/enemies/ranged_goblin.tres" id="3_5k6e8"]
 
 [node name="Node2D" type="Node2D"]

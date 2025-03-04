@@ -1,8 +1,14 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bhnhsaigye7t"]
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=2 format=3 uid="uid://bhnhsaigye7t"]
 
-[ext_resource type="Script" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="1_h3xnj"]
+[ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="1_h3xnj"]
 
 [resource]
 script = ExtResource("1_h3xnj")
 max_hp = 0
-knockback_resistance = 0.0
+speed = 0
+knockback_multiplier = 0.0
+danger_points = 0
+contact_damage = 0
+hitbox_radius = 16
+tome_chance_on_death = 0.0
+projectile_cooldown = 0.0

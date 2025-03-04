@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c83h1djseqm5t"]
 
 [ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="1_wt2oa"]
-[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="2_t3col"]
+[ext_resource type="Script" uid="uid://scypyuxi2nq6" path="res://scripts/enemies/enemy.gd" id="2_t3col"]
 [ext_resource type="Resource" uid="uid://6lt5ya6sqo7g" path="res://resources/custom_resources/enemies/big_goblin.tres" id="3_hbcr6"]
 
 [node name="Node2D" type="Node2D"]

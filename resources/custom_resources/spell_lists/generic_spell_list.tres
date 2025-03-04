@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SpellList" load_steps=8 format=3 uid="uid://dljwcwmq2ldk1"]
 
-[ext_resource type="Script" path="res://resources/custom_resources/spell_lists/spell_list.gd" id="1_kswt0"]
-[ext_resource type="Script" path="res://resources/custom_resources/spells/spell.gd" id="2_km3a2"]
+[ext_resource type="Script" uid="uid://bvf7fcwx0rnl6" path="res://resources/custom_resources/spell_lists/spell_list.gd" id="1_kswt0"]
+[ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="2_km3a2"]
 [ext_resource type="Resource" uid="uid://c6jhns5slejrh" path="res://resources/custom_resources/spells/crystal_shard.tres" id="3_ddlwn"]
 [ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/custom_resources/spells/firebolt.tres" id="4_xgrpj"]
 [ext_resource type="Resource" uid="uid://un1e5dcmh6d5" path="res://resources/custom_resources/spells/rock.tres" id="5_n1qe5"]

@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://dualtyllo73s1"]
 
-[ext_resource type="Script" path="res://scripts/wizard.gd" id="1_7wmjw"]
+[ext_resource type="Script" uid="uid://dcwprw0qd5nq5" path="res://scripts/wizard.gd" id="1_7wmjw"]
 [ext_resource type="Texture2D" uid="uid://dqj68gesb130j" path="res://assets/wizard sprites/wizard_placeholder.png" id="2_sic6b"]
-[ext_resource type="Script" path="res://scripts/spell_handler.gd" id="3_xigks"]
-[ext_resource type="Script" path="res://scripts/spell_slot.gd" id="4_3gmvh"]
+[ext_resource type="Script" uid="uid://bs3xfs0j8mlj6" path="res://scripts/spell_handler.gd" id="3_xigks"]
+[ext_resource type="Script" uid="uid://bk4vyhriomhf5" path="res://scripts/spell_slot.gd" id="4_3gmvh"]
 [ext_resource type="Resource" uid="uid://un1e5dcmh6d5" path="res://resources/custom_resources/spells/rock.tres" id="5_mxqvq"]
 [ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/custom_resources/spells/firebolt.tres" id="5_ts7fc"]
 
