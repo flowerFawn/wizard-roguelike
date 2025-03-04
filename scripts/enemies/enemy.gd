@@ -176,6 +176,43 @@ func is_wizard_in_los():
 			return true
 	
 	
+#region CONDITIONS
+func apply_condition(condition:StringName, timed_condition:bool, time:float):
+	add_to_group(condition)
+	if timed_condition:
+		var condition_timer:Timer
+		if does_condition_already_have_timer(condition):
+			condition_timer = get_existing_condition_timer(condition)
+			condition_timer.start(time)
+		else:
+			condition_timer = create_condition_timer(condition)
+			condition_timer.start(time)
+			await condition_timer.timeout
+			remove_condition(condition)
+		
+func create_condition_timer(condition_name:String):
+	var condition_timer:Timer = Timer.new()
+	condition_timer.name = condition_name + "Timer"
+	add_child(condition_timer)
+	return condition_timer
+
+func does_condition_already_have_timer(condition_name:String):
+	if get_node_or_null(condition_name + "Timer") != null:
+		return true
+	else:
+		return false
+		
+func get_existing_condition_timer(condition_name) -> Timer:
+	return get_node_or_null(condition_name + "Timer")
+	
+func remove_condition(condition:StringName):
+	remove_from_group(condition)
+	get_existing_condition_timer(condition).queue_free()
+	
+
+#endregion
+	
+	
 #region GETTERS
 func get_wizard_node():
 	#should only be one wizard, which this will return
