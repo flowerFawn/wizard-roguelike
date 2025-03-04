@@ -4,7 +4,8 @@ extends "res://scripts/spells/base_spell.gd"
 func create_ray_to_mouse(max_ray_length:int):
 	var new_ray:RayCast2D = RayCast2D.new()
 	new_ray.target_position = get_local_mouse_position().limit_length(max_ray_length)
-	new_ray.set_collision_mask_value(2, 1)
+	new_ray.set_collision_mask_value(2, true)
+	new_ray.set_collision_mask_value(1, false)
 	add_child(new_ray)
 	new_ray.force_raycast_update()
 	return new_ray
@@ -12,11 +13,19 @@ func create_ray_to_mouse(max_ray_length:int):
 func create_shapecast_to_mouse(max_length:int, shape:Shape2D):
 	var new_shapecast:ShapeCast2D = ShapeCast2D.new()
 	new_shapecast.target_position = get_local_mouse_position().limit_length(max_length)
-	new_shapecast.set_collision_mask_value(2, 1)
+	new_shapecast.set_collision_mask_value(2, true)
+	new_shapecast.set_collision_mask_value(1, false)
 	new_shapecast.shape = shape
 	add_child(new_shapecast)
 	new_shapecast.force_shapecast_update()
 	return new_shapecast
+	
+	
+func create_temporary_line_to_point(target:Vector2, line_texture:Texture2D, time:float):
+	var temp_line:Line2D = create_line_to_point(target, line_texture)
+	await get_tree().create_timer(time).timeout
+	temp_line.queue_free()
+	
 	
 func create_line_to_point(target:Vector2, line_texture:Texture2D):
 	var new_line:Line2D = Line2D.new()
@@ -29,6 +38,7 @@ func create_line_to_point(target:Vector2, line_texture:Texture2D):
 func line_setup(line:Line2D, line_texture:Texture2D):
 	line.set_texture_mode(1) #tile mode
 	line.set_texture(line_texture)
+	line.width = line_texture.get_height()
 	return line
 	
 func create_new_shape(shape_type:String, size:Variant):
@@ -41,3 +51,11 @@ func create_new_shape(shape_type:String, size:Variant):
 			new_shape = CircleShape2D.new()
 			new_shape.radius = size #Int
 	return new_shape
+	
+
+func get_shapecast_colliders(shapecast:ShapeCast2D) -> Array[Node]:
+	var collider_array:Array[Node] = []
+	for i in range(shapecast.get_collision_count()):
+		collider_array.append(shapecast.get_collider(i))
+	return collider_array
+		

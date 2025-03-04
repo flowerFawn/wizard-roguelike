@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SpellList" load_steps=8 format=3 uid="uid://dljwcwmq2ldk1"]
+[gd_resource type="Resource" script_class="SpellList" load_steps=9 format=3 uid="uid://dljwcwmq2ldk1"]
 
 [ext_resource type="Script" uid="uid://bvf7fcwx0rnl6" path="res://resources/custom_resources/spell_lists/spell_list.gd" id="1_kswt0"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="2_km3a2"]
@@ -7,7 +7,8 @@
 [ext_resource type="Resource" uid="uid://un1e5dcmh6d5" path="res://resources/custom_resources/spells/rock.tres" id="5_n1qe5"]
 [ext_resource type="Resource" uid="uid://g0b3y7r6fusb" path="res://resources/custom_resources/spells/blank_spell.tres" id="6_0l0k6"]
 [ext_resource type="Resource" uid="uid://dithajtgf7t3i" path="res://resources/custom_resources/spells/entrap.tres" id="7_4w4r1"]
+[ext_resource type="Resource" uid="uid://7ppch2xwb4je" path="res://resources/custom_resources/spells/gust.tres" id="8_tphfj"]
 
 [resource]
 script = ExtResource("1_kswt0")
-spell_list = Array[ExtResource("2_km3a2")]([ExtResource("3_ddlwn"), ExtResource("4_xgrpj"), ExtResource("5_n1qe5"), ExtResource("6_0l0k6"), ExtResource("7_4w4r1")])
+spell_list = Array[ExtResource("2_km3a2")]([ExtResource("3_ddlwn"), ExtResource("4_xgrpj"), ExtResource("5_n1qe5"), ExtResource("6_0l0k6"), ExtResource("7_4w4r1"), ExtResource("8_tphfj")])
