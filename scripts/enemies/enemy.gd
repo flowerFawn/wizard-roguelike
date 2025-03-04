@@ -89,7 +89,7 @@ func get_vector_to_path_point(speed):
 	return Vector2(speed, 0).rotated(get_angle_to(get_next_path_point()))
 	
 func idle_wander():
-	if $PathfindingAgent.is_navigation_finished() or old_position.distance_squared_to(position) < 0.5:
+	if $PathfindingAgent.is_navigation_finished() or old_position == position:
 		set_pathfinding_target_position(global_position + \
 		Vector2(randi_range(-enemy_stats.speed, enemy_stats.speed),\
 		randi_range(-enemy_stats.speed, enemy_stats.speed)))
