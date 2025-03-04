@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://7ppch2xwb4je"]
 
-[ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="1_3o8d1"]
+[ext_resource type="Texture2D" uid="uid://dfmyt3mtwbl8p" path="res://assets/projectile_sprites/lines/wind_gust.png" id="1_3o8d1"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_ia3t3"]
 [ext_resource type="Script" uid="uid://ovdes2sa4pji" path="res://scripts/spells/wind_gust.gd" id="3_x47dm"]
 

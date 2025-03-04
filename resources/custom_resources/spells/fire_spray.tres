@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://ii84w62w0ehj"]
+
+[ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_e1i5r"]
+[ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="1_r0vht"]
+[ext_resource type="Script" uid="uid://b7rcjnt61u0vt" path="res://scripts/spells/fire_spray.gd" id="3_pqaak"]
+
+[resource]
+script = ExtResource("1_e1i5r")
+spell_script = ExtResource("3_pqaak")
+cooldown = 0.0
+mana_cost = 0
+icon = ExtResource("1_r0vht")
+metadata/_custom_type_script = "uid://cyr54n3v8xvil"
