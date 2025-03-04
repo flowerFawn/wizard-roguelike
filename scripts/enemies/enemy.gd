@@ -15,7 +15,7 @@ var last_known_wizard_position:Vector2
 @export var enemy_stats: EnemyStats
 
 
-var current_hp:int 
+var current_hp:float
 
 func _ready():
 	setup()
@@ -32,6 +32,7 @@ func setup():
 	
 
 func _physics_process(delta: float) -> void:
+	run_current_conditions(delta)
 	if state == "idle":
 		idle_state(delta)
 	elif state == "knocked":
@@ -134,7 +135,7 @@ func aware_actions():
 func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:int):
 	return start_velocity - Vector2(decay_amount, 0).rotated(start_velocity.angle()) * delta
 
-func take_damage(damage:int, damage_type:StringName):
+func take_damage(damage:float, damage_type:StringName):
 	current_hp -= damage
 	if current_hp < 0:
 		destroy_self()
@@ -212,11 +213,29 @@ func remove_condition(condition:StringName):
 
 #endregion
 	
+#region CONDITION EFFECTS
+func run_current_conditions(delta:float):
+	if is_in_group(&"Burning"):
+		const FIRE_DPS = 10
+		take_damage(FIRE_DPS * delta, &"Fire")
+		print(get_hp_rounded())
+
+
+
+#endregion
+	
+	
 	
 #region GETTERS
 func get_wizard_node():
 	#should only be one wizard, which this will return
 	return get_tree().get_nodes_in_group(&"Wizard")[0]
+	
+func get_hp():
+	return current_hp
+	
+func get_hp_rounded():
+	return int(current_hp)
 #endregion
 	
 #region STATE CHANGES
