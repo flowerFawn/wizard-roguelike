@@ -4,7 +4,8 @@ var texture = preload("res://assets/projectile_sprites/lines/fire_spray.png")
 
 func cast():
 	var new_ray:RayCast2D = create_ray_to_mouse(100)
-	create_temporary_line_to_point(new_ray.target_position, texture, 0.8)
+	#create_temporary_line_to_point(new_ray.target_position, texture, 0.8)
+	create_fading_line_to_point(new_ray.target_position, texture, 0.5, 0.3)
 	var targeted_body = new_ray.get_collider()
 	if targeted_body is Enemy:
 		targeted_body.apply_condition(&"Burning", true, 5)

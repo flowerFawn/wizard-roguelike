@@ -15,7 +15,7 @@ func cast():
 	var new_ray:RayCast2D = create_ray_to_mouse(200)
 	var targeted_body = new_ray.get_collider()
 	if targeted_body != null:
-		create_temporary_line_to_point(targeted_body.global_position - global_position, line_texture, 0.3)
+		create_fading_line_to_point(targeted_body.global_position - global_position, line_texture, 0.2, 0.1)
 
 		if targeted_body is Enemy:
 			targeted_body.make_stuck(5)

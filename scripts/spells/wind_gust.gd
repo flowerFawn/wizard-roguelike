@@ -9,6 +9,6 @@ func cast():
 	for body in bodies:
 		if body is Enemy:
 			body.knock(IMPACT_VECTOR.rotated(global_position.angle_to_point(body.global_position)))
-	create_temporary_line_to_point(shapecast.target_position, texture, 0.5)
+	create_fading_line_to_point(shapecast.target_position, texture, 0.5, 0.3)
 	shapecast.queue_free()
 	start_cooldown(spell_stats.cooldown)

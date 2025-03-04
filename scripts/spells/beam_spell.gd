@@ -26,6 +26,15 @@ func create_temporary_line_to_point(target:Vector2, line_texture:Texture2D, time
 	await get_tree().create_timer(time).timeout
 	temp_line.queue_free()
 	
+func create_fading_line_to_point(target:Vector2, line_texture:Texture2D, time_till_fade:float, time_to_fade:float):
+	var temp_line:Line2D = create_line_to_point(target, line_texture)
+	var fade_tween:Tween
+	await get_tree().create_timer(time_till_fade).timeout
+	fade_tween = create_tween()
+	fade_tween.tween_property(temp_line, "self_modulate", Color(1, 1, 1, 0), time_to_fade)
+	await  fade_tween.finished
+	temp_line.queue_free()
+	
 	
 func create_line_to_point(target:Vector2, line_texture:Texture2D):
 	var new_line:Line2D = Line2D.new()
