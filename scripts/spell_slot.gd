@@ -6,6 +6,9 @@ func _ready() -> void:
 	
 func try_cast_equipped():
 	$SpellScript.try_cast()
+	
+func cast_key_released():
+	$SpellScript.cast_key_released()
 
 func set_spell():
 	$SpellScript.set_script(equipped_spell.spell_script)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://dx1wpoe0iylex"]
+
+[ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="1_jq6c4"]
+[ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_ycs3l"]
+[ext_resource type="Script" uid="uid://b4nwod8bnwhsx" path="res://scripts/spells/become_invisible.gd" id="3_tknsa"]
+
+[resource]
+script = ExtResource("1_ycs3l")
+spell_script = ExtResource("3_tknsa")
+cooldown = 10.0
+mana_cost = 10
+icon = ExtResource("1_jq6c4")
+metadata/_custom_type_script = "uid://cyr54n3v8xvil"

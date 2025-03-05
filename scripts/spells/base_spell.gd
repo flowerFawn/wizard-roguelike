@@ -7,6 +7,13 @@ func try_cast():
 	if not is_on_cooldown:
 		cast()
 
+func cast():
+	pass
+	
+func cast_key_released():
+	pass
+
+
 
 func get_projectile_holder_node():
 	#returns the first projectile holder node in the array
@@ -15,7 +22,12 @@ func get_projectile_holder_node():
 	
 ##will only work in trees set up how they should be, with the wizard as a child of the root
 func get_wizard_node():
-	return get_tree().current_scene.get_node("Wizard")
+	#should only be one wizard in the scene
+	return get_tree().get_nodes_in_group(&"Wizard")[0]
+	
+	
+func get_spell_slot_number() -> int:
+	return int(get_parent().name.right(1))
 
 ##cooldown time is in seconds
 func start_cooldown(cooldown_time):
@@ -23,5 +35,3 @@ func start_cooldown(cooldown_time):
 	await get_tree().create_timer(cooldown_time).timeout
 	is_on_cooldown = false
 	
-func cast():
-	pass
