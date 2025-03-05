@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://cnhv560qqpvwo"]
+[gd_scene load_steps=8 format=3 uid="uid://cnhv560qqpvwo"]
 
 [ext_resource type="PackedScene" uid="uid://bff6ymejqprum" path="res://scenes/level_generator.tscn" id="1_flpg5"]
 [ext_resource type="PackedScene" uid="uid://cl32m6w8bebgr" path="res://scenes/levels/level_nodes.tscn" id="1_h2qu3"]
 [ext_resource type="Resource" uid="uid://c7yswxtqv7ccu" path="res://resources/custom_resources/generation_settings/basic.tres" id="2_isbm5"]
 [ext_resource type="PackedScene" uid="uid://dualtyllo73s1" path="res://scenes/wizard.tscn" id="2_not07"]
+[ext_resource type="Resource" uid="uid://dbc5b8pw0a62g" path="res://resources/custom_resources/tome_settings/give_all_spells.tres" id="6_cyt5c"]
 [ext_resource type="PackedScene" uid="uid://blgc3yb8u52lw" path="res://scenes/objects/tome.tscn" id="6_rxbal"]
 [ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="7_32qqv"]
 
@@ -20,7 +21,7 @@ position = Vector2(26, 0)
 
 [node name="Tome" parent="." instance=ExtResource("6_rxbal")]
 position = Vector2(27, 1)
-tome_settings = ExtResource("7_32qqv")
+tome_settings = ExtResource("6_cyt5c")
 
 [node name="Tome2" parent="." instance=ExtResource("6_rxbal")]
 position = Vector2(61, 2)

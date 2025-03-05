@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TomeSettings" load_steps=3 format=3 uid="uid://dbc5b8pw0a62g"]
+
+[ext_resource type="Script" uid="uid://cqaul5kkrsn4x" path="res://resources/custom_resources/tome_settings/tome_settings.gd" id="1_1f7ba"]
+[ext_resource type="Resource" uid="uid://dljwcwmq2ldk1" path="res://resources/custom_resources/spell_lists/generic_spell_list.tres" id="2_qqt58"]
+
+[resource]
+script = ExtResource("1_1f7ba")
+spell_list = ExtResource("2_qqt58")
+gambling_tome = false
+option_count = 100
+single_spell_takeable = false
+metadata/_custom_type_script = "uid://cqaul5kkrsn4x"

@@ -15,7 +15,10 @@ func set_spells(gamble_for_spells:bool, spell_list:SpellList, option_count:int, 
 	
 
 	choosable_spells = get_spells_from_list_or_gamble(gamble_for_spells, spell_list, option_count)
-	set_spell_selector_spells(choosable_spells, option_count)
+	if gamble_for_spells:
+		set_spell_selector_spells(choosable_spells, option_count)
+	else:
+		set_spell_selector_spells(choosable_spells, len(spell_list.spell_list))
 	single_spell_takeable = single_spell_only
 
 func gamble_spells(possible_spells:Array[Spell], option_count):
@@ -40,7 +43,7 @@ func gamble_spells(possible_spells:Array[Spell], option_count):
 func set_spell_selector_spells(choosable_spells:Array[Spell], spell_option_count:int):
 	var spell_selectors:Array[Node]
 	create_spell_selectors(spell_option_count)
-	spell_selectors = $VBoxContainer/HBoxContainer.get_children()
+	spell_selectors = %DragableSpellGrid.get_children()
 	for i in range(spell_option_count):
 		if len(choosable_spells) - 1 >= i:
 			spell_selectors[i].change_spell(choosable_spells[i])
@@ -57,22 +60,26 @@ func create_spell_selectors(spell_option_count):
 	var spell_selector_instance:Node
 	for _x in range(spell_option_count):
 		spell_selector_instance = draggable_spell_selector_scene.instantiate()
-		$VBoxContainer/HBoxContainer.add_child(spell_selector_instance)
+		%DragableSpellGrid.add_child(spell_selector_instance)
 			
 			
 
 func finalise_spell_selection():
+	for child in %DragableSpellGrid.get_children():
+		child.queue_free()
 	#gets the canvaslayer that contains the spell selection
 	get_parent().visible = false
 	#should only be one wizard, if this changes use an if statement or something
 	get_tree().get_nodes_in_group(&"Wizard")[0].set_spells_from_wizardinfo()
-	#makes all the spells blank when it goes just incase
-	set_spells(false, blank_spell_list, 3)
 	get_tree().paused = false
 	
+	
+func get_dragable_spell_selectors() -> Array[Node]:
+	return %DragableSpellGrid.get_children()
 	
 func start_selection(gambling:bool, spell_list:SpellList, spell_option_count:int, single_spell_takeable:bool):
 	get_tree().paused = true
 	#gets the canvaslayer that contains the spell selection
 	get_parent().visible = true
 	set_spells(gambling, spell_list, spell_option_count, single_spell_takeable)
+	
