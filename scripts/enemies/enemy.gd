@@ -221,7 +221,6 @@ func run_current_conditions(delta:float):
 	if is_in_group(&"Burning"):
 		const FIRE_DPS = 10
 		take_damage(FIRE_DPS * delta, &"Fire")
-		print(get_hp_rounded())
 
 
 
