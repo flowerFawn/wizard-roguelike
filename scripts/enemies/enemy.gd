@@ -68,14 +68,17 @@ func aware_state(delta):
 
 func knocked_state(delta):
 	const DECAY_AMOUNT:int = 50
+	var collision:KinematicCollision2D
 	velocity = decay_current_velocity(velocity, delta, DECAY_AMOUNT)
 	#the move_and_collide in this if statement makes them move
+	collision = move_and_collide(velocity * delta)
 	#if it doesn't collide then move_and_collide returns null, so it stops if it hits something
 	if velocity.length() < 10:
-		set_state(previous_state)
-		velocity = Vector2(0, 0)
-	if  move_and_collide(velocity * delta) != null:
-		set_state(previous_state)
+		leave_knocked()
+	if  collision != null:
+		if collision.get_collider() is Enemy:
+			collision.get_collider().knock(velocity)
+		leave_knocked()
 		take_damage(velocity.length() / 2, &"Physical")
 #endregion
 
@@ -269,6 +272,12 @@ func knock(impact):
 		if state == "knocked":
 			velocity = velocity + (impact * enemy_stats.knockback_multiplier)
 		else:
+			set_collision_mask_value(2, true)
 			set_state("knocked")
 			velocity = impact * enemy_stats.knockback_multiplier
+			
+func leave_knocked():
+	set_state(previous_state)
+	velocity = Vector2(0, 0)
+	set_collision_mask_value(2, false)
 #endregion
