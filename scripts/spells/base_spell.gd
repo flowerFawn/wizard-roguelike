@@ -14,6 +14,8 @@ func cast_key_released():
 	pass
 
 
+func get_visual_holder_node():
+	return get_tree().get_nodes_in_group(&"Visual Holder")[0]
 
 func get_projectile_holder_node():
 	#returns the first projectile holder node in the array

@@ -12,3 +12,5 @@ visible = false
 [node name="Objects" type="Node2D" parent="." groups=["Object Holder"]]
 
 [node name="Enemies" type="Node2D" parent="." groups=["Enemy Holder"]]
+
+[node name="Visuals" type="Node2D" parent="." groups=["Visual Holder"]]

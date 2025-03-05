@@ -41,7 +41,8 @@ func create_line_to_point(target:Vector2, line_texture:Texture2D):
 	new_line = line_setup(new_line, line_texture)
 	new_line.add_point(position)
 	new_line.add_point(target)
-	add_child(new_line)
+	new_line.global_position = global_position
+	get_visual_holder_node().add_child(new_line)
 	return new_line
 	
 func line_setup(line:Line2D, line_texture:Texture2D):
