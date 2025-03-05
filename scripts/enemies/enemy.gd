@@ -78,8 +78,7 @@ func knocked_state(delta):
 	if  collision != null:
 		if collision.get_collider() is Enemy:
 			collision.get_collider().knock(velocity)
-		else:
-			leave_knocked()
+		leave_knocked()
 		take_damage(velocity.length() / 2, &"Physical")
 #endregion
 
