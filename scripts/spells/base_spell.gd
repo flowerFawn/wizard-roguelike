@@ -21,7 +21,7 @@ func get_projectile_holder_node():
 	return get_tree().get_nodes_in_group(&"Projectile Holder")[0]
 	
 ##will only work in trees set up how they should be, with the wizard as a child of the root
-func get_wizard_node():
+func get_wizard_node() -> CharacterBody2D:
 	#should only be one wizard in the scene
 	return get_tree().get_nodes_in_group(&"Wizard")[0]
 	
