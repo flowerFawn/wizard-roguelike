@@ -15,7 +15,7 @@ collision_layer = 122
 collision_mask = 4
 script = ExtResource("1_7wmjw")
 
-[node name="WizardPlaceholder" type="Sprite2D" parent="."]
+[node name="WizardSprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_sic6b")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

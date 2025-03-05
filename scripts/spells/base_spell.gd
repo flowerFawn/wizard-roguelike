@@ -25,6 +25,9 @@ func get_wizard_node() -> CharacterBody2D:
 	#should only be one wizard in the scene
 	return get_tree().get_nodes_in_group(&"Wizard")[0]
 	
+func get_wizard_sprite_node() -> Sprite2D:
+	return get_tree().get_nodes_in_group(&"Wizard")[0].get_node("WizardSprite")
+	
 	
 func get_spell_slot_number() -> int:
 	return int(get_parent().name.right(1))
