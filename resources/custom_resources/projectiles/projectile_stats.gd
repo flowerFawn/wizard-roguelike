@@ -15,9 +15,11 @@ extends Resource
 @export var decay_distance:int = 0
 
 @export_group("Impact")
-##How far and enemy will be moved (rotated by rotation) when hit. Enemies regain control at <10 total speed
+##The script loaded onto the root of the projectile scene.
+@export var projectile_script:Script = preload("res://scripts/projectile_scripts/basic_bolt.gd")
+##How far and enemy will be moved (rotated by rotation) when hit. Enemies regain control at <10 total speed.
 @export var impact:float
-##How much damage will be done to the enemy. This will be multiplied by the damage multiplier of the type
+##How much damage will be done to the enemy. This will be multiplied by the damage multiplier of the type.
 @export var damage:float
 ##The type of damage done by the projectile
 @export_enum(&"Fire", &"Ice", &"Physical") var damage_type:String

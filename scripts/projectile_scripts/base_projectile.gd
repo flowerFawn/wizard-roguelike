@@ -17,6 +17,7 @@ func on_body_entered(body):
 	if is_hit_body_targeted(body):
 		collision_impact(body)
 		deal_damage(body, projectile_stats.damage, projectile_stats.damage_type)
+		on_hit_effect(body)
 		if body.is_in_group("Environment"):
 			destroy_self()
 		elif remaining_pierce != -1:
@@ -24,7 +25,8 @@ func on_body_entered(body):
 			if remaining_pierce < 0:
 				destroy_self()
 		
-
+func on_hit_effect(body):
+	pass
 
 func is_hit_body_targeted(hit_body):
 	var body_is_targeted:bool = false

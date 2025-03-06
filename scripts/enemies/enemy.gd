@@ -161,7 +161,7 @@ func create_tome():
 	tome_instance.global_position = global_position
 	tome_instance.tome_settings = enemy_stats.dropped_tome_settings
 	#gets the object holder node. should only be one
-	get_tree().get_nodes_in_group(&"Object Holder")[0].add_child(tome_instance)
+	get_tree().get_nodes_in_group(&"Object Holder")[0].call_deferred("add_child", tome_instance)
 	
 	
 	
