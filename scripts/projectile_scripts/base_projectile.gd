@@ -19,11 +19,11 @@ func on_body_entered(body):
 		deal_damage(body, projectile_stats.damage, projectile_stats.damage_type)
 		on_hit_effect(body)
 		if body.is_in_group("Environment"):
-			destroy_self()
+			prepare_to_destroy_self()
 		elif remaining_pierce != -1:
 			remaining_pierce -= 1
 			if remaining_pierce < 0:
-				destroy_self()
+				prepare_to_destroy_self()
 		
 func on_hit_effect(body):
 	pass
@@ -37,6 +37,40 @@ func is_hit_body_targeted(hit_body):
 	return body_is_targeted
 		
 		
+		
+func get_enemies_in_radius(radius:int, include_enemies_behind_terrain:bool=false) -> Array[Node]:
+	var enemies_in_radius:Array[Node] = []
+	for body in get_tree().get_nodes_in_group(&"Enemy"):
+		#finds enemies that would have overlapping hitboxes with the explosion radius
+		#use this instead of creating a collision shape because it's more efficient
+		#and also mainly because I couldn't find a way to update an area2d to get overlapping bodies on the same frame
+		#uses the length of the vector between the two points compared to the total of the two radiuses added together to see if they overlap
+		if Vector2(body.global_position - global_position).length_squared() < ((radius + body.enemy_stats.hitbox_radius) ** 2):
+			if include_enemies_behind_terrain:
+				enemies_in_radius.append(body)
+			else:
+				if not is_enemy_behind_terrain(body):
+					enemies_in_radius.append(body)
+	return enemies_in_radius
+	
+func is_enemy_behind_terrain(enemy) -> bool:
+	var is_enemy_behind_terrain:bool = false
+	var new_ray = create_ray_to_point(enemy.global_position - global_position)
+	new_ray.set_collision_mask_value(1, false)
+	new_ray.set_collision_mask_value(8, true)
+	new_ray.force_raycast_update()
+	is_enemy_behind_terrain = new_ray.is_colliding()
+	#new_ray.queue_free()
+	return is_enemy_behind_terrain
+	
+	
+func create_ray_to_point(point:Vector2):
+	var new_ray:RayCast2D = RayCast2D.new()
+	new_ray.target_position = point
+	add_child(new_ray)
+	new_ray.set_global_rotation_degrees(0)
+	return new_ray
+
 func collision_impact(body):
 	if body is Enemy and projectile_stats.impact > 1:
 		body.knock(Vector2(projectile_stats.impact, 0).rotated(rotation))
@@ -48,6 +82,9 @@ func deal_damage(body, damage, damage_type):
 
 func destroy_self():
 	self.queue_free()
+	
+func prepare_to_destroy_self():
+	destroy_self()
 
 func setup():
 	r.randomize()
@@ -58,9 +95,30 @@ func setup():
 	
 func destroy_if_reached_decay_distance():
 	if projectile_stats.decay_distance != 0 and distance_traveled > projectile_stats.decay_distance:
-		destroy_self()
+		prepare_to_destroy_self()
 		
-	
+func create_fading_effect_at_projectile(effect:Texture2D, time_till_fade:float, time_to_fade:float):
+	var fading_effect = create_effect_at_projectile(effect)
+	var fade_tween:Tween
+	await get_tree().create_timer(time_till_fade).timeout
+	fade_tween = create_tween()
+	fade_tween.tween_property(fading_effect, "self_modulate", Color(1, 1, 1, 0), time_to_fade)
+	await fade_tween.finished
+	fading_effect.queue_free()
+
+
+func create_temporary_effect_at_projectile(effect:Texture2D, time:float):
+	var temporary_effect = create_effect_at_projectile(effect)
+	await get_tree().create_timer(time).timeout
+	temporary_effect.queue_free()
+		
+		
+func create_effect_at_projectile(effect:Texture2D):
+	var effect_sprite:Sprite2D = Sprite2D.new()
+	effect_sprite.texture = effect
+	effect_sprite.global_position = global_position
+	get_visuals_holder_node().add_child(effect_sprite)
+	return effect_sprite
 	
 func add_inaccuracy():
 	#adds a number between nevative half the inaccuracy and positive half the inaccuracy
@@ -68,3 +126,7 @@ func add_inaccuracy():
 	
 func gain_speed_exponential(speed:int, gain:float, delta:float):
 	return speed + speed * gain * delta
+
+
+func get_visuals_holder_node():
+	return get_tree().get_nodes_in_group(&"Visual Holder")[0]

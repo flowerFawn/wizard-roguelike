@@ -97,6 +97,7 @@ select_click={
 2d_physics/layer_5="Hazards"
 2d_physics/layer_6="Interactables (tomes, ect)"
 2d_physics/layer_7="Enemy_Damage_Detection"
+2d_physics/layer_8="Blocks Explosions"
 
 [rendering]
 
