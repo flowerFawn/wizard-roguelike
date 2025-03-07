@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://cqwefqjh4d6bo"]
+
+[ext_resource type="Texture2D" uid="uid://bk7l8s21o8d5v" path="res://assets/projectile_sprites/mana_bolt.png" id="1_4nxuf"]
+[ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_j2ocp"]
+[ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/bolt.tscn" id="2_17aup"]
+[ext_resource type="Resource" uid="uid://baunu80wehrip" path="res://resources/custom_resources/projectiles/mana_bolt.tres" id="3_tiagx"]
+[ext_resource type="Script" uid="uid://b0rfr70pfugym" path="res://scripts/spells/cast_bolt.gd" id="5_477no"]
+
+[resource]
+script = ExtResource("1_j2ocp")
+spell_script = ExtResource("5_477no")
+cooldown = 0.4
+mana_cost = 0
+icon = ExtResource("1_4nxuf")
+projectile = ExtResource("2_17aup")
+projectile_stats = ExtResource("3_tiagx")
+metadata/_custom_type_script = "uid://cyr54n3v8xvil"

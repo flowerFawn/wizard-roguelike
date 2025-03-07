@@ -22,7 +22,7 @@ extends Resource
 ##How much damage will be done to the enemy. This will be multiplied by the damage multiplier of the type.
 @export var damage:float
 ##The type of damage done by the projectile
-@export_enum(&"Fire", &"Ice", &"Physical") var damage_type:String
+@export_enum(&"Fire", &"Ice", &"Mana",&"Physical") var damage_type:String
 ##Which groups the projectile will affect. Environment, Enemy, Wizard.
 @export var targeted_groups:Array[String]
 

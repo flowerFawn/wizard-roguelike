@@ -3,6 +3,7 @@ extends Area2D
 var current_speed:float
 var remaining_pierce:int
 var distance_traveled:int = 0
+var being_destroyed:bool = false
 var r = RandomNumberGenerator.new()
 
 func move_speed_rotated(speed:float, delta:float):
@@ -19,11 +20,11 @@ func on_body_entered(body):
 		deal_damage(body, projectile_stats.damage, projectile_stats.damage_type)
 		on_hit_effect(body)
 		if body.is_in_group("Environment"):
-			prepare_to_destroy_self()
+			prepare_to_destroy_self(true)
 		elif remaining_pierce != -1:
 			remaining_pierce -= 1
 			if remaining_pierce < 0:
-				prepare_to_destroy_self()
+				prepare_to_destroy_self(true)
 		
 func on_hit_effect(body):
 	pass
@@ -83,7 +84,8 @@ func deal_damage(body, damage, damage_type):
 func destroy_self():
 	self.queue_free()
 	
-func prepare_to_destroy_self():
+func prepare_to_destroy_self(from_hit:bool=false):
+	being_destroyed = true
 	destroy_self()
 
 func setup():
@@ -94,9 +96,10 @@ func setup():
 	
 	
 func destroy_if_reached_decay_distance():
-	if projectile_stats.decay_distance != 0 and distance_traveled > projectile_stats.decay_distance:
-		prepare_to_destroy_self()
-		
+	if not being_destroyed:
+		if projectile_stats.decay_distance != 0 and distance_traveled > projectile_stats.decay_distance:
+			prepare_to_destroy_self()
+			
 func create_fading_effect_at_projectile(effect:Texture2D, time_till_fade:float, time_to_fade:float):
 	var fading_effect = create_effect_at_projectile(effect)
 	var fade_tween:Tween
