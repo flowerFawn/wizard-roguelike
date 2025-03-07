@@ -19,5 +19,13 @@ extends Resource
 
 ##Only set these values if they are noted as required by the selected spell script
 @export_group("As Required")
+@export_subgroup("Projectiles")
+##The projectile scene that is instantiated on fire
 @export var projectile:PackedScene
+##The projectile stats applied to the projectile scene
 @export var projectile_stats:ProjectileStats
+@export_subgroup("Beams")
+##If a beam does damage, it will do this much
+@export var beam_damage:int
+##If a spell script does not have a specific texture determined inside, it will use this texture
+@export var beam_texture:Texture2D
