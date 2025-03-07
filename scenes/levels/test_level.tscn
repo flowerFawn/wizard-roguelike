@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dualtyllo73s1" path="res://scenes/wizard.tscn" id="2_not07"]
 [ext_resource type="Resource" uid="uid://dbc5b8pw0a62g" path="res://resources/custom_resources/tome_settings/give_all_spells.tres" id="6_cyt5c"]
 [ext_resource type="PackedScene" uid="uid://blgc3yb8u52lw" path="res://scenes/objects/tome.tscn" id="6_rxbal"]
-[ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="7_32qqv"]
+[ext_resource type="Resource" uid="uid://382o51rk2dt6" path="res://resources/custom_resources/tome_settings/starter_spells.tres" id="7_cyt5c"]
 
 [node name="Level" type="Node2D"]
 texture_repeat = 2
@@ -25,4 +25,4 @@ tome_settings = ExtResource("6_cyt5c")
 
 [node name="Tome2" parent="." instance=ExtResource("6_rxbal")]
 position = Vector2(61, 2)
-tome_settings = ExtResource("7_32qqv")
+tome_settings = ExtResource("7_cyt5c")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellList" load_steps=6 format=3 uid="uid://cbhk4h0s02lqi"]
+
+[ext_resource type="Script" uid="uid://bvf7fcwx0rnl6" path="res://resources/custom_resources/spell_lists/spell_list.gd" id="1_gco8t"]
+[ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="2_4wmne"]
+[ext_resource type="Resource" uid="uid://cqwefqjh4d6bo" path="res://resources/custom_resources/spells/mana_bolt.tres" id="3_r4l3q"]
+[ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/custom_resources/spells/firebolt.tres" id="4_h713r"]
+[ext_resource type="Resource" uid="uid://bjoa0f5v6834y" path="res://resources/custom_resources/spells/light_beam.tres" id="5_v074q"]
+
+[resource]
+script = ExtResource("1_gco8t")
+spell_list = Array[ExtResource("2_4wmne")]([ExtResource("3_r4l3q"), ExtResource("4_h713r"), ExtResource("5_v074q")])
+metadata/_custom_type_script = "uid://bvf7fcwx0rnl6"
