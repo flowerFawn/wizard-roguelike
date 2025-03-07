@@ -9,9 +9,13 @@ func on_hit_effect(body):
 	for enemy in enemies_in_radius:
 		enemy.take_damage(EXPLOSION_DAMAGE, &"Fire")
 
-func prepare_to_destroy_self():
-	get_node("Collision").call_deferred("set_disabled", true)
-	visible = false
-	await create_fading_effect_at_projectile(texture, 0.2, 0.1)
-	destroy_self()
+func prepare_to_destroy_self(from_hit:bool=false):
+	being_destroyed = true
+	if from_hit:
+		get_node("Collision").call_deferred("set_disabled", true)
+		visible = false
+		await create_fading_effect_at_projectile(texture, 0.2, 0.1)
+		destroy_self()
+	else:
+		destroy_self()
 	
