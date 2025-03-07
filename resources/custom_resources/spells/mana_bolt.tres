@@ -14,4 +14,5 @@ mana_cost = 0
 icon = ExtResource("1_4nxuf")
 projectile = ExtResource("2_17aup")
 projectile_stats = ExtResource("3_tiagx")
+beam_damage = 0
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

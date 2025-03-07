@@ -14,3 +14,4 @@ mana_cost = 0
 icon = ExtResource("1_77w27")
 projectile = ExtResource("1_uplt7")
 projectile_stats = ExtResource("2_re5ji")
+beam_damage = 0

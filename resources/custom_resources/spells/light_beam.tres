@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_gu1od"]
 [ext_resource type="Texture2D" uid="uid://dqaoioxpld738" path="res://assets/projectile_sprites/lines/light_beam.png" id="1_oykfw"]
-[ext_resource type="Script" uid="uid://c25vh1vtgtedq" path="res://scripts/spells/damaging_beam_spell.gd" id="3_y6bkp"]
+[ext_resource type="Script" uid="uid://brw35emyc8dgo" path="res://scripts/spells/damaging_multihit_beam_spell.gd" id="3_y6bkp"]
 
 [resource]
 script = ExtResource("1_gu1od")

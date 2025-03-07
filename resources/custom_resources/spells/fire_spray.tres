@@ -10,4 +10,5 @@ spell_script = ExtResource("3_pqaak")
 cooldown = 0.05
 mana_cost = 0
 icon = ExtResource("1_r0vht")
+beam_damage = 0
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

@@ -69,3 +69,16 @@ func get_shapecast_colliders(shapecast:ShapeCast2D) -> Array[Node]:
 		collider_array.append(shapecast.get_collider(i))
 	return collider_array
 		
+func get_all_raycast_colliders(raycast:RayCast2D) -> Array[Node]:
+	var collider_array:Array[Node] = []
+	var current_collider:Node
+	while raycast.is_colliding():
+		current_collider = raycast.get_collider()
+		if current_collider is Enemy:
+			collider_array.append(current_collider)
+		elif current_collider is TileMapLayer:
+			break
+		raycast.add_exception(current_collider)
+		raycast.force_raycast_update()
+	raycast.clear_exceptions()
+	return collider_array
