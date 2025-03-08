@@ -4,7 +4,7 @@ class_name Projectile
 @export var projectile_stats:ProjectileStats
 var current_speed:float
 var remaining_pierce:int
-var distance_traveled:int = 0
+var distance_traveled:float = 0
 var being_destroyed:bool = false
 var r = RandomNumberGenerator.new()
 
@@ -28,7 +28,7 @@ func on_body_entered(body):
 			if remaining_pierce < 0:
 				prepare_to_destroy_self(true)
 		
-func on_hit_effect(body):
+func on_hit_effect(_body):
 	pass
 
 func is_hit_body_targeted(hit_body):
@@ -60,14 +60,14 @@ func get_enemies_in_radius(radius:int, include_enemies_behind_terrain:bool=false
 	return enemies_in_radius
 	
 func is_enemy_behind_terrain(enemy) -> bool:
-	var is_enemy_behind_terrain:bool = false
+	var enemy_behind_terrain:bool = false
 	var new_ray = create_ray_to_point(enemy.global_position - global_position)
 	new_ray.set_collision_mask_value(1, false)
 	new_ray.set_collision_mask_value(8, true)
 	new_ray.force_raycast_update()
-	is_enemy_behind_terrain = new_ray.is_colliding()
+	enemy_behind_terrain = new_ray.is_colliding()
 	#new_ray.queue_free()
-	return is_enemy_behind_terrain
+	return enemy_behind_terrain
 	
 	
 func create_ray_to_point(point:Vector2):
@@ -92,7 +92,7 @@ func deal_damage(body, damage, damage_type):
 func destroy_self():
 	self.queue_free()
 	
-func prepare_to_destroy_self(from_hit:bool=false):
+func prepare_to_destroy_self(_from_hit:bool=false):
 	being_destroyed = true
 	destroy_self()
 
@@ -134,9 +134,10 @@ func create_effect_at_projectile(effect:Texture2D):
 	
 func add_inaccuracy():
 	#adds a number between nevative half the inaccuracy and positive half the inaccuracy
+	@warning_ignore("integer_division")
 	rotation_degrees += r.randi_range(-projectile_stats.inaccuracy / 2, projectile_stats.inaccuracy / 2)
 	
-func gain_speed_exponential(speed:int, gain:float, delta:float):
+func gain_speed_exponential(speed:float, gain:float, delta:float):
 	return speed + speed * gain * delta
 
 

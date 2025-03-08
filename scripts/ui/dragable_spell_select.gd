@@ -5,8 +5,8 @@ extends TextureRect
 func _ready() -> void:
 	display_spell()
 	
-func _get_drag_data(at_position: Vector2) -> Variant:
-	var data = spell
+func _get_drag_data(_at_position: Vector2) -> Variant:
+	var _data = spell
 	var prev = TextureRect.new()
 	prev.texture = texture
 	set_drag_preview(prev)

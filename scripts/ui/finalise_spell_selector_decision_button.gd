@@ -1,14 +1,10 @@
 extends Button
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	connect("pressed", make_spell_selector_finalise)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func make_spell_selector_finalise():
 	#gets the control root of the spell selector stuff

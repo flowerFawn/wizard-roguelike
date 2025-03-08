@@ -11,9 +11,7 @@ var r = RandomNumberGenerator.new()
 	
 func set_spells(gamble_for_spells:bool, spell_list:SpellList, option_count:int, single_spell_only:bool=true):
 	var choosable_spells:Array[Spell]
-	var spells
 	
-
 	choosable_spells = get_spells_from_list_or_gamble(gamble_for_spells, spell_list, option_count)
 	if gamble_for_spells:
 		set_spell_selector_spells(choosable_spells, option_count)
@@ -77,9 +75,9 @@ func finalise_spell_selection():
 func get_dragable_spell_selectors() -> Array[Node]:
 	return %DragableSpellGrid.get_children()
 	
-func start_selection(gambling:bool, spell_list:SpellList, spell_option_count:int, single_spell_takeable:bool):
+func start_selection(gambling:bool, spell_list:SpellList, spell_option_count:int, tome_single_spell_takeable:bool):
 	get_tree().paused = true
 	#gets the canvaslayer that contains the spell selection
 	get_parent().visible = true
-	set_spells(gambling, spell_list, spell_option_count, single_spell_takeable)
+	set_spells(gambling, spell_list, spell_option_count, tome_single_spell_takeable)
 	

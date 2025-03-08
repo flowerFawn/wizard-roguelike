@@ -12,7 +12,7 @@ func _ready() -> void:
 	set_spells_from_wizardinfo()
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not dead:
 		is_sprinting = update_sprinting_status()
 		velocity = set_wizard_velocity()

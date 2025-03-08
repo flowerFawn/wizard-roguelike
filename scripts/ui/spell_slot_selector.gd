@@ -2,17 +2,15 @@ extends TextureRect
 
 var current_spell:Spell
 @export var slot:int = 1
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	current_spell = WizardInfo.equipped_spells[slot - 1]
 	display_spell()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
-func _drop_data(at_position: Vector2, data: Variant) -> void:
+
+func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	var new_spell
 	if current_spell != data.spell:
 		new_spell = data.spell
@@ -24,7 +22,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 
 	
 	
-func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
+func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	#spells have to be different to be dropped. idk if I'll keep this
 	#_drop_data() also stops spells from being swapped if the same
 	#but this one makes it clear to the player as it doesn't allow it to be dropped

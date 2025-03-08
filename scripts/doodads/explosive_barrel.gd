@@ -39,14 +39,14 @@ func get_enemies_in_radius(radius:int, include_enemies_behind_terrain:bool=false
 	return enemies_in_radius
 	
 func is_enemy_behind_terrain(enemy) -> bool:
-	var is_enemy_behind_terrain:bool = false
+	var enemy_behind_terrain:bool = false
 	var new_ray = create_ray_to_point(enemy.global_position - global_position)
 	new_ray.set_collision_mask_value(1, false)
 	new_ray.set_collision_mask_value(8, true)
 	new_ray.force_raycast_update()
-	is_enemy_behind_terrain = new_ray.is_colliding()
+	enemy_behind_terrain = new_ray.is_colliding()
 	#new_ray.queue_free()
-	return is_enemy_behind_terrain
+	return enemy_behind_terrain
 	
 func create_ray_to_point(point:Vector2):
 	var new_ray:RayCast2D = RayCast2D.new()

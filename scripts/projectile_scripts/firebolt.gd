@@ -2,7 +2,7 @@ extends "res://scripts/projectile_scripts/basic_bolt.gd"
 
 var texture = preload("res://assets/projectile_sprites/effects/explosion_placeholder.png")
 
-func on_hit_effect(body):
+func on_hit_effect(_body):
 	const EXPLOSION_RADIUS = 40
 	const EXPLOSION_DAMAGE = 10
 	var enemies_in_radius:Array[Node] = get_enemies_in_radius(EXPLOSION_RADIUS)

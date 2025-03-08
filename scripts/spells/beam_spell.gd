@@ -46,7 +46,7 @@ func create_line_to_point(target:Vector2, line_texture:Texture2D):
 	return new_line
 	
 func line_setup(line:Line2D, line_texture:Texture2D):
-	line.set_texture_mode(1) #tile mode
+	line.set_texture_mode(line.LineTextureMode.LINE_TEXTURE_TILE) #tile mode
 	line.set_texture(line_texture)
 	line.width = line_texture.get_height()
 	return line

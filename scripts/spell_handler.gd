@@ -3,7 +3,7 @@ extends Node2D
 #func _physics_process(delta: float) -> void:
 	
 
-func _physics_process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	const SPELL_SLOT_COUNT = 5
 	#if Input.is_action_pressed("Spell 1"):
 		#$Spell1.try_cast_equipped()
