@@ -47,10 +47,7 @@ func set_state(new_state):
 	state = new_state
 	
 func knock(impact:Vector2, from_projectile:bool=true):
-	print("AA")
-	print(not (doodad_stats.immovable_by_projectile and from_projectile))
 	if not (doodad_stats.immovable_by_projectile and from_projectile):
-		print(impact.length() * doodad_stats.knockback_multiplier > 5)
 		if impact.length() * doodad_stats.knockback_multiplier > 5:
 			if state == "knocked":
 				velocity = velocity + (impact * doodad_stats.knockback_multiplier)

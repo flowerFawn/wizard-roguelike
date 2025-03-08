@@ -74,9 +74,9 @@ func get_all_raycast_colliders(raycast:RayCast2D) -> Array[Node]:
 	var current_collider:Node
 	while raycast.is_colliding():
 		current_collider = raycast.get_collider()
-		if current_collider is Enemy:
+		if current_collider is Enemy or current_collider is Doodad:
 			collider_array.append(current_collider)
-		elif current_collider is TileMapLayer:
+		else:
 			break
 		raycast.add_exception(current_collider)
 		raycast.force_raycast_update()

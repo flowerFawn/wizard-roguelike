@@ -5,7 +5,7 @@ func cast():
 	var targeted_bodies:Array[Node] = get_all_raycast_colliders(new_ray)
 	new_ray.queue_free()
 	for body in targeted_bodies:
-		if body is Enemy:
+		if body is Enemy or body is Doodad:
 			body.take_damage(spell_stats.beam_damage, &"Holy")
 	create_fading_line_to_point(new_ray.target_position, spell_stats.beam_texture,0.1, 0.1)
 	start_cooldown(spell_stats.cooldown)
