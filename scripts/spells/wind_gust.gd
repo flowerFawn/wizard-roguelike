@@ -11,7 +11,7 @@ func cast():
 	var bodies = get_shapecast_colliders(shapecast)
 	for body in bodies:
 		if body is Enemy or body is Doodad:
-			body.knock(IMPACT_VECTOR.rotated(global_position.angle_to_point(body.global_position)))
+			body.knock(IMPACT_VECTOR.rotated(global_position.angle_to_point(body.global_position)), false)
 		if body is Projectile:
 			body.global_rotation = shapecast.target_position.angle()
 			body.current_speed *= 2

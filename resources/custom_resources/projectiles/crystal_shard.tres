@@ -17,6 +17,6 @@ impact = null
 damage = 2.0
 change_damage_based_on_speed = false
 damage_type = "Physical"
-targeted_groups = ["Enemy", "Environment"]
+targeted_groups = Array[String](["Enemy", "Environment"])
 hitbox_radius = 5
 texture = ExtResource("2_71lsu")

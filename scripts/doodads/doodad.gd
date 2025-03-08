@@ -46,14 +46,18 @@ func leave_knocked():
 func set_state(new_state):
 	state = new_state
 	
-func knock(impact):
-	if impact.length() * doodad_stats.knockback_multiplier > 5:
-		if state == "knocked":
-			velocity = velocity + (impact * doodad_stats.knockback_multiplier)
-		else:
-			set_collision_mask_value(2, true)
-			set_state("knocked")
-			velocity = impact * doodad_stats.knockback_multiplier
+func knock(impact:Vector2, from_projectile:bool=true):
+	print("AA")
+	print(not (doodad_stats.immovable_by_projectile and from_projectile))
+	if not (doodad_stats.immovable_by_projectile and from_projectile):
+		print(impact.length() * doodad_stats.knockback_multiplier > 5)
+		if impact.length() * doodad_stats.knockback_multiplier > 5:
+			if state == "knocked":
+				velocity = velocity + (impact * doodad_stats.knockback_multiplier)
+			else:
+				set_collision_mask_value(2, true)
+				set_state("knocked")
+				velocity = impact * doodad_stats.knockback_multiplier
 			
 func take_damage(damage:float, damage_type:StringName):
 	if doodad_stats.health != 0:

@@ -21,3 +21,5 @@ position = Vector2(298, -125)
 
 [node name="Node2D3" type="Node2D" parent="EnemySpawns"]
 position = Vector2(182, 29)
+
+[node name="CellDoodads" type="Node2D" parent="."]

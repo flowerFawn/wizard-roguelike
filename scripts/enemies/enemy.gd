@@ -269,7 +269,7 @@ func make_stuck(time_stuck):
 	else:
 		set_state("idle")
 			
-func knock(impact):
+func knock(impact:Vector2, _from_projectile:bool=true):
 	if impact.length() * enemy_stats.knockback_multiplier > 15:
 		if state == "knocked":
 			velocity = velocity + (impact * enemy_stats.knockback_multiplier)

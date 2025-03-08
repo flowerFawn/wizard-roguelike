@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=4 uid="uid://cb2bo6gcfxcgv"]
+[gd_scene load_steps=3 format=4 uid="uid://cb2bo6gcfxcgv"]
 
 [ext_resource type="TileSet" uid="uid://jqsugjr2bx2s" path="res://resources/godot_resources/tile_sets/placeholder_corner_terrains.tres" id="1_3lyfk"]
+[ext_resource type="PackedScene" uid="uid://c8iaess6sgl3l" path="res://scenes/doodads/explosive_barrel.tscn" id="2_ytw57"]
 
 [node name="Cell" type="Node2D"]
 
@@ -21,3 +22,14 @@ position = Vector2(1148, -376)
 
 [node name="Node2D3" type="Node2D" parent="EnemySpawns"]
 position = Vector2(1666, -576)
+
+[node name="CellDoodads" type="Node2D" parent="."]
+
+[node name="Node2D" parent="CellDoodads" instance=ExtResource("2_ytw57")]
+position = Vector2(1222, -639)
+
+[node name="Node2D2" parent="CellDoodads" instance=ExtResource("2_ytw57")]
+position = Vector2(804, -629)
+
+[node name="Node2D3" parent="CellDoodads" instance=ExtResource("2_ytw57")]
+position = Vector2(940, -417)
