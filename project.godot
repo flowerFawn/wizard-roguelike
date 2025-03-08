@@ -30,6 +30,7 @@ window/stretch/mode="canvas_items"
 Enemy=""
 Wizard="Player Character"
 Environment="Something in the environment that can be hit"
+Projectile=""
 
 [input]
 
@@ -98,6 +99,7 @@ select_click={
 2d_physics/layer_6="Interactables (tomes, ect)"
 2d_physics/layer_7="Enemy_Damage_Detection"
 2d_physics/layer_8="Blocks Explosions"
+2d_physics/layer_9="Projectiles On"
 
 [rendering]
 

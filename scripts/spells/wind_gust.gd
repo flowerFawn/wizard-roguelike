@@ -5,10 +5,18 @@ func cast():
 	const IMPACT_VECTOR = Vector2(100, 0)
 	
 	var shapecast:ShapeCast2D = create_shapecast_to_mouse(40, create_new_shape("circle", 15))
+	shapecast.set_collide_with_areas(true)
+	shapecast.set_collision_mask_value(9, true)
+	shapecast.force_shapecast_update()
 	var bodies = get_shapecast_colliders(shapecast)
 	for body in bodies:
 		if body is Enemy:
 			body.knock(IMPACT_VECTOR.rotated(global_position.angle_to_point(body.global_position)))
+		if body is Projectile:
+			body.global_rotation = shapecast.target_position.angle()
+			global_position.angle_to_point(body.global_position)
+			print(body.current_targeted_groups)
+			body.current_targeted_groups = Array(["Enemy", "Environment"])
 	create_fading_line_to_point(shapecast.target_position, texture, 0.5, 0.3)
 	shapecast.queue_free()
 	start_cooldown(spell_stats.cooldown)
