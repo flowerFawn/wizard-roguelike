@@ -17,6 +17,6 @@ impact = 10.0
 damage = 2.0
 change_damage_based_on_speed = true
 damage_type = "Fire"
-targeted_groups = ["Enemy", "Environment", "Doodad"]
+targeted_groups = Array[String](["Enemy", "Environment", "Doodad"])
 hitbox_radius = 10
 texture = ExtResource("2_qwxid")
