@@ -1,20 +1,19 @@
-[gd_resource type="Resource" script_class="ProjectileStats" load_steps=4 format=3 uid="uid://b57vfnlowygwx"]
+[gd_resource type="Resource" script_class="ProjectileStats" load_steps=3 format=3 uid="uid://b57vfnlowygwx"]
 
 [ext_resource type="Script" uid="uid://b847t4b5stjck" path="res://resources/custom_resources/projectiles/projectile_stats.gd" id="1_084wf"]
-[ext_resource type="Script" uid="uid://d30v81tx0xie" path="res://scripts/projectile_scripts/basic_bolt.gd" id="1_ylvi1"]
 [ext_resource type="Texture2D" uid="uid://ddxq6svfnx5aj" path="res://assets/projectile_sprites/crystal_shard.png" id="2_71lsu"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_084wf")
 speed = 500.0
-pierce = 0
-speed_gain = 0.0
+pierce = null
+speed_gain = null
 inaccuracy = 50
 decay_distance = 100
-projectile_script = ExtResource("1_ylvi1")
-impact = 0.0
+impact = null
 damage = 2.0
+change_damage_based_on_speed = false
 damage_type = "Physical"
 targeted_groups = Array[String](["Enemy", "Environment"])
 hitbox_radius = 5

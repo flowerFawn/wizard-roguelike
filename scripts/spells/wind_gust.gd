@@ -16,8 +16,6 @@ func cast():
 			body.global_rotation = shapecast.target_position.angle()
 			body.current_speed *= 2
 			body.projectile_stats.decay_distance *= 2
-			#body.
-			print(body.projectile_stats.targeted_groups)
 			body.projectile_stats.targeted_groups = Array(["Enemy", "Environment"])
 	create_fading_line_to_point(shapecast.target_position, texture, 0.5, 0.3)
 	shapecast.queue_free()

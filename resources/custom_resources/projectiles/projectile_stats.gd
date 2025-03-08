@@ -21,6 +21,8 @@ extends Resource
 @export var impact:float
 ##How much damage will be done to the enemy. This will be multiplied by the damage multiplier of the type.
 @export var damage:float
+##If true the projectile will multiply it's damage based on speed when hitting (speed / start_speed).
+@export var change_damage_based_on_speed:bool = true
 ##The type of damage done by the projectile
 @export_enum(&"Fire", &"Ice", &"Mana",&"Physical") var damage_type:String
 ##Which groups the projectile will affect. Environment, Enemy, Wizard.

@@ -81,7 +81,10 @@ func collision_impact(body):
 		
 func deal_damage(body, damage, damage_type):
 	if body.has_method("take_damage"):
-		body.take_damage(damage, damage_type)
+		if projectile_stats.change_damage_based_on_speed:
+			body.take_damage(damage * (current_speed / projectile_stats.speed), damage_type)
+		else:
+			body.take_damage(damage, damage_type)
 
 func destroy_self():
 	self.queue_free()
