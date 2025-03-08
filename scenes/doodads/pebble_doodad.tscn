@@ -1,9 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://b7xt2i7k7ado7"]
+[gd_scene load_steps=4 format=3 uid="uid://b7xt2i7k7ado7"]
 
 [ext_resource type="PackedScene" uid="uid://bf1ejv7kyrs05" path="res://scenes/doodads/doodad.tscn" id="1_f3wx6"]
+[ext_resource type="Script" uid="uid://drkc7ke5e1xnj" path="res://scripts/doodads/doodad.gd" id="2_f3wx6"]
 [ext_resource type="Resource" uid="uid://w1fyojffuias" path="res://resources/custom_resources/doodads/pebble_doodad.tres" id="2_rknp2"]
 
 [node name="Node2D" type="Node2D"]
 
 [node name="Doodad" parent="." instance=ExtResource("1_f3wx6")]
+script = ExtResource("2_f3wx6")
 doodad_stats = ExtResource("2_rknp2")

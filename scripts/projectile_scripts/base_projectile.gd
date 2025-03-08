@@ -43,12 +43,15 @@ func is_hit_body_targeted(hit_body):
 		
 func get_enemies_in_radius(radius:int, include_enemies_behind_terrain:bool=false) -> Array[Node]:
 	var enemies_in_radius:Array[Node] = []
-	for body in get_tree().get_nodes_in_group(&"Enemy"):
+	var targeted_bodies:Array[Node] = []
+	targeted_bodies.append_array(get_tree().get_nodes_in_group(&"Doodad"))
+	targeted_bodies.append_array(get_tree().get_nodes_in_group(&"Enemies"))
+	for body in targeted_bodies:
 		#finds enemies that would have overlapping hitboxes with the explosion radius
 		#use this instead of creating a collision shape because it's more efficient
 		#and also mainly because I couldn't find a way to update an area2d to get overlapping bodies on the same frame
 		#uses the length of the vector between the two points compared to the total of the two radiuses added together to see if they overlap
-		if Vector2(body.global_position - global_position).length_squared() < ((radius + body.enemy_stats.hitbox_radius) ** 2):
+		if Vector2(body.global_position - global_position).length_squared() < ((radius + body.get_hitbox_radius()) ** 2):
 			if include_enemies_behind_terrain:
 				enemies_in_radius.append(body)
 			else:

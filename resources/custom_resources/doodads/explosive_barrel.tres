@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DoodadStats" load_steps=4 format=3 uid="uid://bpk2ymivdhsle"]
+
+[ext_resource type="Script" uid="uid://drkc7ke5e1xnj" path="res://scripts/doodads/doodad.gd" id="1_irrvr"]
+[ext_resource type="Script" uid="uid://cc26gq1fhqcc1" path="res://resources/custom_resources/doodads/doodad_stats.gd" id="2_1miie"]
+[ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="3_1miie"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_1miie")
+doodad_script = ExtResource("1_irrvr")
+health = 30.0
+knockback_multiplier = 3.0
+friction_when_knocked = 50
+sprite = ExtResource("3_1miie")
+hitbox_radius = 15
+metadata/_custom_type_script = "uid://cc26gq1fhqcc1"

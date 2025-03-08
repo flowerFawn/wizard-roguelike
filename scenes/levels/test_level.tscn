@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cnhv560qqpvwo"]
+[gd_scene load_steps=10 format=3 uid="uid://cnhv560qqpvwo"]
 
 [ext_resource type="PackedScene" uid="uid://bff6ymejqprum" path="res://scenes/level_generator.tscn" id="1_flpg5"]
 [ext_resource type="PackedScene" uid="uid://cl32m6w8bebgr" path="res://scenes/levels/level_nodes.tscn" id="1_h2qu3"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://blgc3yb8u52lw" path="res://scenes/doodads/tome.tscn" id="6_rxbal"]
 [ext_resource type="Resource" uid="uid://382o51rk2dt6" path="res://resources/custom_resources/tome_settings/starter_spells.tres" id="7_cyt5c"]
 [ext_resource type="PackedScene" uid="uid://b7xt2i7k7ado7" path="res://scenes/doodads/pebble_doodad.tscn" id="8_7x1jh"]
+[ext_resource type="PackedScene" uid="uid://c8iaess6sgl3l" path="res://scenes/doodads/explosive_barrel.tscn" id="9_hfwtw"]
 
 [node name="Level" type="Node2D"]
 texture_repeat = 2
@@ -30,3 +31,6 @@ tome_settings = ExtResource("7_cyt5c")
 
 [node name="Node2D" parent="." instance=ExtResource("8_7x1jh")]
 position = Vector2(106, 34)
+
+[node name="Node2D2" parent="." instance=ExtResource("9_hfwtw")]
+position = Vector2(791, -401)

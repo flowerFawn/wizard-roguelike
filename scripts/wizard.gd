@@ -67,3 +67,6 @@ func die():
 	visible = false
 	velocity = Vector2(0, 0)
 	set_collision_layer_value(4, false)
+	
+func get_hitbox_radius():
+	return $CollisionShape2D.shape.radius

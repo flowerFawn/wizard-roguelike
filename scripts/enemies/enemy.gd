@@ -238,6 +238,9 @@ func get_hp():
 	
 func get_hp_rounded():
 	return int(current_hp)
+	
+func get_hitbox_radius():
+	return enemy_stats.hitbox_radius
 #endregion
 	
 #region STATE CHANGES

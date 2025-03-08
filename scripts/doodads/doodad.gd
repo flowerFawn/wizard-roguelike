@@ -4,6 +4,7 @@ class_name Doodad
 @export var doodad_stats:DoodadStats
 var state:String = "static"
 var velocity:Vector2 = Vector2(0, 0)
+var being_destroyed:bool = false
 
 func _ready() -> void:
 	setup()
@@ -58,8 +59,15 @@ func take_damage(damage:float, damage_type:StringName):
 	if doodad_stats.health != 0:
 		doodad_stats.health -= damage
 		if doodad_stats.health <= 0:
-			prepare_to_destroy_self()
+			if not being_destroyed:
+				prepare_to_destroy_self()
 			
+func get_hitbox_radius():
+	return doodad_stats.hitbox_radius
+			
+			
+func get_visuals_holder_node():
+	return get_tree().get_nodes_in_group(&"Visual Holder")[0]
 func prepare_to_destroy_self():
 	destroy_self()
 	

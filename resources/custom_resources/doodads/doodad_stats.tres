@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cc26gq1fhqcc1" path="res://resources/custom_resources/doodads/doodad_stats.gd" id="2_nboxi"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("2_nboxi")
 doodad_script = ExtResource("1_4s3e2")
 health = 0.0
