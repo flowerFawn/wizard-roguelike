@@ -6,7 +6,6 @@ var current_speed:float
 var remaining_pierce:int
 var distance_traveled:int = 0
 var being_destroyed:bool = false
-var current_targeted_groups:Array
 var r = RandomNumberGenerator.new()
 
 func move_speed_rotated(speed:float, delta:float):
@@ -34,7 +33,7 @@ func on_hit_effect(body):
 
 func is_hit_body_targeted(hit_body):
 	var body_is_targeted:bool = false
-	for targeted_group in current_targeted_groups:
+	for targeted_group in projectile_stats.targeted_groups:
 		if hit_body.is_in_group(targeted_group):
 			body_is_targeted = true
 			break
@@ -92,7 +91,7 @@ func prepare_to_destroy_self(from_hit:bool=false):
 	destroy_self()
 
 func setup():
-	current_targeted_groups = projectile_stats.targeted_groups
+	projectile_stats = projectile_stats.duplicate()
 	r.randomize()
 	add_inaccuracy()
 	current_speed = projectile_stats.speed

@@ -24,7 +24,7 @@ extends Resource
 ##The type of damage done by the projectile
 @export_enum(&"Fire", &"Ice", &"Mana",&"Physical") var damage_type:String
 ##Which groups the projectile will affect. Environment, Enemy, Wizard.
-@export var targeted_groups:Array[String]
+@export var targeted_groups:Array
 
 @export_group("Appearance & Size")
 ##Radius of the circle that makes up the hitbox

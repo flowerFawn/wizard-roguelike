@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://mavwitkaao2u" path="res://assets/projectile_sprites/goblin_pebble.png" id="2_letpn"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_m4yp2")
 speed = 150.0
 pierce = 0

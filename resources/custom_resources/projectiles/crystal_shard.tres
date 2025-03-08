@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ddxq6svfnx5aj" path="res://assets/projectile_sprites/crystal_shard.png" id="2_71lsu"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_084wf")
 speed = 500.0
 pierce = 0

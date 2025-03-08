@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bk7l8s21o8d5v" path="res://assets/projectile_sprites/mana_bolt.png" id="3_x47lm"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("2_x47lm")
 speed = 500.0
 pierce = 0

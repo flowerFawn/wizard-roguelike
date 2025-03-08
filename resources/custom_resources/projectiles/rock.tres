@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dd5e3lxrrrbe" path="res://assets/projectile_sprites/rock.png" id="2_l0k56"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_glfrb")
 speed = 100.0
 pierce = -1

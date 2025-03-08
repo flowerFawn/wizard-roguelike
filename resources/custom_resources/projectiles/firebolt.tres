@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="2_qwxid"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_8l7v3")
 speed = 300.0
 pierce = 0
