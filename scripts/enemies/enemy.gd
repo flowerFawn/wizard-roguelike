@@ -5,7 +5,7 @@ var state:String = "idle"
 var previous_state:String = "idle"
 var velocity:Vector2 = Vector2(0, 0)
 var r = RandomNumberGenerator.new()
-var tome_scene:PackedScene = preload("res://scenes/objects/tome.tscn")
+var tome_scene:PackedScene = preload("res://scenes/doodads/tome.tscn")
 var old_position:Vector2
 var on_contact_damage_cooldown:bool = false
 var last_known_wizard_position:Vector2

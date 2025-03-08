@@ -31,6 +31,7 @@ Enemy=""
 Wizard="Player Character"
 Environment="Something in the environment that can be hit"
 Projectile=""
+Doodad=""
 
 [input]
 

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bf1ejv7kyrs05"]
+
+[ext_resource type="Script" uid="uid://drkc7ke5e1xnj" path="res://scripts/doodads/doodad.gd" id="1_f07jx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dio2m"]
+resource_local_to_scene = true
+
+[node name="Doodad" type="StaticBody2D" groups=["Doodad"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_f07jx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_dio2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]

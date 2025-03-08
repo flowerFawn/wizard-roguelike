@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DoodadStats" load_steps=3 format=3 uid="uid://dpnwwhl7b01is"]
+
+[ext_resource type="Script" uid="uid://drkc7ke5e1xnj" path="res://scripts/doodads/doodad.gd" id="1_4s3e2"]
+[ext_resource type="Script" uid="uid://cc26gq1fhqcc1" path="res://resources/custom_resources/doodads/doodad_stats.gd" id="2_nboxi"]
+
+[resource]
+script = ExtResource("2_nboxi")
+doodad_script = ExtResource("1_4s3e2")
+health = 0.0
+knockback_multiplier = 1.0
+friction_when_knocked = 50
+hitbox_radius = 10
+metadata/_custom_type_script = "uid://cc26gq1fhqcc1"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daoig2c6dpdt8"
-path="res://.godot/imported/tome.png-ff8e297f569d379ca7ed725930b613e5.ctex"
+uid="uid://cw5rsqjh4fsd"
+path="res://.godot/imported/pebble_doodad.png-9e63e2e3f067e73bdc2e0ec82a080d74.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/objects/tome.png"
-dest_files=["res://.godot/imported/tome.png-ff8e297f569d379ca7ed725930b613e5.ctex"]
+source_file="res://assets/doodads/pebble_doodad.png"
+dest_files=["res://.godot/imported/pebble_doodad.png-9e63e2e3f067e73bdc2e0ec82a080d74.ctex"]
 
 [params]
 

@@ -75,7 +75,7 @@ func create_ray_to_point(point:Vector2):
 	return new_ray
 
 func collision_impact(body):
-	if body is Enemy and projectile_stats.impact > 1:
+	if (body is Enemy or body is Doodad) and projectile_stats.impact > 1:
 		body.knock(Vector2(projectile_stats.impact, 0).rotated(rotation))
 		
 		
