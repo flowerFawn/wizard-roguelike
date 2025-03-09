@@ -40,7 +40,6 @@ func _physics_process(delta: float) -> void:
 	elif state == "knocked":
 		knocked_state(delta)
 	elif state == "aware":
-		get_current_tile()
 		aware_state(delta)
 	elif state == "stuck":
 		pass
