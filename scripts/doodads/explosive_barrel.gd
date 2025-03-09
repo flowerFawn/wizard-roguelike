@@ -5,7 +5,7 @@ var texture = preload("res://assets/projectile_sprites/effects/explosive_barrel_
 func prepare_to_destroy_self():
 	const EXPLOSION_RADIUS = 50
 	const EXPLOSION_DAMAGE = 60
-	const IMPACT_VECTOR = Vector2(100, 0)
+	const IMPACT_VECTOR = Vector2(150, 0)
 	var bodies_in_radius = get_enemies_in_radius(EXPLOSION_RADIUS)
 	being_destroyed = true
 	visible = false
