@@ -9,7 +9,7 @@ var tome_scene:PackedScene = preload("res://scenes/doodads/tome.tscn")
 var old_position:Vector2
 var on_contact_damage_cooldown:bool = false
 var last_known_wizard_position:Vector2
-var current_tile
+var current_tile:TileData
 var current_tile_rid:RID
 
 
@@ -295,17 +295,3 @@ func leave_knocked():
 	velocity = Vector2(0, 0)
 	set_collision_mask_value(2, false)
 #endregion
-
-func get_current_tile():
-	const TILE_SIZE = 32
-	if $TileDetector.get_collider() != null:
-		update_current_tile()
-	return current_tile
-	#print($TileDetector.get_collider().get_cell_tile_data())
-	
-func update_current_tile():
-	var tilemap:TileMapLayer = $TileDetector.get_collider()
-	var collider_rid = $TileDetector.get_collider_rid()
-	if collider_rid != current_tile_rid:
-		current_tile_rid = collider_rid
-		current_tile = tilemap.get_cell_tile_data(tilemap.get_coords_for_body_rid(collider_rid))
