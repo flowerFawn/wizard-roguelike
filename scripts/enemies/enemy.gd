@@ -9,6 +9,8 @@ var tome_scene:PackedScene = preload("res://scenes/doodads/tome.tscn")
 var old_position:Vector2
 var on_contact_damage_cooldown:bool = false
 var last_known_wizard_position:Vector2
+var current_tile
+var current_tile_rid:RID
 
 
 
@@ -38,6 +40,7 @@ func _physics_process(delta: float) -> void:
 	elif state == "knocked":
 		knocked_state(delta)
 	elif state == "aware":
+		get_current_tile()
 		aware_state(delta)
 	elif state == "stuck":
 		pass
@@ -47,7 +50,7 @@ func idle_state(delta):
 	aim_length_limited_raycast(get_wizard_node().global_position - global_position)
 	if is_wizard_in_los():
 		#that's where the wizard is
-		become_aware_of_wizard($RayCast.get_collider().global_position)
+		become_aware_of_wizard($LineOfSight.get_collider().global_position)
 	else:
 		idle_wander()
 		velocity = get_vector_to_move_towards_path_point()
@@ -82,6 +85,7 @@ func knocked_state(delta):
 		take_damage(velocity.length() / 2, &"Physical")
 #endregion
 
+
 #region PATHFINDING
 func set_pathfinding_target_position(target:Vector2):
 	$PathfindingAgent.set_target_position(target)
@@ -109,16 +113,22 @@ func get_vector_to_move_towards_path_point():
 	
 func get_new_target_position():
 	return last_known_wizard_position
-#endregion
-
-
+	
 func update_known_wizard_position():
 	if is_wizard_in_los():
-		last_known_wizard_position = $RayCast.get_collider().global_position
+		last_known_wizard_position = $LineOfSight.get_collider().global_position
 	else:
 		if $PathfindingAgent.is_target_reached():
 			set_state("idle")
+	
+	
+func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:int):
+	return start_velocity - Vector2(decay_amount, 0).rotated(start_velocity.angle()) * delta
 
+#endregion
+
+
+#region DAMAGING AND ACTIONS
 
 func deal_damage():
 	const CONTACT_DAMAGE_COOLDOWN:float = 0.5
@@ -133,11 +143,10 @@ func deal_damage():
 func aware_actions():
 	pass
 
+#endregion
 
 
-func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:int):
-	return start_velocity - Vector2(decay_amount, 0).rotated(start_velocity.angle()) * delta
-
+#region DAMAGE AND DEATH
 func take_damage(damage:float, damage_type:StringName):
 	current_hp -= damage
 	if current_hp < 0:
@@ -162,24 +171,26 @@ func create_tome():
 	tome_instance.tome_settings = enemy_stats.dropped_tome_settings
 	#gets the object holder node. should only be one
 	get_tree().get_nodes_in_group(&"Object Holder")[0].call_deferred("add_child", tome_instance)
-	
-	
-	
+
+#endregion
+
+
+#region PLAYER DETECTION
 func aim_length_limited_raycast(target):
-	$RayCast.target_position = target
-	$RayCast.target_position = $RayCast.target_position.limit_length(250)
+	$LineOfSight.target_position = target
+	$LineOfSight.target_position = $LineOfSight.target_position.limit_length(250)
 	
-
-
 	
 	
 ##line of sight
 func is_wizard_in_los():
-	if $RayCast.get_collider() != null:
-		if $RayCast.get_collider().is_in_group("Wizard"):
+	if $LineOfSight.get_collider() != null:
+		if $LineOfSight.get_collider().is_in_group("Wizard"):
 			return true
-	
-	
+
+#endregion
+
+
 #region CONDITIONS
 func apply_condition(condition:StringName, timed_condition:bool, time:float):
 	add_to_group(condition)
@@ -215,7 +226,8 @@ func remove_condition(condition:StringName):
 	
 
 #endregion
-	
+
+
 #region CONDITION EFFECTS
 func run_current_conditions(delta:float):
 	if is_in_group(&"Burning"):
@@ -225,9 +237,8 @@ func run_current_conditions(delta:float):
 
 
 #endregion
-	
-	
-	
+
+
 #region GETTERS
 func get_wizard_node():
 	#should only be one wizard, which this will return
@@ -242,7 +253,8 @@ func get_hp_rounded():
 func get_hitbox_radius():
 	return enemy_stats.hitbox_radius
 #endregion
-	
+
+
 #region STATE CHANGES
 func become_aware_of_wizard(wizard_position:Vector2):
 	set_pathfinding_target_position(wizard_position)
@@ -283,3 +295,17 @@ func leave_knocked():
 	velocity = Vector2(0, 0)
 	set_collision_mask_value(2, false)
 #endregion
+
+func get_current_tile():
+	const TILE_SIZE = 32
+	if $TileDetector.get_collider() != null:
+		update_current_tile()
+	return current_tile
+	#print($TileDetector.get_collider().get_cell_tile_data())
+	
+func update_current_tile():
+	var tilemap:TileMapLayer = $TileDetector.get_collider()
+	var collider_rid = $TileDetector.get_collider_rid()
+	if collider_rid != current_tile_rid:
+		current_tile_rid = collider_rid
+		current_tile = tilemap.get_cell_tile_data(tilemap.get_coords_for_body_rid(collider_rid))

@@ -101,6 +101,7 @@ select_click={
 2d_physics/layer_7="Enemy_Damage_Detection"
 2d_physics/layer_8="Blocks Explosions"
 2d_physics/layer_9="Projectiles On"
+2d_physics/layer_10="Terrain"
 
 [rendering]
 
