@@ -11,6 +11,7 @@ var on_contact_damage_cooldown:bool = false
 var last_known_wizard_position:Vector2
 var current_tile_terrain:StringName
 
+var timers_paused = false
 
 
 @export var enemy_stats: EnemyStats
@@ -35,15 +36,18 @@ func setup():
 	
 
 func _physics_process(delta: float) -> void:
-	run_current_conditions(delta)
-	if state == "idle":
-		idle_state(delta)
-	elif state == "knocked":
-		knocked_state(delta)
-	elif state == "aware":
-		aware_state(delta)
-	elif state == "stuck":
-		pass
+	const ACTIVE_DISTANCE_FROM_PLAYER = 600
+	if global_position.distance_squared_to(get_wizard_node().global_position) < ACTIVE_DISTANCE_FROM_PLAYER ** 2:
+		if timers_paused:
+			for timer in get_all_existing_condition_timers():
+				timer.set_paused(false)
+		run_current_conditions(delta)
+		current_tile_effects(delta)
+		elif state == "stuck":
+			pass
+	else:
+		for timer in get_all_existing_condition_timers():
+			timer.set_paused(true)
 
 #region STATE FUNCTION
 func idle_state(delta):
@@ -234,6 +238,14 @@ func does_condition_already_have_timer(condition_name:String):
 		
 func get_existing_condition_timer(condition_name) -> Timer:
 	return get_node_or_null(condition_name + "Timer")
+	
+func get_all_existing_condition_timers() -> Array[Timer]:
+	var condition_timers:Array[Timer] = []
+	for condition in get_groups():
+		if get_existing_condition_timer(condition) != null:
+			condition_timers.append(get_existing_condition_timer(condition))
+	return condition_timers
+		
 	
 func remove_condition(condition:StringName):
 	remove_from_group(condition)
