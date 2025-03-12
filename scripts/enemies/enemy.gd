@@ -9,8 +9,7 @@ var tome_scene:PackedScene = preload("res://scenes/doodads/tome.tscn")
 var old_position:Vector2
 var on_contact_damage_cooldown:bool = false
 var last_known_wizard_position:Vector2
-var current_tile:TileData
-var current_tile_rid:RID
+var current_tile_terrain:StringName
 
 
 
@@ -30,6 +29,8 @@ func setup():
 	$Sprite.texture = enemy_stats.sprite
 	$CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
 	$DamageBox/CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
+	$TilemapDetection/CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
+	$TilemapDetection.connect(&"body_shape_entered", update_current_tile)
 	
 	
 
@@ -188,6 +189,21 @@ func is_wizard_in_los():
 			return true
 
 #endregion
+
+
+#region TILE DETECTION
+func current_tile_effects():
+	pass
+	
+func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _local_shape_index:int):
+	var tile_coords:Vector2i = tilemap.get_coords_for_body_rid(tile_rid)
+	var tile_data:TileData = tilemap.get_cell_tile_data(tile_coords)
+	current_tile_terrain = tile_data.get_custom_data("Terrain")
+	print(current_tile_terrain)
+
+
+#endregion
+
 
 
 #region CONDITIONS
