@@ -41,13 +41,22 @@ func _physics_process(delta: float) -> void:
 		if timers_paused:
 			for timer in get_all_existing_condition_timers():
 				timer.set_paused(false)
+				
 		run_current_conditions(delta)
 		current_tile_effects(delta)
+		if state == "idle":
+			idle_state(delta)
+		elif state == "knocked":
+			knocked_state(delta)
+		elif state == "aware":
+			aware_state(delta)
 		elif state == "stuck":
 			pass
+			
 	else:
 		for timer in get_all_existing_condition_timers():
 			timer.set_paused(true)
+		timers_paused = true
 
 #region STATE FUNCTION
 func idle_state(delta):
@@ -196,14 +205,16 @@ func is_wizard_in_los():
 
 
 #region TILE DETECTION
-func current_tile_effects():
-	pass
+func current_tile_effects(delta):
+	##Standard terrain is &"Normal"
+	match current_tile_terrain:
+		&"Burns":
+			apply_condition(&"Burning", true, 1)
 	
 func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _local_shape_index:int):
 	var tile_coords:Vector2i = tilemap.get_coords_for_body_rid(tile_rid)
 	var tile_data:TileData = tilemap.get_cell_tile_data(tile_coords)
 	current_tile_terrain = tile_data.get_custom_data("Terrain")
-	print(current_tile_terrain)
 
 
 #endregion
@@ -211,7 +222,7 @@ func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _l
 
 
 #region CONDITIONS
-func apply_condition(condition:StringName, timed_condition:bool, time:float):
+func apply_condition(condition:StringName, timed_condition:bool, time:float=0):
 	add_to_group(condition)
 	if timed_condition:
 		var condition_timer:Timer
