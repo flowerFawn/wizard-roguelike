@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		elif state == "stuck":
 			pass
 			
-	else:
+	elif not timers_paused:
 		for timer in get_all_existing_condition_timers():
 			timer.set_paused(true)
 		timers_paused = true
@@ -228,7 +228,8 @@ func apply_condition(condition:StringName, timed_condition:bool, time:float=0):
 		var condition_timer:Timer
 		if does_condition_already_have_timer(condition):
 			condition_timer = get_existing_condition_timer(condition)
-			condition_timer.start(time)
+			if time > condition_timer.time_left:
+				condition_timer.start(time)
 		else:
 			condition_timer = create_condition_timer(condition)
 			condition_timer.start(time)
