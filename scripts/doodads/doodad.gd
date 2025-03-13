@@ -46,7 +46,7 @@ func leave_knocked():
 func set_state(new_state):
 	state = new_state
 	
-func knock(impact:Vector2, from_projectile:bool=true):
+func knock(impact:Vector2, from_projectile:bool=true, hit_enemies:bool=true):
 	if not (doodad_stats.immovable_by_projectile and from_projectile):
 		if impact.length() * doodad_stats.knockback_multiplier > 5:
 			if state == "knocked":

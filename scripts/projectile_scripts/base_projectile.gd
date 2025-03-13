@@ -140,13 +140,17 @@ func gain_speed_exponential(speed:float, gain:float, delta:float):
 #region SETUP
 
 func setup():
+	start_decay_timer()
 	projectile_stats = projectile_stats.duplicate()
-	r.randomize()
 	add_inaccuracy()
 	current_speed = projectile_stats.speed
 	remaining_pierce = projectile_stats.pierce
 	
-	
+func start_decay_timer():
+	if projectile_stats.decay_time != 0:
+		await get_tree().create_timer(projectile_stats.decay_time).timeout
+		if not being_destroyed:
+			destroy_self()
 	
 func add_inaccuracy():
 	#adds a number between nevative half the inaccuracy and positive half the inaccuracy
@@ -171,8 +175,8 @@ func prepare_to_destroy_self(_from_hit:bool=false):
 
 #region CALLED BY OTHERS
 
-func redirect(projectile:Projectile, new_rotation:float, speed_multiplier:float, new_targeted_groups:Array[String]):
-	global_rotation = new_rotation
+func redirect(new_rotation_radians:float, speed_multiplier:float, new_targeted_groups:Array[String]):
+	global_rotation = new_rotation_radians
 	current_speed *= speed_multiplier
 	projectile_stats.decay_distance *= speed_multiplier
 	projectile_stats.targeted_groups = new_targeted_groups
@@ -184,5 +188,13 @@ func redirect(projectile:Projectile, new_rotation:float, speed_multiplier:float,
 func move_speed_rotated(speed:float, delta:float):
 	position += Vector2(speed, 0).rotated(global_rotation) * delta
 	distance_traveled += (Vector2(speed, 0).rotated(global_rotation) * delta).length()
+
+func decelerate_to_point(goal_point:Vector2, time:float):
+	##Uses a global position!!
+	var movement_tween:Tween = create_tween()
+	movement_tween.set_ease(Tween.EASE_OUT)
+	movement_tween.set_trans(Tween.TRANS_CIRC)
+	movement_tween.tween_property(self, "global_position", goal_point, time)
+
 
 #endregion

@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cufihppwtaec4"]
+
+[ext_resource type="Script" uid="uid://dhvylbhn80m3p" path="res://scripts/projectile_scripts/whirlwind.gd" id="1_m36o8"]
+[ext_resource type="Texture2D" uid="uid://dfmyt3mtwbl8p" path="res://assets/projectile_sprites/lines/wind_gust.png" id="2_m36o8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vfuq3"]
+resource_local_to_scene = true
+radius = 31.25
+
+[node name="Whirlwind" type="Area2D" groups=["Projectile"]]
+collision_layer = 258
+collision_mask = 258
+script = ExtResource("1_m36o8")
+
+[node name="WhirlwindSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_m36o8")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vfuq3")

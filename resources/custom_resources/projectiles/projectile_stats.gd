@@ -11,8 +11,11 @@ extends Resource
 @export var speed_gain:float
 ##What rotation (half in either direction) the projectile can go from it's spawn position at ready
 @export var inaccuracy:int
-##How far the projectile will travel before destroying itself. Will never destroy itself it this is set to 0
+##How far the projectile will travel before destroying itself. Will never destroy itself for this reason if this is set to 0
 @export var decay_distance:int = 0
+##How long the projectile will exist in the tree for before destroying itself. Will never destroy itself for this reason if this is set to 0
+@export var decay_time:int = 0
+
 
 @export_group("Impact")
 ##The script loaded onto the root of the projectile scene.

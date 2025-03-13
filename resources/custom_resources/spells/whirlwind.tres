@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://cegyyrc347y4s"]
+
+[ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_gvemk"]
+[ext_resource type="PackedScene" uid="uid://cufihppwtaec4" path="res://scenes/projectiles/whirlwind.tscn" id="1_oc8pt"]
+[ext_resource type="Resource" uid="uid://bsu1pnilcfjql" path="res://resources/custom_resources/projectiles/whirlwind.tres" id="2_agj0x"]
+[ext_resource type="Script" uid="uid://b0rfr70pfugym" path="res://scripts/spells/cast_bolt.gd" id="4_mk0ap"]
+
+[resource]
+script = ExtResource("1_gvemk")
+spell_script = ExtResource("4_mk0ap")
+cooldown = 20.0
+mana_cost = 0
+projectile = ExtResource("1_oc8pt")
+projectile_stats = ExtResource("2_agj0x")
+beam_damage = 0
+metadata/_custom_type_script = "uid://cyr54n3v8xvil"

@@ -1,4 +1,4 @@
-extends StaticBody2D
+extends AnimatableBody2D
 class_name Enemy
 
 var state:String = "idle"
@@ -320,12 +320,13 @@ func make_stuck(time_stuck):
 	else:
 		set_state("idle")
 			
-func knock(impact:Vector2, _from_projectile:bool=true):
+func knock(impact:Vector2, from_projectile:bool=true, hit_enemies:bool=true):
 	if impact.length() * enemy_stats.knockback_multiplier > 15:
 		if state == "knocked":
 			velocity = velocity + (impact * enemy_stats.knockback_multiplier)
 		else:
-			set_collision_mask_value(2, true)
+			if hit_enemies:
+				set_collision_mask_value(2, true)
 			set_state("knocked")
 			velocity = impact * enemy_stats.knockback_multiplier
 			
