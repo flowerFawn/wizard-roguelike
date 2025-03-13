@@ -14,6 +14,17 @@ func cast_key_released():
 	pass
 
 
+
+
+##cooldown time is in seconds
+func start_cooldown(cooldown_time):
+	is_on_cooldown = true
+	await get_tree().create_timer(cooldown_time).timeout
+	is_on_cooldown = false
+	
+
+#region GETTERS
+
 func get_visual_holder_node():
 	return get_tree().get_nodes_in_group(&"Visual Holder")[0]
 
@@ -33,10 +44,4 @@ func get_wizard_sprite_node() -> Sprite2D:
 	
 func get_spell_slot_number() -> int:
 	return int(get_parent().name.right(1))
-
-##cooldown time is in seconds
-func start_cooldown(cooldown_time):
-	is_on_cooldown = true
-	await get_tree().create_timer(cooldown_time).timeout
-	is_on_cooldown = false
-	
+#endregion

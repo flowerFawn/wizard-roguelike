@@ -8,39 +8,14 @@ var distance_traveled:float = 0
 var being_destroyed:bool = false
 var r = RandomNumberGenerator.new()
 
-func move_speed_rotated(speed:float, delta:float):
-	position += Vector2(speed, 0).rotated(global_rotation) * delta
-	distance_traveled += (Vector2(speed, 0).rotated(global_rotation) * delta).length()
 
-func connect_entered_signal_to_self():
-	connect(&"body_entered", on_body_entered)
+
 	
+#region GETTERS
 
-func on_body_entered(body):
-	if is_hit_body_targeted(body):
-		collision_impact(body)
-		deal_damage(body, projectile_stats.damage, projectile_stats.damage_type)
-		on_hit_effect(body)
-		if body.is_in_group("Environment"):
-			prepare_to_destroy_self(true)
-		elif remaining_pierce != -1:
-			remaining_pierce -= 1
-			if remaining_pierce < 0:
-				prepare_to_destroy_self(true)
-		
-func on_hit_effect(_body):
-	pass
-
-func is_hit_body_targeted(hit_body):
-	var body_is_targeted:bool = false
-	for targeted_group in projectile_stats.targeted_groups:
-		if hit_body.is_in_group(targeted_group):
-			body_is_targeted = true
-			break
-	return body_is_targeted
-		
-		
-		
+func get_visuals_holder_node():
+	return get_tree().get_nodes_in_group(&"Visual Holder")[0]
+	
 func get_enemies_in_radius(radius:int, include_enemies_behind_terrain:bool=false) -> Array[Node]:
 	var enemies_in_radius:Array[Node] = []
 	var targeted_bodies:Array[Node] = []
@@ -68,47 +43,10 @@ func is_enemy_behind_terrain(enemy) -> bool:
 	enemy_behind_terrain = new_ray.is_colliding()
 	#new_ray.queue_free()
 	return enemy_behind_terrain
-	
-	
-func create_ray_to_point(point:Vector2):
-	var new_ray:RayCast2D = RayCast2D.new()
-	new_ray.target_position = point
-	add_child(new_ray)
-	new_ray.set_global_rotation_degrees(0)
-	return new_ray
+#endregion
 
-func collision_impact(body):
-	if (body is Enemy or body is Doodad) and projectile_stats.impact > 1:
-		body.knock(Vector2(projectile_stats.impact, 0).rotated(rotation))
-		
-		
-func deal_damage(body, damage, damage_type):
-	if body.has_method("take_damage"):
-		if projectile_stats.change_damage_based_on_speed:
-			body.take_damage(damage * (current_speed / projectile_stats.speed), damage_type)
-		else:
-			body.take_damage(damage, damage_type)
+#region VISUALS
 
-func destroy_self():
-	self.queue_free()
-	
-func prepare_to_destroy_self(_from_hit:bool=false):
-	being_destroyed = true
-	destroy_self()
-
-func setup():
-	projectile_stats = projectile_stats.duplicate()
-	r.randomize()
-	add_inaccuracy()
-	current_speed = projectile_stats.speed
-	remaining_pierce = projectile_stats.pierce
-	
-	
-func destroy_if_reached_decay_distance():
-	if not being_destroyed:
-		if projectile_stats.decay_distance != 0 and distance_traveled > projectile_stats.decay_distance:
-			prepare_to_destroy_self()
-			
 func create_fading_effect_at_projectile(effect:Texture2D, time_till_fade:float, time_to_fade:float):
 	var fading_effect = create_effect_at_projectile(effect)
 	var fade_tween:Tween
@@ -131,15 +69,120 @@ func create_effect_at_projectile(effect:Texture2D):
 	effect_sprite.global_position = global_position
 	get_visuals_holder_node().add_child(effect_sprite)
 	return effect_sprite
+
+#endregion
+
+#region COLLISION DETECTION
+
+func is_hit_body_targeted(hit_body):
+	var body_is_targeted:bool = false
+	for targeted_group in projectile_stats.targeted_groups:
+		if hit_body.is_in_group(targeted_group):
+			body_is_targeted = true
+			break
+	return body_is_targeted
+		
+		
+func create_ray_to_point(point:Vector2):
+	var new_ray:RayCast2D = RayCast2D.new()
+	new_ray.target_position = point
+	add_child(new_ray)
+	new_ray.set_global_rotation_degrees(0)
+	return new_ray
+
+#endregion
+
+#region EFFECTS
+
+func on_hit_effect(_body):
+	pass
+
+func on_body_entered(body):
+	if is_hit_body_targeted(body):
+		collision_impact(body)
+		deal_damage(body, projectile_stats.damage, projectile_stats.damage_type)
+		on_hit_effect(body)
+		if body.is_in_group("Environment"):
+			prepare_to_destroy_self(true)
+		elif remaining_pierce != -1:
+			remaining_pierce -= 1
+			if remaining_pierce < 0:
+				prepare_to_destroy_self(true)
+
+func collision_impact(body):
+	if (body is Enemy or body is Doodad) and projectile_stats.impact > 1:
+		body.knock(Vector2(projectile_stats.impact, 0).rotated(rotation))
+		
+		
+func deal_damage(body, damage, damage_type):
+	if body.has_method("take_damage"):
+		if projectile_stats.change_damage_based_on_speed:
+			body.take_damage(damage * (current_speed / projectile_stats.speed), damage_type)
+		else:
+			body.take_damage(damage, damage_type)
+#endregion
+
+#region PER FRAME
+
+
+func destroy_if_reached_decay_distance():
+	if not being_destroyed:
+		if projectile_stats.decay_distance != 0 and distance_traveled > projectile_stats.decay_distance:
+			prepare_to_destroy_self()
+			
+func gain_speed_exponential(speed:float, gain:float, delta:float):
+	return speed + speed * gain * delta
+	
+
+
+#endregion
+
+#region SETUP
+
+func setup():
+	projectile_stats = projectile_stats.duplicate()
+	r.randomize()
+	add_inaccuracy()
+	current_speed = projectile_stats.speed
+	remaining_pierce = projectile_stats.pierce
+	
+	
 	
 func add_inaccuracy():
 	#adds a number between nevative half the inaccuracy and positive half the inaccuracy
 	@warning_ignore("integer_division")
 	rotation_degrees += r.randi_range(-projectile_stats.inaccuracy / 2, projectile_stats.inaccuracy / 2)
+
+func connect_entered_signal_to_self():
+	connect(&"body_entered", on_body_entered)
 	
-func gain_speed_exponential(speed:float, gain:float, delta:float):
-	return speed + speed * gain * delta
+#endregion
 
+#region DESTROYING SELF
 
-func get_visuals_holder_node():
-	return get_tree().get_nodes_in_group(&"Visual Holder")[0]
+func destroy_self():
+	self.queue_free()
+	
+func prepare_to_destroy_self(_from_hit:bool=false):
+	being_destroyed = true
+	destroy_self()
+	
+#endregion
+
+#region CALLED BY OTHERS
+
+func redirect(projectile:Projectile, new_rotation:float, speed_multiplier:float, new_targeted_groups:Array[String]):
+	global_rotation = new_rotation
+	current_speed *= speed_multiplier
+	projectile_stats.decay_distance *= speed_multiplier
+	projectile_stats.targeted_groups = new_targeted_groups
+
+#endregion
+
+#region MOVEMENT
+
+func move_speed_rotated(speed:float, delta:float):
+	position += Vector2(speed, 0).rotated(global_rotation) * delta
+	distance_traveled += (Vector2(speed, 0).rotated(global_rotation) * delta).length()
+
+#endregion
