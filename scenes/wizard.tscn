@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dualtyllo73s1"]
+[gd_scene load_steps=9 format=3 uid="uid://dualtyllo73s1"]
 
 [ext_resource type="Script" uid="uid://dcwprw0qd5nq5" path="res://scripts/wizard.gd" id="1_7wmjw"]
 [ext_resource type="Texture2D" uid="uid://dqj68gesb130j" path="res://assets/wizard sprites/wizard_placeholder.png" id="2_sic6b"]
@@ -8,6 +8,9 @@
 [ext_resource type="Resource" uid="uid://bfhc1g0w4dgpb" path="res://resources/custom_resources/spells/firebolt.tres" id="5_ts7fc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1qeyr"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8qlyk"]
 radius = 15.0
 
 [node name="Wizard" type="CharacterBody2D" groups=["Wizard"]]
@@ -23,6 +26,13 @@ shape = SubResource("CircleShape2D_1qeyr")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
+
+[node name="TilemapDetection" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 512
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TilemapDetection"]
+shape = SubResource("CircleShape2D_8qlyk")
 
 [node name="Spells" type="Node2D" parent="."]
 script = ExtResource("3_xigks")
