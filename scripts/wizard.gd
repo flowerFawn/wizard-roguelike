@@ -95,6 +95,7 @@ func current_tile_effects(delta):
 	match current_tile_terrain:
 		&"Burns":
 			apply_condition(&"Burning", true, 1)
+		#TODO: needs to be affected by &"Pit"
 
 func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _local_shape_index:int):
 	var tile_coords:Vector2i = tilemap.get_coords_for_body_rid(tile_rid)

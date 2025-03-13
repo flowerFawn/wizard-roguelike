@@ -171,6 +171,13 @@ func take_damage(damage:float, damage_type:StringName):
 			visible = true
 			await get_tree().create_timer(0.05).timeout
 	
+func fall_to_pit():
+	var fall_tweener:Tween = create_tween()
+	fall_tweener.tween_property(self, "scale", Vector2(0, 0), 1)
+	await  fall_tweener.finished
+	destroy_self()
+	
+	
 func destroy_self():
 	state = "dying"
 	var tome_drop_roll = r.randi_range(1, 100)
@@ -210,6 +217,8 @@ func current_tile_effects(delta):
 	match current_tile_terrain:
 		&"Burns":
 			apply_condition(&"Burning", true, 1)
+		&"Pit":
+			fall_to_pit()
 	
 func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _local_shape_index:int):
 	var tile_coords:Vector2i = tilemap.get_coords_for_body_rid(tile_rid)
