@@ -12,6 +12,7 @@ pierce = -1
 speed_gain = 0.1
 inaccuracy = 0
 decay_distance = 0
+decay_time = 0
 projectile_script = ExtResource("1_bobfc")
 impact = 200.0
 damage = 30.0

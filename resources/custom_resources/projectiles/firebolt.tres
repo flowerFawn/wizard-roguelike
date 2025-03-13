@@ -12,6 +12,7 @@ pierce = 0
 speed_gain = 0.0
 inaccuracy = 0
 decay_distance = 250
+decay_time = 0
 projectile_script = ExtResource("1_uaulh")
 impact = 10.0
 damage = 2.0

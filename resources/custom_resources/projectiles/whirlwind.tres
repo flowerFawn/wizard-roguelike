@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhvylbhn80m3p" path="res://scripts/projectile_scripts/whirlwind.gd" id="1_3syf7"]
 [ext_resource type="Script" uid="uid://b847t4b5stjck" path="res://resources/custom_resources/projectiles/projectile_stats.gd" id="2_3syf7"]
-[ext_resource type="Texture2D" uid="uid://dfmyt3mtwbl8p" path="res://assets/projectile_sprites/lines/wind_gust.png" id="3_sdys1"]
+[ext_resource type="Texture2D" uid="uid://cmjnvtwe2g8ui" path="res://assets/projectile_sprites/whirlwind.png" id="3_3syf7"]
 
 [resource]
 script = ExtResource("2_3syf7")
@@ -19,5 +19,5 @@ change_damage_based_on_speed = false
 damage_type = ""
 targeted_groups = Array[String]([])
 hitbox_radius = 30
-texture = ExtResource("3_sdys1")
+texture = ExtResource("3_3syf7")
 metadata/_custom_type_script = "uid://b847t4b5stjck"

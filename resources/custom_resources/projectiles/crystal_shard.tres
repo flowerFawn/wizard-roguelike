@@ -12,6 +12,7 @@ pierce = null
 speed_gain = null
 inaccuracy = 50
 decay_distance = 100
+decay_time = 0
 projectile_script = ExtResource("1_ylvi1")
 impact = null
 damage = 2.0
