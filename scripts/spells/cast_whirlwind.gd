@@ -7,3 +7,4 @@ func cast():
 	whirlwind_instance.projectile_stats = spell_stats.projectile_stats
 	spawn_projectile(whirlwind_instance)
 	start_cooldown(spell_stats.cooldown)
+	spend_mana(spell_stats.mana_cost)

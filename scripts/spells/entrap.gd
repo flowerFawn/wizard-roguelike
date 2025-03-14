@@ -23,4 +23,4 @@ func cast():
 		start_cooldown(spell_stats.cooldown)
 	else:
 		new_ray.queue_free()
-	
+	spend_mana(spell_stats.mana_cost)

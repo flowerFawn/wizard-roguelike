@@ -10,7 +10,7 @@
 script = ExtResource("1_j2ocp")
 spell_script = ExtResource("5_477no")
 cooldown = 0.4
-mana_cost = 0
+mana_cost = 3
 icon = ExtResource("1_4nxuf")
 projectile = ExtResource("2_17aup")
 projectile_stats = ExtResource("3_tiagx")

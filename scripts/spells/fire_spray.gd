@@ -11,3 +11,4 @@ func cast():
 		targeted_body.apply_condition(&"Burning", true, 5)
 	new_ray.queue_free()
 	start_cooldown(spell_stats.cooldown)
+	spend_mana(spell_stats.mana_cost)

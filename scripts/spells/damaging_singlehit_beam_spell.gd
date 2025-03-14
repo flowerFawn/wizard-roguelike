@@ -13,3 +13,4 @@ func cast():
 	else:
 		create_fading_line_to_point(new_ray.target_position, spell_stats.beam_texture,0.1, 0.1)
 	start_cooldown(spell_stats.cooldown)
+	spend_mana(spell_stats.mana_cost)

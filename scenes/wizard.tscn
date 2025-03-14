@@ -66,3 +66,7 @@ script = ExtResource("4_3gmvh")
 equipped_spell = ExtResource("5_ts7fc")
 
 [node name="SpellScript" type="Node2D" parent="Spells/Spell5"]
+
+[node name="ManaWaitTime" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true

@@ -4,15 +4,17 @@ class_name Wizard
 var state:String = "normal"
 var is_sprinting:bool = false
 var dead:bool = false
-var current_hp:float = 100
+var current_hp:float
 var max_hp:float = 100
 var current_tile_terrain:StringName
-	
+var current_mana:float
+var max_mana:float = 100
+var mana_gain:int = 10
 	
 	
 func _ready() -> void:
-	set_spells_from_wizardinfo()
-	$TilemapDetection.connect(&"body_shape_entered", update_current_tile)
+	setup()
+
 
 
 func _physics_process(delta: float) -> void:
@@ -22,9 +24,20 @@ func _physics_process(delta: float) -> void:
 		normal_state(delta)
 
 
+#region SETUP
+
+func setup():
+	current_hp = max_hp
+	current_mana = max_mana
+	set_spells_from_wizardinfo()
+	$TilemapDetection.connect(&"body_shape_entered", update_current_tile)
+
+#endregion
+
 
 #region STATE FUNCTIONS
-func normal_state(_delta):
+func normal_state(delta):
+	regain_mana(delta)
 	is_sprinting = update_sprinting_status()
 	velocity = set_wizard_velocity()
 	move_and_slide()
@@ -163,7 +176,34 @@ func run_current_conditions(delta:float):
 
 #endregion
 	
+	
 #region GETTERS
 func get_hitbox_radius():
 	return $CollisionShape2D.shape.radius
+#endregion
+
+
+#region MANA
+
+func regain_mana(delta):
+	if $ManaWaitTime.time_left == 0 and current_mana < max_mana:
+		current_mana += mana_gain * delta
+		current_mana = clamp(current_mana, 0, max_mana)
+		print(current_mana)
+
+func spend_mana(mana_spent:float, start_mana_wait:bool=true):
+	const MANA_WAIT_TIME:float = 0.5
+	current_mana -= mana_spent
+	if current_mana < 0:
+		current_mana = 0
+	if start_mana_wait:
+		$ManaWaitTime.start(MANA_WAIT_TIME)
+		
+		
+#endregion
+
+
+#region GUI
+
+
 #endregion

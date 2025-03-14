@@ -12,3 +12,4 @@ func cast():
 	bolt_instance = aim_projectile(bolt_instance, get_global_mouse_position())
 	spawn_projectile(bolt_instance)
 	start_cooldown(spell_stats.cooldown)
+	spend_mana(spell_stats.mana_cost)

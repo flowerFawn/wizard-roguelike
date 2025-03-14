@@ -17,3 +17,4 @@ func cast():
 	create_fading_line_to_point(shapecast.target_position, texture, 0.5, 0.3)
 	shapecast.queue_free()
 	start_cooldown(spell_stats.cooldown)
+	spend_mana(spell_stats.mana_cost)

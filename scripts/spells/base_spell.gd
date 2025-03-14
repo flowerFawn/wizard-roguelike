@@ -4,8 +4,10 @@ class_name SpellScript
 var is_on_cooldown = false
 var spell_stats: Spell
 func try_cast():
-	if not is_on_cooldown:
+	if not is_on_cooldown and get_wizard_mana() > spell_stats.mana_cost:
 		cast()
+	else:
+		cast_key_released()
 
 func cast():
 	pass
@@ -15,13 +17,16 @@ func cast_key_released():
 
 
 
-
 ##cooldown time is in seconds
 func start_cooldown(cooldown_time):
 	is_on_cooldown = true
 	await get_tree().create_timer(cooldown_time).timeout
 	is_on_cooldown = false
 	
+	
+func spend_mana(mana_spent):
+	var wizard_node:Wizard = get_wizard_node()
+	wizard_node.spend_mana(mana_spent)
 
 #region GETTERS
 
@@ -44,4 +49,13 @@ func get_wizard_sprite_node() -> Sprite2D:
 	
 func get_spell_slot_number() -> int:
 	return int(get_parent().name.right(1))
+	
+func get_mana_timer() -> Timer:
+	return get_tree().get_nodes_in_group(&"Wizard")[0].get_node("ManaWaitTime")
+	
+func get_wizard_mana() -> float:
+		return get_tree().get_nodes_in_group(&"Wizard")[0].current_mana 
+		
+func get_delta() -> float:
+	return get_process_delta_time()
 #endregion
