@@ -13,7 +13,7 @@ func cast():
 		if body is Enemy or body is Doodad:
 			body.knock(IMPACT_VECTOR.rotated(global_position.angle_to_point(body.global_position)), false)
 		if body is Projectile:
-			body.redirect(body, shapecast.target_position.angle(), 2, NEW_TARGETED_GROUPS)
+			body.redirect(shapecast.target_position.angle(), 2, NEW_TARGETED_GROUPS)
 	create_fading_line_to_point(shapecast.target_position, texture, 0.5, 0.3)
 	shapecast.queue_free()
 	start_cooldown(spell_stats.cooldown)
