@@ -20,7 +20,7 @@ func get_enemies_in_radius(radius:int, include_enemies_behind_terrain:bool=false
 	var enemies_in_radius:Array[Node] = []
 	var targeted_bodies:Array[Node] = []
 	targeted_bodies.append_array(get_tree().get_nodes_in_group(&"Doodad"))
-	targeted_bodies.append_array(get_tree().get_nodes_in_group(&"Enemies"))
+	targeted_bodies.append_array(get_tree().get_nodes_in_group(&"Enemy"))
 	for body in targeted_bodies:
 		#finds enemies that would have overlapping hitboxes with the explosion radius
 		#use this instead of creating a collision shape because it's more efficient
