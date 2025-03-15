@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Wizard
 
 var state:String = "normal"
+var previous_state:String
 var is_sprinting:bool = false
 var dead:bool = false
 var current_hp:float
@@ -10,7 +11,7 @@ var current_tile_terrain:StringName
 var current_mana:float
 var max_mana:float = 100
 var mana_gain:int = 10
-	
+var last_safe_position:Vector2 = Vector2(0, 0)
 	
 func _ready() -> void:
 	setup()
@@ -18,10 +19,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	current_tile_effects(delta)
-	run_current_conditions(delta)
+
 	if state == "normal":
 		normal_state(delta)
+
 
 
 #region SETUP
@@ -36,11 +37,29 @@ func setup():
 
 
 #region STATE FUNCTIONS
+
+func run_conditions_and_tile(delta):
+	current_tile_effects(delta)
+	run_current_conditions(delta)
+	
 func normal_state(delta):
+	run_conditions_and_tile(delta)
 	regain_mana(delta)
 	is_sprinting = update_sprinting_status()
 	velocity = set_wizard_velocity()
 	move_and_slide()
+	
+	
+#endregion
+
+#region STATE CHANGES
+
+func set_state(new_state):
+	previous_state = state
+	state = new_state
+	match new_state:
+		"normal":
+			pass
 
 #endregion
 
@@ -68,6 +87,9 @@ func update_sprinting_status():
 		return true
 	else:
 		return false
+		
+func teleport_to(to:Vector2):
+	global_position = to
 #endregion
 
 		
@@ -87,17 +109,31 @@ func set_spells_from_wizardinfo():
 
 	
 #region HEALTH
-func take_damage(damage:float, damage_type:StringName):
+func take_damage(damage:float, damage_type:StringName, can_be_lethal:bool=true):
 	current_hp -= damage
 	print(current_hp)
-	if current_hp <= 0:
+	if current_hp <= 0 and can_be_lethal:
 		die()
+	if current_hp <= 0 and not can_be_lethal:
+		current_hp = 1.0
 		
 func die():
 	dead = true
 	visible = false
 	velocity = Vector2(0, 0)
 	set_collision_layer_value(4, false)
+	
+func fall_to_pit():
+	var fall_tweener:Tween = create_tween()
+	const DISTANCE_FROM_DANGER_VECTOR:Vector2 = Vector2(30, 0)
+	set_state("stuck")
+	fall_tweener.tween_property(self, "scale", Vector2(0, 0), 1)
+	await  fall_tweener.finished
+	take_damage(max_hp / 4, &"Physical", false)
+	scale = Vector2(1, 1)
+	set_state(previous_state)
+	current_tile_terrain = &"Normal"
+	teleport_to(last_safe_position + DISTANCE_FROM_DANGER_VECTOR.rotated(global_position.angle_to_point(last_safe_position)))
 #endregion
 	
 	
@@ -106,9 +142,12 @@ func die():
 func current_tile_effects(delta):
 	##Standard terrain is &"Normal"
 	match current_tile_terrain:
+		&"Normal":
+			last_safe_position = global_position
 		&"Burns":
 			apply_condition(&"Burning", true, 1)
-		#TODO: needs to be affected by &"Pit"
+		&"Pit":
+			fall_to_pit()
 
 func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _local_shape_index:int):
 	var tile_coords:Vector2i = tilemap.get_coords_for_body_rid(tile_rid)
