@@ -70,6 +70,10 @@ func set_wizard_velocity():
 	var speed:float
 	speed = set_wizard_speed()
 	direction = Vector2(Input.get_axis("Move Left", "Move Right"), Input.get_axis("Move Up", "Move Down"))
+	if direction.x == 1:
+		$WizardSprite.flip_h = false
+	if direction.x == -1:
+		$WizardSprite.flip_h = true
 	return Vector2(speed, speed) * direction.normalized()
 
 
