@@ -11,7 +11,6 @@ func _ready() -> void:
 	#needs navigation on the tilemap for it to work
 	#just apply a full thing to each tilemap and because they're disabled the navigation region handles it all I think
 	get_parent().bake_navigation_polygon()
-	print("A")
 		
 #returns the link_point
 func create_cell(cell, link_point):

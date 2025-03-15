@@ -14,10 +14,10 @@ position = Vector2(963, -94)
 
 [node name="CellDoodads" type="Node2D" parent="."]
 
-[node name="GroundTileMap" type="TileMapLayer" parent="."]
+[node name="GroundTileMap" type="TileMapLayer" parent="." groups=["Environment"]]
 tile_set = ExtResource("1_pl5b2")
 navigation_enabled = false
 
-[node name="ObjectTileMap" type="TileMapLayer" parent="."]
+[node name="ObjectTileMap" type="TileMapLayer" parent="." groups=["Environment"]]
 tile_set = ExtResource("1_pl5b2")
 navigation_enabled = false
