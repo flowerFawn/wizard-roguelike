@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://xhf0h808p8b6"]
+
+[ext_resource type="TileSet" uid="uid://c7qngca25fxoj" path="res://resources/godot_resources/tile_sets/forest_tilemap.tres" id="1_pl5b2"]
+
+[node name="Cell" type="Node2D"]
+
+[node name="LinkPoint" type="Node2D" parent="."]
+position = Vector2(1568, -256)
+
+[node name="EnemySpawns" type="Node2D" parent="."]
+
+[node name="Node2D" type="Node2D" parent="EnemySpawns"]
+position = Vector2(963, -94)
+
+[node name="CellDoodads" type="Node2D" parent="."]
+
+[node name="GroundTileMap" type="TileMapLayer" parent="."]
+tile_set = ExtResource("1_pl5b2")
+navigation_enabled = false
+
+[node name="ObjectTileMap" type="TileMapLayer" parent="."]
+tile_set = ExtResource("1_pl5b2")
+navigation_enabled = false

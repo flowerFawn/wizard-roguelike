@@ -6,6 +6,12 @@ func _ready() -> void:
 	var link_point = self
 	for i in range(level_generation_settings.cell_count):
 		link_point = create_cell(level_generation_settings.possible_cells.pick_random().instantiate(), link_point)
+	#I have no idea why this works and only fills in the tilemap area
+	#but it does. so don't mess it up ig?
+	#needs navigation on the tilemap for it to work
+	#just apply a full thing to each tilemap and because they're disabled the navigation region handles it all I think
+	get_parent().bake_navigation_polygon()
+	print("A")
 		
 #returns the link_point
 func create_cell(cell, link_point):

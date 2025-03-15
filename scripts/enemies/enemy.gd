@@ -173,6 +173,7 @@ func take_damage(damage:float, damage_type:StringName):
 	
 func fall_to_pit():
 	var fall_tweener:Tween = create_tween()
+	set_state("stuck")
 	fall_tweener.tween_property(self, "scale", Vector2(0, 0), 1)
 	await  fall_tweener.finished
 	destroy_self()

@@ -102,6 +102,7 @@ select_click={
 2d_physics/layer_8="Blocks Explosions"
 2d_physics/layer_9="Projectiles On"
 2d_physics/layer_10="Terrain"
+2d_physics/layer_11="No-Go for Navigation"
 
 [rendering]
 

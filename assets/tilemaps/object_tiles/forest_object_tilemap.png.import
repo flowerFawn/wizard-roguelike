@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bln15de5ws3ty"
-path="res://.godot/imported/forest tilemap.png-c102d2a781762664f744a27af2c7ced3.ctex"
+uid="uid://tw1b0wwrdtyx"
+path="res://.godot/imported/forest_object_tilemap.png-e870401a0c937e83efd583462affd681.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilemaps/forest tilemap.png"
-dest_files=["res://.godot/imported/forest tilemap.png-c102d2a781762664f744a27af2c7ced3.ctex"]
+source_file="res://assets/tilemaps/object_tiles/forest_object_tilemap.png"
+dest_files=["res://.godot/imported/forest_object_tilemap.png-e870401a0c937e83efd583462affd681.ctex"]
 
 [params]
 
