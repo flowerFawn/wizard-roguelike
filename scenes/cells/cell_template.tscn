@@ -5,12 +5,12 @@
 [node name="Cell" type="Node2D"]
 
 [node name="LinkPoint" type="Node2D" parent="."]
-position = Vector2(1568, -256)
+position = Vector2(351, 0)
 
 [node name="EnemySpawns" type="Node2D" parent="."]
 
 [node name="Node2D" type="Node2D" parent="EnemySpawns"]
-position = Vector2(963, -94)
+position = Vector2(123, 10)
 
 [node name="CellDoodads" type="Node2D" parent="."]
 
@@ -18,6 +18,14 @@ position = Vector2(963, -94)
 tile_set = ExtResource("1_pl5b2")
 navigation_enabled = false
 
+[node name="FakeGroundTileMap" type="TileMapLayer" parent="." groups=["Environment"]]
+tile_set = ExtResource("1_pl5b2")
+navigation_enabled = false
+
 [node name="ObjectTileMap" type="TileMapLayer" parent="." groups=["Environment"]]
+tile_set = ExtResource("1_pl5b2")
+navigation_enabled = false
+
+[node name="ForegroundObjectTileMap" type="TileMapLayer" parent="." groups=["Environment"]]
 tile_set = ExtResource("1_pl5b2")
 navigation_enabled = false

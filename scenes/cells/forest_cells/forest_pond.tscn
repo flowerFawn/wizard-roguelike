@@ -26,6 +26,11 @@ tile_set = ExtResource("1_gm180")
 navigation_enabled = false
 
 [node name="ObjectTileMap" type="TileMapLayer" parent="." groups=["Environment"]]
-tile_map_data = PackedByteArray("AAAgAPr/AAAAAAAAAAAeAPf/AAAAAAAAAAATAPv/AAABAAEAAAAVAPf/AAABAAEAAAAjAPn/AAABAAEAAAAfAP3/AAABAAEAAAAdAPv/AAABAAEAAAA=")
+tile_map_data = PackedByteArray("AAATAPv/AAAAAAAAAAAVAPf/AAAAAAAAAAAjAPn/AAAAAAAAAAAfAP3/AAAAAAAAAAAdAPv/AAAAAAAAAAA=")
+tile_set = ExtResource("1_gm180")
+navigation_enabled = false
+
+[node name="ForegroundObjectTileMap" type="TileMapLayer" parent="." groups=["Environment"]]
+tile_map_data = PackedByteArray("AAAgAPr/AAAAAAEAAAAeAPf/AAAAAAEAAAA=")
 tile_set = ExtResource("1_gm180")
 navigation_enabled = false

@@ -32,6 +32,10 @@ tile_set = ExtResource("1_1lyuo")
 navigation_enabled = false
 
 [node name="ObjectTileMap" type="TileMapLayer" parent="." groups=["Environment"]]
-tile_map_data = PackedByteArray("AAAcAPn/AAAAAAAAAAAfAPr/AAAAAAAAAAAXAAQAAAAAAAAAAAAbAAMAAAAAAAAAAAALAPr/AAAAAAAAAAAOAPn/AAAAAAAAAAAWAPn/AAAAAAAAAAAZAPj/AAAAAAAAAAAUAPf/AAAAAAAAAAALAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAQAAUAAAAAAAAAAAATAAYAAAAAAAAAAAA=")
+tile_set = ExtResource("1_1lyuo")
+navigation_enabled = false
+
+[node name="ForegroundObjectTileMap" type="TileMapLayer" parent="." groups=["Environment"]]
+tile_map_data = PackedByteArray("AAAcAPn/AAAAAAEAAAAfAPr/AAAAAAEAAAAXAAQAAAAAAAEAAAAbAAMAAAAAAAEAAAALAPr/AAAAAAEAAAAOAPn/AAAAAAEAAAAWAPn/AAAAAAEAAAAZAPj/AAAAAAEAAAAUAPf/AAAAAAEAAAALAAQAAAAAAAEAAAAOAAQAAAAAAAEAAAAQAAUAAAAAAAEAAAATAAYAAAAAAAEAAAA=")
 tile_set = ExtResource("1_1lyuo")
 navigation_enabled = false
