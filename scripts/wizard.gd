@@ -19,7 +19,6 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-
 	if state == "normal":
 		normal_state(delta)
 
@@ -32,6 +31,7 @@ func setup():
 	current_mana = max_mana
 	set_spells_from_wizardinfo()
 	$TilemapDetection.connect(&"body_shape_entered", update_current_tile)
+	setup_gui()
 
 #endregion
 
@@ -120,6 +120,7 @@ func take_damage(damage:float, damage_type:StringName, can_be_lethal:bool=true):
 		die()
 	if current_hp <= 0 and not can_be_lethal:
 		current_hp = 1.0
+	update_gui_bars("health")
 		
 func die():
 	dead = true
@@ -223,6 +224,9 @@ func run_current_conditions(delta:float):
 #region GETTERS
 func get_hitbox_radius():
 	return $CollisionShape2D.shape.radius
+	
+func get_wizard_gui_canvas_node() -> CanvasLayer:
+	return get_tree().get_nodes_in_group("Wizard Gui")[0]
 #endregion
 
 
@@ -233,6 +237,7 @@ func regain_mana(delta):
 		current_mana += mana_gain * delta
 		current_mana = clamp(current_mana, 0, max_mana)
 		print(current_mana)
+	update_gui_bars("mana")
 
 func spend_mana(mana_spent:float, start_mana_wait:bool=true):
 	const MANA_WAIT_TIME:float = 0.5
@@ -241,12 +246,32 @@ func spend_mana(mana_spent:float, start_mana_wait:bool=true):
 		current_mana = 0
 	if start_mana_wait:
 		$ManaWaitTime.start(MANA_WAIT_TIME)
+	update_gui_bars("mana")
 		
 		
 #endregion
 
 
 #region GUI
+
+func setup_gui():
+	var gui_node:CanvasLayer = get_wizard_gui_canvas_node()
+	gui_node.get_node("HealthBar").max_value = max_hp
+	gui_node.get_node("HealthBar").max_value = max_mana
+	update_gui_bars()
+
+func update_gui_bars(bar:String="all"):
+	var gui_node:CanvasLayer = get_wizard_gui_canvas_node()
+	match bar:
+		"all":
+			create_tween().tween_property(gui_node.get_node("ManaBar"), "value", current_mana, 0.1)
+			create_tween().tween_property(gui_node.get_node("HealthBar"), "value", current_hp, 0.1)
+		"health":
+			create_tween().tween_property(gui_node.get_node("HealthBar"), "value", current_hp, 0.1)
+		"mana":
+			create_tween().tween_property(gui_node.get_node("ManaBar"), "value", current_mana, 0.1)
+	#gui_node.get_node("HealthBar").value = current_hp
+	#gui_node.get_node("ManaBar").value = current_mana
 
 
 #endregion

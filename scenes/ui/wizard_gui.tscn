@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://hq6rwrkwe0ld"]
+
+[ext_resource type="Texture2D" uid="uid://bro685c48suai" path="res://assets/ui/bars/bar_under.png" id="1_wt24j"]
+[ext_resource type="Texture2D" uid="uid://pwyvk7kvu4a4" path="res://assets/ui/bars/bar_over.png" id="2_slt2u"]
+[ext_resource type="Texture2D" uid="uid://mhu857p1qlrk" path="res://assets/ui/bars/health_bar.png" id="3_kgrri"]
+[ext_resource type="Texture2D" uid="uid://d0qqvgorwonec" path="res://assets/ui/bars/mana_bar.png" id="4_slt2u"]
+
+[node name="CanvasLayer" type="CanvasLayer" groups=["Wizard Gui"]]
+
+[node name="HealthBar" type="TextureProgressBar" parent="."]
+offset_right = 40.0
+offset_bottom = 20.0
+texture_under = ExtResource("1_wt24j")
+texture_over = ExtResource("2_slt2u")
+texture_progress = ExtResource("3_kgrri")
+
+[node name="ManaBar" type="TextureProgressBar" parent="."]
+offset_top = 56.0
+offset_right = 200.0
+offset_bottom = 106.0
+texture_under = ExtResource("1_wt24j")
+texture_over = ExtResource("2_slt2u")
+texture_progress = ExtResource("4_slt2u")

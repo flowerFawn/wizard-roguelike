@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://cl32m6w8bebgr"]
+[gd_scene load_steps=3 format=3 uid="uid://cl32m6w8bebgr"]
 
 [ext_resource type="PackedScene" uid="uid://vi247t7shxcs" path="res://scenes/ui/spell_selector.tscn" id="1_h72b4"]
+[ext_resource type="PackedScene" uid="uid://hq6rwrkwe0ld" path="res://scenes/ui/wizard_gui.tscn" id="2_y5rxd"]
 
 [node name="LevelNodes" type="Node2D"]
 
@@ -8,6 +9,8 @@
 
 [node name="CanvasLayer" parent="." groups=["Spell Picker Canvas"] instance=ExtResource("1_h72b4")]
 visible = false
+
+[node name="CanvasLayer2" parent="." instance=ExtResource("2_y5rxd")]
 
 [node name="Objects" type="Node2D" parent="." groups=["Object Holder"]]
 
