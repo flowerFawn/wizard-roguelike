@@ -94,7 +94,7 @@ select_click={
 [layer_names]
 
 2d_physics/layer_2="Projectiles Detect"
-2d_physics/layer_3="Walls"
+2d_physics/layer_3="Walls for Wizard"
 2d_physics/layer_4="Visibility"
 2d_physics/layer_5="Hazards"
 2d_physics/layer_6="Interactables (tomes, ect)"
@@ -103,6 +103,7 @@ select_click={
 2d_physics/layer_9="Projectiles On"
 2d_physics/layer_10="Terrain"
 2d_physics/layer_11="No-Go for Navigation"
+2d_physics/layer_12="Walls for Enemy"
 
 [rendering]
 
