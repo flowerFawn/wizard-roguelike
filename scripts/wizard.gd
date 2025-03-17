@@ -256,20 +256,20 @@ func spend_mana(mana_spent:float, start_mana_wait:bool=true):
 
 func setup_gui():
 	var gui_node:CanvasLayer = get_wizard_gui_canvas_node()
-	gui_node.get_node("HealthBar").max_value = max_hp
-	gui_node.get_node("HealthBar").max_value = max_mana
+	gui_node.get_node("%HealthBar").max_value = max_hp
+	gui_node.get_node("%HealthBar").max_value = max_mana
 	update_gui_bars()
 
 func update_gui_bars(bar:String="all"):
 	var gui_node:CanvasLayer = get_wizard_gui_canvas_node()
 	match bar:
 		"all":
-			create_tween().tween_property(gui_node.get_node("ManaBar"), "value", current_mana, 0.1)
-			create_tween().tween_property(gui_node.get_node("HealthBar"), "value", current_hp, 0.1)
+			create_tween().tween_property(gui_node.get_node("%ManaBar"), "value", current_mana, 0.1)
+			create_tween().tween_property(gui_node.get_node("%HealthBar"), "value", current_hp, 0.1)
 		"health":
-			create_tween().tween_property(gui_node.get_node("HealthBar"), "value", current_hp, 0.1)
+			create_tween().tween_property(gui_node.get_node("%HealthBar"), "value", current_hp, 0.1)
 		"mana":
-			create_tween().tween_property(gui_node.get_node("ManaBar"), "value", current_mana, 0.1)
+			create_tween().tween_property(gui_node.get_node("%ManaBar"), "value", current_mana, 0.1)
 	#gui_node.get_node("HealthBar").value = current_hp
 	#gui_node.get_node("ManaBar").value = current_mana
 
