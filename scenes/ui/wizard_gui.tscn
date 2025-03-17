@@ -13,6 +13,7 @@ offset_bottom = 20.0
 texture_under = ExtResource("1_wt24j")
 texture_over = ExtResource("2_slt2u")
 texture_progress = ExtResource("3_kgrri")
+texture_progress_offset = Vector2(10, 0)
 
 [node name="ManaBar" type="TextureProgressBar" parent="."]
 offset_top = 56.0
@@ -21,3 +22,4 @@ offset_bottom = 106.0
 texture_under = ExtResource("1_wt24j")
 texture_over = ExtResource("2_slt2u")
 texture_progress = ExtResource("4_slt2u")
+texture_progress_offset = Vector2(10, 0)
