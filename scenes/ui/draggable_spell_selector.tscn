@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://tf8qmnugkbg8"]
+[gd_scene load_steps=5 format=3 uid="uid://du6v7b61cqrje"]
 
 [ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="1_e5mi1"]
 [ext_resource type="Script" uid="uid://djggnpm6e70ej" path="res://scripts/ui/dragable_spell_select.gd" id="2_b1bth"]

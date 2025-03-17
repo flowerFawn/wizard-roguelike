@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://hq6rwrkwe0ld"]
+[gd_scene load_steps=5 format=3 uid="uid://bpea2vg34bhvp"]
 
 [ext_resource type="Texture2D" uid="uid://bro685c48suai" path="res://assets/ui/bars/bar_under.png" id="1_wt24j"]
 [ext_resource type="Texture2D" uid="uid://pwyvk7kvu4a4" path="res://assets/ui/bars/bar_over.png" id="2_slt2u"]

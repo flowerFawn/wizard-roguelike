@@ -1,7 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://vi247t7shxcs"]
+[gd_scene load_steps=4 format=3 uid="uid://bk7bf6ncocwo8"]
 
 [ext_resource type="Script" uid="uid://dn6rkr6pg838t" path="res://scripts/ui/spell_selector_root.gd" id="1_18grx"]
-[ext_resource type="PackedScene" uid="uid://r3ov6vsgb1rg" path="res://scenes/ui/spell_slot_selector.tscn" id="2_t5rda"]
+[ext_resource type="PackedScene" uid="uid://dwxq6k8hfrqb4" path="res://scenes/ui/spell_slot_selector.tscn" id="2_t5rda"]
 [ext_resource type="Script" uid="uid://cmlwllfg0kffw" path="res://scripts/ui/finalise_spell_selector_decision_button.gd" id="7_j3geo"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
