@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://g0b3y7r6fusb"]
 
-[ext_resource type="Texture2D" uid="uid://bfmns0xg6e64g" path="res://assets/ui/large_red_x.png" id="1_7ja56"]
+[ext_resource type="Texture2D" uid="uid://sjo45pqqdpx6" path="res://assets/ui/blank_spell_icon.png" id="1_7ja56"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_sr5hb"]
 [ext_resource type="Script" uid="uid://txv6lx7rpahq" path="res://scripts/spells/base_spell.gd" id="2_3u26m"]
 

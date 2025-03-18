@@ -280,7 +280,6 @@ func update_selected_spell_slots():
 	var equipped_spells = WizardInfo.equipped_spells
 	var spell_slot_icon:TextureProgressBar
 	for i in range(TOTAL_SPELL_SLOTS):
-		print(i)
 		spell_slot_icon = spell_slots_node.get_child(i).get_node("SpellIcon")
 		spell_slot_icon.texture_under = equipped_spells[i].icon
 		spell_slot_icon.texture_progress = equipped_spells[i].icon
