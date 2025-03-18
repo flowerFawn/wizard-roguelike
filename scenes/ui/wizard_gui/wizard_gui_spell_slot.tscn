@@ -1,17 +1,25 @@
-[gd_scene load_steps=2 format=3 uid="uid://btflhnvn6yefn"]
+[gd_scene load_steps=3 format=3 uid="uid://btflhnvn6yefn"]
 
 [ext_resource type="Texture2D" uid="uid://70i2pi6xggrg" path="res://assets/ui/wizard_gui_spell_slot_back.png" id="1_8p4i5"]
+[ext_resource type="Texture2D" uid="uid://bfmns0xg6e64g" path="res://assets/ui/large_red_x.png" id="2_ngt8i"]
 
-[node name="TextureRect" type="TextureRect"]
+[node name="SpellSlotBehind" type="TextureRect"]
 custom_minimum_size = Vector2(50, 50)
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_8p4i5")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="SpellIcon" type="TextureProgressBar" parent="."]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 0
 offset_left = 12.0
 offset_top = 12.0
 offset_right = 37.0
 offset_bottom = 37.0
+max_value = 360.0
+value = 360.0
+fill_mode = 8
+nine_patch_stretch = true
+texture_under = ExtResource("2_ngt8i")
+texture_progress = ExtResource("2_ngt8i")
+tint_under = Color(0.0768358, 0.0768358, 0.0768358, 1)

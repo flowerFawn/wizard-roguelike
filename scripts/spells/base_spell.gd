@@ -19,8 +19,11 @@ func cast_key_released():
 
 ##cooldown time is in seconds
 func start_cooldown(cooldown_time):
+	var cooldown_tween:Tween = create_tween()
 	is_on_cooldown = true
-	await get_tree().create_timer(cooldown_time).timeout
+	get_equipped_to_wizard_gui_spell_slot().get_node("SpellIcon").value = 0
+	cooldown_tween.tween_property(get_equipped_to_wizard_gui_spell_slot().get_node("SpellIcon"), "value", 360, cooldown_time)
+	await cooldown_tween.finished
 	is_on_cooldown = false
 	
 	
@@ -58,4 +61,10 @@ func get_wizard_mana() -> float:
 		
 func get_delta() -> float:
 	return get_process_delta_time()
+	
+func get_wizard_gui_canvas_node() -> CanvasLayer:
+	return get_tree().get_nodes_in_group("Wizard Gui")[0]
+	
+func get_equipped_to_wizard_gui_spell_slot():
+	return get_wizard_gui_canvas_node().get_node("%SpellSlots").get_child(get_spell_slot_number() - 1)
 #endregion

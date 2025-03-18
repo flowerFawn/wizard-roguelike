@@ -3,7 +3,7 @@ extends Control
 @export var single_spell_takeable:bool = false
 var blank_spell_list:SpellList = preload("res://resources/custom_resources/spell_lists/blank_spells.tres")
 var blank_spell:Spell = preload("res://resources/custom_resources/spells/blank_spell.tres")
-var draggable_spell_selector_scene:PackedScene = preload("res://scenes/ui/draggable_spell_selector.tscn")
+var draggable_spell_selector_scene:PackedScene = preload("res://scenes/ui/spell_selector/draggable_spell_selector.tscn")
 #@export var possible_gambled_spells: SpellList
 var r = RandomNumberGenerator.new()
 

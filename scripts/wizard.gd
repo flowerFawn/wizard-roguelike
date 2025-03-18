@@ -109,6 +109,7 @@ func change_spell_slot(new_spell: Spell, slot:int):
 func set_spells_from_wizardinfo():
 	for i in range(5):
 		change_spell_slot(WizardInfo.equipped_spells[i], i + 1)
+	update_selected_spell_slots()
 #endregion
 
 	
@@ -272,6 +273,17 @@ func update_gui_bars(bar:String="all"):
 			create_tween().tween_property(gui_node.get_node("%ManaBar"), "value", current_mana, 0.1)
 	#gui_node.get_node("HealthBar").value = current_hp
 	#gui_node.get_node("ManaBar").value = current_mana
+	
+func update_selected_spell_slots():
+	const TOTAL_SPELL_SLOTS:int = 5
+	var spell_slots_node:HBoxContainer = get_wizard_gui_canvas_node().get_node("%SpellSlots")
+	var equipped_spells = WizardInfo.equipped_spells
+	var spell_slot_icon:TextureProgressBar
+	for i in range(TOTAL_SPELL_SLOTS):
+		print(i)
+		spell_slot_icon = spell_slots_node.get_child(i).get_node("SpellIcon")
+		spell_slot_icon.texture_under = equipped_spells[i].icon
+		spell_slot_icon.texture_progress = equipped_spells[i].icon
 
 
 #endregion

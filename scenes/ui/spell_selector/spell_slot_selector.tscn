@@ -1,13 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://r3ov6vsgb1rg"]
+[gd_scene load_steps=4 format=3 uid="uid://r3ov6vsgb1rg"]
 
-[ext_resource type="Texture2D" uid="uid://dhkrlxn1co5ky" path="res://assets/ui/hood.png" id="1_fd1l3"]
-[ext_resource type="Script" uid="uid://cnjy7j11pbe10" path="res://scripts/ui/spell_slot_selector.gd" id="2_n0j4h"]
+[ext_resource type="Texture2D" uid="uid://dhkrlxn1co5ky" path="res://assets/ui/hood.png" id="1_exvp5"]
+[ext_resource type="Script" uid="uid://cnjy7j11pbe10" path="res://scripts/ui/spell_slot_selector.gd" id="2_x3k60"]
+[ext_resource type="Texture2D" uid="uid://bfmns0xg6e64g" path="res://assets/ui/large_red_x.png" id="3_feqqj"]
 
 [node name="SpellSlot" type="TextureRect"]
 size_flags_horizontal = 6
 size_flags_vertical = 4
-texture = ExtResource("1_fd1l3")
-script = ExtResource("2_n0j4h")
+texture = ExtResource("1_exvp5")
+script = ExtResource("2_x3k60")
 
 [node name="SpellIcon" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(50, 50)
@@ -16,4 +17,6 @@ offset_left = 25.0
 offset_top = 20.0
 offset_right = 75.0
 offset_bottom = 70.0
-stretch_mode = 5
+texture = ExtResource("3_feqqj")
+expand_mode = 1
+stretch_mode = 4

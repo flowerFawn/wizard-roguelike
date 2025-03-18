@@ -1,10 +1,9 @@
 extends TextureRect
 
 var current_spell:Spell
-@export var slot:int = 1
 
 func _ready() -> void:
-	current_spell = WizardInfo.equipped_spells[slot - 1]
+	current_spell = WizardInfo.equipped_spells[get_index()]
 	display_spell()
 
 
@@ -32,7 +31,7 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 		return false
 func change_spell(new_spell):
 	current_spell = new_spell
-	WizardInfo.equipped_spells[slot - 1] = new_spell
+	WizardInfo.equipped_spells[get_index()] = new_spell
 	display_spell()
 
 func display_spell():
