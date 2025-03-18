@@ -4,7 +4,7 @@ extends Node2D
 	
 
 func _process(_delta: float) -> void:
-	const SPELL_SLOT_COUNT = 5
+	const SPELL_SLOT_COUNT = 6
 	#if Input.is_action_pressed("Spell 1"):
 		#$Spell1.try_cast_equipped()
 	#if Input.is_action_pressed("Spell 2"):
