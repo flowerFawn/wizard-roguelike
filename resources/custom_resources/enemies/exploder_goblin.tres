@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://6nkhlp8625gy"]
+
+[ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="1_rm02e"]
+[ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="1_rp310"]
+[ext_resource type="Texture2D" uid="uid://cd33kn1nykjfw" path="res://assets/enemy_sprites/walking_exploder.png" id="3_4cfwd"]
+
+[resource]
+script = ExtResource("1_rp310")
+max_hp = 10
+speed = 75
+knockback_multiplier = 1.2
+danger_points = 10
+contact_damage = 0
+hitbox_radius = 16
+sprite = ExtResource("3_4cfwd")
+tome_chance_on_death = 10.0
+dropped_tome_settings = ExtResource("1_rm02e")
+projectile_cooldown = 0.0
+metadata/_custom_type_script = "uid://bjfduw4rh1abs"

@@ -301,6 +301,9 @@ func get_hp_rounded():
 	
 func get_hitbox_radius():
 	return enemy_stats.hitbox_radius
+	
+func get_visuals_holder_node():
+	return get_tree().get_nodes_in_group(&"Visual Holder")[0]
 #endregion
 
 
