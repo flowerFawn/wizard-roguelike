@@ -6,7 +6,14 @@ var explosion_sprite = preload("res://assets/projectile_sprites/effects/exploder
 func aware_actions():
 	const DISTANCE_TO_EXPLODE:int = 80
 	if get_wizard_node().global_position.distance_to(global_position) < DISTANCE_TO_EXPLODE:
-		explode_self()
+		if not being_destroyed:
+			prepare_to_destroy_self()
+
+func prepare_to_destroy_self():
+	if not being_destroyed:
+		being_destroyed = true
+		await explode_self()
+		destroy_self()
 
 
 #region EXPLODING
@@ -19,10 +26,11 @@ func explode_self():
 	$Sprite.texture = exploding_sprite
 	await get_tree().create_timer(TIME_TILL_EXPLODE).timeout
 	for body in get_bodies_in_radius(48):
-		body.take_damage(EXPLOSION_DAMAGE, &"Fire")
+		if not body == self:
+			body.take_damage(EXPLOSION_DAMAGE, &"Fire")
 	visible = false
+	$CollisionShape2D.disabled = true
 	await create_fading_effect_at_projectile(explosion_sprite, 1, 1)
-	destroy_self()
 
 
 func get_bodies_in_radius(radius:int, include_bodies_behind_terrain:bool=false) -> Array[Node]:

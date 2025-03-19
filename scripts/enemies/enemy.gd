@@ -10,8 +10,8 @@ var old_position:Vector2
 var on_contact_damage_cooldown:bool = false
 var last_known_wizard_position:Vector2
 var current_tile_terrain:StringName
-
 var timers_paused = false
+var being_destroyed:bool = false
 
 
 @export var enemy_stats: EnemyStats
@@ -163,7 +163,7 @@ func aware_actions():
 func take_damage(damage:float, damage_type:StringName):
 	current_hp -= damage
 	if current_hp < 0:
-		destroy_self()
+		prepare_to_destroy_self()
 	else:
 		for _x in range(4):
 			visible = false
@@ -176,8 +176,11 @@ func fall_to_pit():
 	set_state("stuck")
 	fall_tweener.tween_property(self, "scale", Vector2(0, 0), 1)
 	await  fall_tweener.finished
-	destroy_self()
+	prepare_to_destroy_self()
 	
+	
+func prepare_to_destroy_self():
+	destroy_self()
 	
 func destroy_self():
 	state = "dying"
