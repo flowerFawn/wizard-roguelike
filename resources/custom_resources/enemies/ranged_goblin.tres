@@ -9,6 +9,7 @@
 script = ExtResource("3_sjacs")
 max_hp = 40
 speed = 50
+navigation_layer = 1
 knockback_multiplier = 1.0
 danger_points = 15
 contact_damage = 5
@@ -18,3 +19,7 @@ tome_chance_on_death = 0.0
 projectile = ExtResource("1_angbr")
 projectile_stats = ExtResource("2_mssrd")
 projectile_cooldown = 1.0
+explosion_radius = 0
+explosion_damage = 0.0
+time_to_explode = 0.0
+explosion_distance = 0

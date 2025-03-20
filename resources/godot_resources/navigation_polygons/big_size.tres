@@ -1,0 +1,8 @@
+[gd_resource type="NavigationPolygon" format=3 uid="uid://dv3acf4sgfb2g"]
+
+[resource]
+parsed_geometry_type = 1
+parsed_collision_mask = 1024
+source_geometry_mode = 1
+source_geometry_group_name = &"Environment"
+agent_radius = 30.0

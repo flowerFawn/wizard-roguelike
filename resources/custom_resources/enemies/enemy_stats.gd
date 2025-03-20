@@ -6,6 +6,8 @@ extends Resource
 @export var max_hp:int
 ##How far it can travel in a straight line in a second.
 @export var speed:int
+##Navigation layer it uses for navigation. 1 = normal, 2 = big.
+@export var navigation_layer:int = 1
 ##Impact from projectiles will be multiplied by this, 0 is none, 1 is standard, 2 is double, ect.
 @export var knockback_multiplier:float
 ##The "cost" for a level generator to spawn this enemy

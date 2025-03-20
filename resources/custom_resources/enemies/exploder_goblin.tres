@@ -10,6 +10,7 @@
 script = ExtResource("1_rp310")
 max_hp = 10
 speed = 75
+navigation_layer = 1
 knockback_multiplier = 1.2
 danger_points = 10
 contact_damage = 0

@@ -10,7 +10,8 @@ func _ready() -> void:
 	#but it does. so don't mess it up ig?
 	#needs navigation on the tilemap for it to work
 	#just apply a full thing to each tilemap and because they're disabled the navigation region handles it all I think
-	get_parent().bake_navigation_polygon()
+	for navigation_layer in get_parent().get_node("NavigationLayers").get_children():
+		navigation_layer.bake_navigation_polygon()
 		
 #returns the link_point
 func create_cell(cell, link_point):

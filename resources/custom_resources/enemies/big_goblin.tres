@@ -8,6 +8,7 @@
 script = ExtResource("2_5y540")
 max_hp = 200
 speed = 30
+navigation_layer = 2
 knockback_multiplier = 0.2
 danger_points = 30
 contact_damage = 20
@@ -16,3 +17,7 @@ sprite = ExtResource("3_nunrp")
 tome_chance_on_death = 20.0
 dropped_tome_settings = ExtResource("1_5n6mv")
 projectile_cooldown = 0.0
+explosion_radius = 0
+explosion_damage = 0.0
+time_to_explode = 0.0
+explosion_distance = 0
