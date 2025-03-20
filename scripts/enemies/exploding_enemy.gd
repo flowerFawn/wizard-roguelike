@@ -1,11 +1,9 @@
 extends Enemy
 
-var exploding_sprite = preload("res://assets/enemy_sprites/exploding_exploder.png")
-var explosion_sprite = preload("res://assets/projectile_sprites/effects/exploder_goblin_explosion.png")
 
 func aware_actions():
-	const DISTANCE_TO_EXPLODE:int = 80
-	if get_wizard_node().global_position.distance_to(global_position) < DISTANCE_TO_EXPLODE:
+	const DISTANCE_TO_EXPLODE:int = 50
+	if get_wizard_node().global_position.distance_to(global_position) < enemy_stats.explosion_distance:
 		if not being_destroyed:
 			prepare_to_destroy_self()
 
@@ -19,18 +17,15 @@ func prepare_to_destroy_self():
 #region EXPLODING
 
 func explode_self():
-	const EXPLOSION_RADIUS:int = 48
-	const EXPLOSION_DAMAGE:int = 60
-	const TIME_TILL_EXPLODE:float = 1.5
 	set_state("stuck")
-	$Sprite.texture = exploding_sprite
-	await get_tree().create_timer(TIME_TILL_EXPLODE).timeout
-	for body in get_bodies_in_radius(48):
+	$Sprite.texture = enemy_stats.exploding_sprite
+	await get_tree().create_timer(enemy_stats.time_to_explode).timeout
+	for body in get_bodies_in_radius(enemy_stats.explosion_radius):
 		if not body == self:
-			body.take_damage(EXPLOSION_DAMAGE, &"Fire")
+			body.take_damage(enemy_stats.explosion_damage, &"Fire")
 	visible = false
 	$CollisionShape2D.disabled = true
-	await create_fading_effect_at_projectile(explosion_sprite, 1, 1)
+	await create_fading_effect_at_projectile(enemy_stats.explosion_sprite, 1, 1)
 
 
 func get_bodies_in_radius(radius:int, include_bodies_behind_terrain:bool=false) -> Array[Node]:

@@ -33,9 +33,23 @@ extends Resource
 
 ##Not all enemies will need these stats
 @export_group("As Required")
+@export_subgroup("Projectiles")
 ##The projectile that will be instanced when a projectile is fired
 @export var projectile:PackedScene
 ##The projectile stats used for the instanced projectile
 @export var projectile_stats:ProjectileStats
 ##Time after creating a projectile that the enemy cannot fire for, in seconds.
 @export var projectile_cooldown:float
+@export_subgroup("Exploding")
+##Size of the explosion, which is a circle.
+@export var explosion_radius:int
+##Amount of damage done by the explosion.
+@export var explosion_damage:float
+##Time after the explosion being triggered that it will wait to explode, in seconds.
+@export var time_to_explode:float
+##Distance from the player that it will explode itself. Set to -1 for it to not explode itself.
+@export var explosion_distance:int
+##Sprite when about to explode (eg while dying).
+@export var exploding_sprite:Texture2D
+##Sprite of the explosion created.
+@export var explosion_sprite:Texture2D
