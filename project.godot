@@ -93,6 +93,7 @@ select_click={
 
 [layer_names]
 
+2d_physics/layer_1="Wizard"
 2d_navigation/layer_1="Normal size"
 2d_physics/layer_2="Projectiles Detect"
 2d_navigation/layer_2="Big size"

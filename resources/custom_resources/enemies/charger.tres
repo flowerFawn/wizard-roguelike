@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=3 format=3 uid="uid://blrsy15vjfslx"]
+
+[ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="1_coaci"]
+[ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="2_bxjlg"]
+
+[resource]
+script = ExtResource("1_coaci")
+max_hp = 60
+speed = 30
+navigation_layer = 1
+knockback_multiplier = 0.5
+danger_points = 20
+contact_damage = 0
+hitbox_radius = 16
+sprite = ExtResource("2_bxjlg")
+tome_chance_on_death = 0.0
+projectile_cooldown = 0.0
+explosion_radius = 0
+explosion_damage = 0.0
+time_to_explode = 0.0
+explosion_distance = 0
+metadata/_custom_type_script = "uid://bjfduw4rh1abs"

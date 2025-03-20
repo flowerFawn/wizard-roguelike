@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://kpivk1hxe0rm"]
+
+[ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="1_fe071"]
+[ext_resource type="Script" uid="uid://b76eco7ynn5qg" path="res://scripts/enemies/charging_enemy.gd" id="1_qmji0"]
+[ext_resource type="Resource" uid="uid://blrsy15vjfslx" path="res://resources/custom_resources/enemies/charger.tres" id="3_vdh6r"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_fe071")]
+script = ExtResource("1_qmji0")
+enemy_stats = ExtResource("3_vdh6r")

@@ -43,24 +43,32 @@ func _physics_process(delta: float) -> void:
 		if timers_paused:
 			for timer in get_all_existing_condition_timers():
 				timer.set_paused(false)
-				
 		run_current_conditions(delta)
 		current_tile_effects(delta)
-		if state == "idle":
-			idle_state(delta)
-		elif state == "knocked":
-			knocked_state(delta)
-		elif state == "aware":
-			aware_state(delta)
-		elif state == "stuck":
-			pass
-			
+		run_state(delta)
 	elif not timers_paused:
 		for timer in get_all_existing_condition_timers():
 			timer.set_paused(true)
 		timers_paused = true
 
 #region STATE FUNCTION
+
+func run_state(delta):
+	match state:
+		"idle":
+			idle_state(delta)
+		"knocked":
+			knocked_state(delta)
+		"aware":
+			aware_state(delta)
+		"stuck":
+			pass
+		_:
+			additional_states(delta)
+
+func additional_states(delta):
+	pass
+			
 func idle_state(delta):
 	aim_length_limited_raycast(get_wizard_node().global_position - global_position)
 	if is_wizard_in_los():
@@ -213,6 +221,10 @@ func is_wizard_in_los():
 	if $LineOfSight.get_collider() != null:
 		if $LineOfSight.get_collider().is_in_group("Wizard"):
 			return true
+		else:
+			return false
+	else:
+		return false
 
 #endregion
 
@@ -326,6 +338,11 @@ func set_state(new_state:String):
 			$PathfindingAgent.set_target_desired_distance(20)
 		"aware":
 			$PathfindingAgent.set_target_desired_distance(10)
+		_:
+			set_additional_states(new_state)
+			
+func set_additional_states(new_state):
+	pass
 			
 func make_stuck(time_stuck):
 	previous_state = state

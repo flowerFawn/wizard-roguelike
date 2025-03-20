@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="GenerationSettings" load_steps=10 format=3 uid="uid://b24hknubi7qlq"]
+[gd_resource type="Resource" script_class="GenerationSettings" load_steps=11 format=3 uid="uid://b24hknubi7qlq"]
 
 [ext_resource type="Script" uid="uid://cicw4oy2oboe0" path="res://resources/custom_resources/generation_settings/generation_settings.gd" id="1_0hwch"]
 [ext_resource type="PackedScene" uid="uid://dxocjgviai0sk" path="res://scenes/cells/forest_cells/forest_pond.tscn" id="1_qu6q6"]
@@ -9,11 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://c83h1djseqm5t" path="res://scenes/enemies/big_goblin.tscn" id="4_00jhe"]
 [ext_resource type="PackedScene" uid="uid://hrdd6or60xqi" path="res://scenes/cells/forest_cells/forest_bridge_over_river.tscn" id="4_yg0g1"]
 [ext_resource type="PackedScene" uid="uid://dcuvk50evebq8" path="res://scenes/enemies/exploder_goblin.tscn" id="8_yg0g1"]
+[ext_resource type="PackedScene" uid="uid://kpivk1hxe0rm" path="res://scenes/enemies/charger.tscn" id="9_uys3y"]
 
 [resource]
 script = ExtResource("1_0hwch")
 cell_count = 10
 possible_cells = Array[PackedScene]([ExtResource("1_qu6q6"), ExtResource("2_owvqd"), ExtResource("3_00jhe"), ExtResource("4_yg0g1")])
 danger_points = 50
-possible_enemies = Array[PackedScene]([ExtResource("2_6wefq"), ExtResource("3_owvqd"), ExtResource("4_00jhe"), ExtResource("8_yg0g1")])
+possible_enemies = Array[PackedScene]([ExtResource("2_6wefq"), ExtResource("3_owvqd"), ExtResource("4_00jhe"), ExtResource("8_yg0g1"), ExtResource("9_uys3y")])
 metadata/_custom_type_script = "uid://cicw4oy2oboe0"
