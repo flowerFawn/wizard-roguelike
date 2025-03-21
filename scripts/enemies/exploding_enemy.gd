@@ -2,7 +2,6 @@ extends Enemy
 
 
 func aware_actions():
-	const DISTANCE_TO_EXPLODE:int = 50
 	if get_wizard_node().global_position.distance_to(global_position) < enemy_stats.explosion_distance:
 		if not being_destroyed:
 			prepare_to_destroy_self()
