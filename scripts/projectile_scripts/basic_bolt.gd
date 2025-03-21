@@ -8,6 +8,6 @@ func _ready() -> void:
 	
 	
 func _physics_process(delta: float) -> void:
-	move_speed_rotated(current_speed, delta)
+	var speed_with_acceleration = speed_with_acceleration(current_speed_sans_acceleration, projectile_stats.speed_gain, delta)
+	move_speed_rotated(speed_with_acceleration, delta)
 	destroy_if_reached_decay_distance()
-	current_speed = gain_speed_exponential(current_speed, projectile_stats.speed_gain, delta)

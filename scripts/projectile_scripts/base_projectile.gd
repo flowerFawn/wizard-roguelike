@@ -2,7 +2,8 @@ extends Area2D
 class_name Projectile
 
 @export var projectile_stats:ProjectileStats
-var current_speed:float
+var current_speed_sans_acceleration:float
+var time_existed:float
 var remaining_pierce:int
 var distance_traveled:float = 0
 var being_destroyed:bool = false
@@ -117,7 +118,7 @@ func collision_impact(body):
 func deal_damage(body, damage, damage_type):
 	if body.has_method("take_damage"):
 		if projectile_stats.change_damage_based_on_speed:
-			body.take_damage(damage * (current_speed / projectile_stats.speed), damage_type)
+			body.take_damage(damage * (speed_with_acceleration(current_speed_sans_acceleration, projectile_stats.speed_gain, 0)/ projectile_stats.speed), damage_type)
 		else:
 			body.take_damage(damage, damage_type)
 #endregion
@@ -130,8 +131,7 @@ func destroy_if_reached_decay_distance():
 		if projectile_stats.decay_distance != 0 and distance_traveled > projectile_stats.decay_distance:
 			prepare_to_destroy_self()
 			
-func gain_speed_exponential(speed:float, gain:float, delta:float):
-	return speed + speed * gain * delta
+
 	
 
 
@@ -143,7 +143,7 @@ func setup():
 	start_decay_timer()
 	projectile_stats = projectile_stats.duplicate()
 	add_inaccuracy()
-	current_speed = projectile_stats.speed
+	current_speed_sans_acceleration = projectile_stats.speed
 	remaining_pierce = projectile_stats.pierce
 	
 func start_decay_timer():
@@ -177,13 +177,17 @@ func prepare_to_destroy_self(_from_hit:bool=false):
 
 func redirect(new_rotation_radians:float, speed_multiplier:float, new_targeted_groups:Array[String]):
 	global_rotation = new_rotation_radians
-	current_speed *= speed_multiplier
+	current_speed_sans_acceleration *= speed_multiplier
 	projectile_stats.decay_distance *= speed_multiplier
 	projectile_stats.targeted_groups = new_targeted_groups
 
 #endregion
 
 #region MOVEMENT
+
+func speed_with_acceleration(speed_without_acceleration:float, gain:float, delta:float):
+	time_existed += delta
+	return speed_without_acceleration * ((1 + gain) ** time_existed)
 
 func move_speed_rotated(speed:float, delta:float):
 	position += Vector2(speed, 0).rotated(global_rotation) * delta
