@@ -69,6 +69,7 @@ func finalise_spell_selection():
 	get_parent().visible = false
 	#should only be one wizard, if this changes use an if statement or something
 	get_tree().get_nodes_in_group(&"Wizard")[0].set_spells_from_wizardinfo()
+	get_tree().get_nodes_in_group("Wizard Gui")[0].visible = true
 	get_tree().paused = false
 	
 	
@@ -79,5 +80,6 @@ func start_selection(gambling:bool, spell_list:SpellList, spell_option_count:int
 	get_tree().paused = true
 	#gets the canvaslayer that contains the spell selection
 	get_parent().visible = true
+	get_tree().get_nodes_in_group("Wizard Gui")[0].visible = false
 	set_spells(gambling, spell_list, spell_option_count, tome_single_spell_takeable)
 	
