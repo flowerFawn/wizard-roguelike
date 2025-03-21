@@ -1,6 +1,6 @@
 extends Enemy
 
-var charge_direction:int = 0
+var charge_direction:float = 0
 
 func additional_states(delta):
 	match state:
