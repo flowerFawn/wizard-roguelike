@@ -17,6 +17,13 @@ func set_additional_states(new_state):
 		"charging":
 			set_collision_mask_value(1, true)
 			
+func leave_knocked():
+	set_state(previous_state)
+	if state == "charging":
+		end_charge()
+	velocity = Vector2(0, 0)
+	set_collision_mask_value(2, false)
+			
 func start_charge_cooldown(time:float):
 	on_charge_cooldown = true
 	await get_tree().create_timer(time).timeout
@@ -28,10 +35,7 @@ func charging_state(delta):
 	if collision != null:
 		if collision.get_collider() is Wizard:
 			collision.get_collider().take_damage(enemy_stats.charge_damage, &"Physical")
-		set_collision_mask_value(1, false)
-		set_state("idle")
-		make_stuck(enemy_stats.charge_stun_time)
-		start_charge_cooldown(enemy_stats.charge_cooldown + enemy_stats.charge_stun_time)
+		end_charge()
 	
 func start_charge(delayed:bool = true):
 	set_charge_direction()
@@ -40,6 +44,12 @@ func start_charge(delayed:bool = true):
 		make_stuck(enemy_stats.chargeup_time)
 	else:
 		set_state("charging")
+		
+func end_charge():
+	set_collision_mask_value(1, false)
+	set_state("idle")
+	make_stuck(enemy_stats.charge_stun_time)
+	start_charge_cooldown(enemy_stats.charge_cooldown + enemy_stats.charge_stun_time)
 	
 	
 	
