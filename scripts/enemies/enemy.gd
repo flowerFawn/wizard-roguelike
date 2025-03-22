@@ -83,6 +83,7 @@ func idle_state(delta):
 func aware_state(delta):
 	deal_damage()
 	aware_actions()
+	look_towards_wizard()
 	
 	aim_length_limited_raycast(get_wizard_node().global_position - global_position)
 	update_known_wizard_position()
@@ -306,7 +307,7 @@ func run_current_conditions(delta:float):
 
 
 #region GETTERS
-func get_wizard_node():
+func get_wizard_node() -> Wizard:
 	#should only be one wizard, which this will return
 	return get_tree().get_nodes_in_group(&"Wizard")[0]
 	
@@ -369,4 +370,15 @@ func leave_knocked():
 	set_state(previous_state)
 	velocity = Vector2(0, 0)
 	set_collision_mask_value(2, false)
+#endregion
+
+
+#region VISUALS
+
+func look_towards_wizard():
+	##Assumes sprite looks left by default. mayb
+	if get_wizard_node().global_position.x > global_position.x:
+		$Sprite.flip_h = true
+	elif get_wizard_node().global_position.x < global_position.x:
+		$Sprite.flip_h = false
 #endregion

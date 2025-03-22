@@ -38,6 +38,7 @@ func charging_state(delta):
 		end_charge()
 	
 func start_charge(delayed:bool = true):
+	look_towards_wizard()
 	set_charge_direction()
 	if delayed:
 		set_state("charging")
