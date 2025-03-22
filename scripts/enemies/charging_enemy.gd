@@ -1,5 +1,6 @@
 extends Enemy
 
+var on_charge_cooldown:bool = false
 var charge_direction:float = 0
 
 func additional_states(delta):
@@ -8,7 +9,7 @@ func additional_states(delta):
 			charging_state(delta)
 			
 func aware_actions():
-	if is_wizard_in_los():
+	if is_wizard_in_los() and not on_charge_cooldown:
 		start_charge()
 		
 func set_additional_states(new_state):
@@ -16,6 +17,11 @@ func set_additional_states(new_state):
 		"charging":
 			set_collision_mask_value(1, true)
 			
+func start_charge_cooldown(time:float):
+	on_charge_cooldown = true
+	await get_tree().create_timer(time).timeout
+	on_charge_cooldown = false
+
 func charging_state(delta):
 	var charging_vector:Vector2 = Vector2(150, 0)
 	var collision = move_and_collide(charging_vector.rotated(charge_direction) * delta)
@@ -25,10 +31,15 @@ func charging_state(delta):
 		set_collision_mask_value(1, false)
 		set_state("idle")
 		make_stuck(2)
+		start_charge_cooldown(10)
 	
-func start_charge():
+func start_charge(delayed:bool = true):
 	set_charge_direction()
-	set_state("charging")
+	if delayed:
+		set_state("charging")
+		make_stuck(1)
+	else:
+		set_state("charging")
 	
 	
 	
