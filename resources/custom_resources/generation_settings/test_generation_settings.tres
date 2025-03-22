@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://6exhv4u1ty1s" path="res://scenes/cells/forest_cells/forest_thin_cluttered_passage.tscn" id="2_owvqd"]
 [ext_resource type="PackedScene" uid="uid://dkibkoqnm66le" path="res://scenes/cells/forest_cells/forest_clearing.tscn" id="3_00jhe"]
 [ext_resource type="PackedScene" uid="uid://deoxyci5vcjci" path="res://scenes/enemies/ranged_goblin.tscn" id="3_owvqd"]
-[ext_resource type="PackedScene" uid="uid://c83h1djseqm5t" path="res://scenes/enemies/big_goblin.tscn" id="4_00jhe"]
+[ext_resource type="PackedScene" uid="uid://c83h1djseqm5t" path="res://scenes/enemies/hammer_goblin.tscn" id="4_00jhe"]
 [ext_resource type="PackedScene" uid="uid://hrdd6or60xqi" path="res://scenes/cells/forest_cells/forest_bridge_over_river.tscn" id="4_yg0g1"]
 [ext_resource type="PackedScene" uid="uid://dcuvk50evebq8" path="res://scenes/enemies/exploder_goblin.tscn" id="8_yg0g1"]
 [ext_resource type="PackedScene" uid="uid://kpivk1hxe0rm" path="res://scenes/enemies/charger.tscn" id="9_uys3y"]

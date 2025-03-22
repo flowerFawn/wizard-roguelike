@@ -2,18 +2,18 @@
 
 [ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="1_5n6mv"]
 [ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="2_5y540"]
-[ext_resource type="Texture2D" uid="uid://dfd6act1rdr3p" path="res://assets/enemy_sprites/goblin_placeholder.png" id="3_nunrp"]
+[ext_resource type="Texture2D" uid="uid://ii2lphfpt4tf" path="res://assets/enemy_sprites/hammer_goblin.png" id="3_ncenj"]
 
 [resource]
 script = ExtResource("2_5y540")
-max_hp = 200
-speed = 30
+max_hp = 100
+speed = 60
 navigation_layer = 2
 knockback_multiplier = 0.2
 danger_points = 30
-contact_damage = 20
-hitbox_radius = 32
-sprite = ExtResource("3_nunrp")
+contact_damage = 25
+hitbox_radius = 30
+sprite = ExtResource("3_ncenj")
 tome_chance_on_death = 20.0
 dropped_tome_settings = ExtResource("1_5n6mv")
 projectile_cooldown = 0.0
@@ -21,3 +21,8 @@ explosion_radius = 0
 explosion_damage = 0.0
 time_to_explode = 0.0
 explosion_distance = 0
+charge_damage = 0.0
+charge_speed = 0
+chargeup_time = 0.0
+charge_stun_time = 0.0
+charge_cooldown = 0.0

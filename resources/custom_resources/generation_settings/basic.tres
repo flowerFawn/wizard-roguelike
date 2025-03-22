@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cicw4oy2oboe0" path="res://resources/custom_resources/generation_settings/generation_settings.gd" id="3_eingi"]
 [ext_resource type="PackedScene" uid="uid://bqhfc41qljsaj" path="res://scenes/enemies/goblin.tscn" id="3_uffkc"]
 [ext_resource type="PackedScene" uid="uid://deoxyci5vcjci" path="res://scenes/enemies/ranged_goblin.tscn" id="4_a8o8p"]
-[ext_resource type="PackedScene" uid="uid://c83h1djseqm5t" path="res://scenes/enemies/big_goblin.tscn" id="5_gcxpj"]
+[ext_resource type="PackedScene" uid="uid://c83h1djseqm5t" path="res://scenes/enemies/hammer_goblin.tscn" id="5_gcxpj"]
 
 [resource]
 script = ExtResource("3_eingi")
