@@ -11,7 +11,7 @@
 radius = 15.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8qlyk"]
-radius = 15.0
+radius = 1.0
 
 [node name="Wizard" type="CharacterBody2D" groups=["Wizard"]]
 collision_layer = 123

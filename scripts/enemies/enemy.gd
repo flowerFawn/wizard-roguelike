@@ -32,7 +32,7 @@ func setup():
 	$Sprite.texture = enemy_stats.sprite
 	$CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
 	$DamageBox/CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
-	$TilemapDetection/CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
+	#$TilemapDetection/CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
 	$TilemapDetection.connect(&"body_shape_entered", update_current_tile)
 	
 	

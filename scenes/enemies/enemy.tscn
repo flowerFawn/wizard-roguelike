@@ -7,6 +7,7 @@ resource_local_to_scene = true
 radius = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6xk8f"]
+radius = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cbwh1"]
 resource_local_to_scene = true
