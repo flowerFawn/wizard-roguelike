@@ -55,3 +55,14 @@ extends Resource
 @export var exploding_sprite:Texture2D
 ##Sprite of the explosion created.
 @export var explosion_sprite:Texture2D
+@export_subgroup("Charging")
+##Damage done upon colliding with the player during a charge.
+@export var charge_damage:float
+##Speed during a charge.
+@export var charge_speed:int
+##Time after initiating a charge that they start moving.
+@export var chargeup_time:float
+##Time spent after ending a charge where the enemy is "stuck".
+@export var charge_stun_time:float
+##Time after leaving the "stuck" state after ending a charge, where the enemy can charge again.
+@export var charge_cooldown:float

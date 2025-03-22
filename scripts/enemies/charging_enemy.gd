@@ -23,21 +23,21 @@ func start_charge_cooldown(time:float):
 	on_charge_cooldown = false
 
 func charging_state(delta):
-	var charging_vector:Vector2 = Vector2(150, 0)
+	var charging_vector:Vector2 = Vector2(enemy_stats.charge_speed, 0)
 	var collision = move_and_collide(charging_vector.rotated(charge_direction) * delta)
 	if collision != null:
 		if collision.get_collider() is Wizard:
-			collision.get_collider().take_damage(50, &"Physical")
+			collision.get_collider().take_damage(enemy_stats.charge_damage, &"Physical")
 		set_collision_mask_value(1, false)
 		set_state("idle")
-		make_stuck(2)
-		start_charge_cooldown(10)
+		make_stuck(enemy_stats.charge_stun_time)
+		start_charge_cooldown(enemy_stats.charge_cooldown + enemy_stats.charge_stun_time)
 	
 func start_charge(delayed:bool = true):
 	set_charge_direction()
 	if delayed:
 		set_state("charging")
-		make_stuck(1)
+		make_stuck(enemy_stats.chargeup_time)
 	else:
 		set_state("charging")
 	
@@ -45,4 +45,3 @@ func start_charge(delayed:bool = true):
 	
 func set_charge_direction():
 	charge_direction = global_position.angle_to_point(get_wizard_node().global_position)
-	print(rad_to_deg(global_position.angle_to_point(get_wizard_node().global_position)))
