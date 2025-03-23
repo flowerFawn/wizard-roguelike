@@ -7,9 +7,14 @@ func _ready() -> void:
 	
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	var _data = spell
-	var prev = TextureRect.new()
-	prev.texture = texture
-	set_drag_preview(prev)
+	var preview_centre = Control.new()
+	var preview = TextureRect.new()
+	preview.texture = texture
+	preview.rotation_degrees = 10
+	preview.size = Vector2(200, 200)
+	preview.position = Vector2(-100, -100)
+	preview_centre.add_child(preview)
+	set_drag_preview(preview_centre)
 	return self
 
 func change_spell(new_spell):
