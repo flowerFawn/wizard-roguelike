@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://bjoa0f5v6834y"]
+[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://bjoa0f5v6834y"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_gu1od"]
 [ext_resource type="Texture2D" uid="uid://dqaoioxpld738" path="res://assets/projectile_sprites/lines/light_beam.png" id="1_oykfw"]
+[ext_resource type="Texture2D" uid="uid://dkpttku0wuegd" path="res://assets/ui/spell_icons/light_beam_icon.png" id="2_0sdpi"]
 [ext_resource type="Script" uid="uid://brw35emyc8dgo" path="res://scripts/spells/damaging_multihit_beam_spell.gd" id="3_y6bkp"]
 
 [resource]
@@ -9,7 +10,7 @@ script = ExtResource("1_gu1od")
 spell_script = ExtResource("3_y6bkp")
 cooldown = 0.6
 mana_cost = 4
-icon = ExtResource("1_oykfw")
+icon = ExtResource("2_0sdpi")
 beam_damage = 8
 beam_texture = ExtResource("1_oykfw")
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"
