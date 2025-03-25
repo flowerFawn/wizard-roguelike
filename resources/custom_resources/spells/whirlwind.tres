@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://cegyyrc347y4s"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_gvemk"]
-[ext_resource type="Texture2D" uid="uid://cmjnvtwe2g8ui" path="res://assets/projectile_sprites/whirlwind.png" id="1_mk0ap"]
+[ext_resource type="Texture2D" uid="uid://c2ya8suwm63t3" path="res://assets/ui/spell_icons/whirlwind_icon.png" id="1_mk0ap"]
 [ext_resource type="PackedScene" uid="uid://cufihppwtaec4" path="res://scenes/projectiles/whirlwind.tscn" id="1_oc8pt"]
 [ext_resource type="Resource" uid="uid://bsu1pnilcfjql" path="res://resources/custom_resources/projectiles/whirlwind.tres" id="2_agj0x"]
 [ext_resource type="Script" uid="uid://b0rfr70pfugym" path="res://scripts/spells/cast_bolt.gd" id="4_mk0ap"]

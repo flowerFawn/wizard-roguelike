@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://un1e5dcmh6d5"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_2fypj"]
-[ext_resource type="Texture2D" uid="uid://dd5e3lxrrrbe" path="res://assets/projectile_sprites/rock.png" id="1_77w27"]
 [ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/bolt.tscn" id="1_uplt7"]
+[ext_resource type="Texture2D" uid="uid://bbbgq4lo3s1rc" path="res://assets/ui/spell_icons/rock_icon.png" id="1_vsy4m"]
 [ext_resource type="Resource" uid="uid://b6243jeatpd3e" path="res://resources/custom_resources/projectiles/rock.tres" id="2_re5ji"]
 [ext_resource type="Script" uid="uid://b0rfr70pfugym" path="res://scripts/spells/cast_bolt.gd" id="4_m53o2"]
 
@@ -11,7 +11,7 @@ script = ExtResource("1_2fypj")
 spell_script = ExtResource("4_m53o2")
 cooldown = 3.0
 mana_cost = 25
-icon = ExtResource("1_77w27")
+icon = ExtResource("1_vsy4m")
 projectile = ExtResource("1_uplt7")
 projectile_stats = ExtResource("2_re5ji")
 beam_damage = 0
