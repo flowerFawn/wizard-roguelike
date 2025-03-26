@@ -10,9 +10,9 @@ var old_position:Vector2
 var on_contact_damage_cooldown:bool = false
 var last_known_wizard_position:Vector2
 var current_tile_terrain:StringName
-var timers_paused = false
 var being_destroyed:bool = false
 var speed_this_frame:float
+var current_conditions:Array[Condition]
 
 
 @export var enemy_stats: EnemyStats
@@ -40,18 +40,11 @@ func setup():
 
 func _physics_process(delta: float) -> void:
 	const ACTIVE_DISTANCE_FROM_PLAYER = 600
+	run_current_conditions(delta)
 	if global_position.distance_squared_to(get_wizard_node().global_position) < ACTIVE_DISTANCE_FROM_PLAYER ** 2:
-		if timers_paused:
-			for timer in get_all_existing_condition_timers():
-				timer.set_paused(false)
 		speed_this_frame = enemy_stats.speed
-		run_current_conditions(delta)
 		current_tile_effects(delta)
 		run_state(delta)
-	elif not timers_paused:
-		for timer in get_all_existing_condition_timers():
-			timer.set_paused(true)
-		timers_paused = true
 
 #region STATE FUNCTION
 
@@ -237,7 +230,8 @@ func current_tile_effects(delta):
 	##Standard terrain is &"Normal"
 	match current_tile_terrain:
 		&"Burns":
-			apply_condition(&"Burning", true, 1)
+			#TODO: FIX!!!!!!
+			apply_condition(null, true, 1)
 		&"Pit":
 			fall_to_pit()
 	
@@ -252,46 +246,16 @@ func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _l
 
 
 #region CONDITIONS
-func apply_condition(condition:StringName, timed_condition:bool, time:float=0):
-	add_to_group(condition)
+func apply_condition(condition:Condition, timed_condition:bool, time:float=0):
+	current_conditions.append(condition)
 	if timed_condition:
-		var condition_timer:Timer
-		if does_condition_already_have_timer(condition):
-			condition_timer = get_existing_condition_timer(condition)
-			if time > condition_timer.time_left:
-				condition_timer.start(time)
-		else:
-			condition_timer = create_condition_timer(condition)
-			condition_timer.start(time)
-			await condition_timer.timeout
-			remove_condition(condition)
-		
-func create_condition_timer(condition_name:String):
-	var condition_timer:Timer = Timer.new()
-	condition_timer.name = condition_name + "Timer"
-	add_child(condition_timer)
-	return condition_timer
+		await get_tree().create_timer(time)
+		remove_condition(condition)
 
-func does_condition_already_have_timer(condition_name:String):
-	if get_node_or_null(condition_name + "Timer") != null:
-		return true
-	else:
-		return false
-		
-func get_existing_condition_timer(condition_name) -> Timer:
-	return get_node_or_null(condition_name + "Timer")
-	
-func get_all_existing_condition_timers() -> Array[Timer]:
-	var condition_timers:Array[Timer] = []
-	for condition in get_groups():
-		if get_existing_condition_timer(condition) != null:
-			condition_timers.append(get_existing_condition_timer(condition))
-	return condition_timers
 		
 	
-func remove_condition(condition:StringName):
-	remove_from_group(condition)
-	get_existing_condition_timer(condition).queue_free()
+func remove_condition(condition:Condition):
+	current_conditions.erase(condition)
 	
 
 #endregion
@@ -299,11 +263,8 @@ func remove_condition(condition:StringName):
 
 #region CONDITION EFFECTS
 func run_current_conditions(delta:float):
-	if is_in_group(&"Burning"):
-		const FIRE_DPS = 10
-		take_damage(FIRE_DPS * delta, &"Fire")
-	if is_in_group(&"Cold"):
-		speed_this_frame /= 2
+	for condition in current_conditions:
+		condition.apply_condition(self, delta)
 
 
 
