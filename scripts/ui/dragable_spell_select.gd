@@ -30,7 +30,7 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	if current_spell != data.current_spell:
 		new_spell = data.current_spell
 		data.change_spell(current_spell)
-		if is_only_single_spell_takeable():
+		if is_only_single_spell_takeable() and data.PLAYER_SLOT:
 			get_tree().call_group(&"pickable_spells", "lose_spell_choice")
 			remove_only_single_spell_takeable()
 		
