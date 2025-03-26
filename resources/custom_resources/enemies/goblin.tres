@@ -12,6 +12,7 @@ navigation_layer = 1
 knockback_multiplier = 1.2
 danger_points = 10
 contact_damage = 10
+contact_damage_cooldown = 0.5
 hitbox_radius = 15
 sprite = ExtResource("2_4716x")
 tome_chance_on_death = 5.0

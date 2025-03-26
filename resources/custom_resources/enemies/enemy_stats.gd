@@ -16,6 +16,8 @@ extends Resource
 @export_group("Effects")
 ##The amount of damage done when touching the player
 @export var contact_damage:int
+##Time after dealing contact damage that the enemy can do contact damage again
+@export var contact_damage_cooldown:float
 
 
 

@@ -13,6 +13,11 @@ navigation_layer = 1
 knockback_multiplier = 1.0
 danger_points = 15
 contact_damage = 5
+<<<<<<< HEAD
+contact_damage_cooldown = 1.0
+=======
+contact_damage_cooldown = 0.0
+>>>>>>> 0d6eff672b1c0373564bd3fc0ce01ed7589cea8a
 hitbox_radius = 15
 sprite = ExtResource("4_pnhox")
 tome_chance_on_death = 0.0
@@ -23,3 +28,8 @@ explosion_radius = 0
 explosion_damage = 0.0
 time_to_explode = 0.0
 explosion_distance = 0
+charge_damage = 0.0
+charge_speed = 0
+chargeup_time = 0.0
+charge_stun_time = 0.0
+charge_cooldown = 0.0
