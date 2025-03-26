@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DamageOverTimeCondition" load_steps=2 format=3 uid="uid://cpywqfss4dy3u"]
+
+[ext_resource type="Script" uid="uid://blnc2krwcclud" path="res://resources/custom_resources/conditions/damage_over_time.gd" id="1_i8mbu"]
+
+[resource]
+script = ExtResource("1_i8mbu")
+damage_per_second = 10.0
+damage_type = &"Fire"
+metadata/_custom_type_script = "uid://blnc2krwcclud"

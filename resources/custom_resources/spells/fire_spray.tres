@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://ii84w62w0ehj"]
+[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://ii84w62w0ehj"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_e1i5r"]
 [ext_resource type="Texture2D" uid="uid://yyjvl68gqfxh" path="res://assets/projectile_sprites/lines/fire_spray.png" id="1_pqaak"]
 [ext_resource type="Texture2D" uid="uid://ke8m6y2vimca" path="res://assets/ui/spell_icons/fire_spray_icon.png" id="1_r0vht"]
+[ext_resource type="Resource" uid="uid://cpywqfss4dy3u" path="res://resources/custom_resources/conditions/burning.tres" id="1_txtk6"]
 [ext_resource type="Script" uid="uid://b7rcjnt61u0vt" path="res://scripts/spells/condition_spray.gd" id="4_pqaak"]
 
 [resource]
@@ -11,7 +12,7 @@ spell_script = ExtResource("4_pqaak")
 cooldown = 0.05
 mana_cost = 2
 icon = ExtResource("1_r0vht")
-applied_condition = &"Burning"
+applied_condition = ExtResource("1_txtk6")
 timed_condition = true
 condition_time = 3.0
 beam_damage = 0

@@ -11,7 +11,7 @@ extends Resource
 ##How much mana is used when this spell is cast. called in the spell script so may not be used in certain cases.
 @export var mana_cost:int
 
-@export_group("Apperance")
+@export_group("Appearance")
 ##The icon for the spell
 @export var icon: Texture2D = load("res://assets/projectile_sprites/firebolt.png")
 
@@ -21,7 +21,7 @@ extends Resource
 @export_group("As Required")
 @export_subgroup("Conditions")
 ##Condition that is applied
-@export var applied_condition:StringName
+@export var applied_condition:Condition
 ##If the condition will be removed after a certain amount of time
 @export var timed_condition:bool
 ##Time the condition is applied for, before being removed

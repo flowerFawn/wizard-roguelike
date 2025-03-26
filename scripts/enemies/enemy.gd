@@ -40,9 +40,9 @@ func setup():
 
 func _physics_process(delta: float) -> void:
 	const ACTIVE_DISTANCE_FROM_PLAYER = 600
+	speed_this_frame = enemy_stats.speed
 	run_current_conditions(delta)
 	if global_position.distance_squared_to(get_wizard_node().global_position) < ACTIVE_DISTANCE_FROM_PLAYER ** 2:
-		speed_this_frame = enemy_stats.speed
 		current_tile_effects(delta)
 		run_state(delta)
 
@@ -249,11 +249,10 @@ func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _l
 func apply_condition(condition:Condition, timed_condition:bool, time:float=0):
 	current_conditions.append(condition)
 	if timed_condition:
-		await get_tree().create_timer(time)
+		await get_tree().create_timer(time).timeout
 		remove_condition(condition)
 
 		
-	
 func remove_condition(condition:Condition):
 	current_conditions.erase(condition)
 	
