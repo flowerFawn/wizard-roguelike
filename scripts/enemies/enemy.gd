@@ -12,6 +12,7 @@ var last_known_wizard_position:Vector2
 var current_tile_terrain:StringName
 var timers_paused = false
 var being_destroyed:bool = false
+var speed_this_frame:float
 
 
 @export var enemy_stats: EnemyStats
@@ -43,6 +44,7 @@ func _physics_process(delta: float) -> void:
 		if timers_paused:
 			for timer in get_all_existing_condition_timers():
 				timer.set_paused(false)
+		speed_this_frame = enemy_stats.speed
 		run_current_conditions(delta)
 		current_tile_effects(delta)
 		run_state(delta)
@@ -130,7 +132,7 @@ func idle_wander():
 		
 		
 func get_vector_to_move_towards_path_point():
-	velocity = get_vector_to_path_point(enemy_stats.speed)
+	velocity = get_vector_to_path_point(speed_this_frame)
 	if $PathfindingAgent.is_target_reached():
 		velocity = Vector2(0, 0)
 	return velocity
@@ -300,6 +302,8 @@ func run_current_conditions(delta:float):
 	if is_in_group(&"Burning"):
 		const FIRE_DPS = 10
 		take_damage(FIRE_DPS * delta, &"Fire")
+	if is_in_group(&"Cold"):
+		speed_this_frame /= 2
 
 
 

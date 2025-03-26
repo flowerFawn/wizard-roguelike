@@ -19,6 +19,13 @@ extends Resource
 
 ##Only set these values if they are noted as required by the selected spell script
 @export_group("As Required")
+@export_subgroup("Conditions")
+##Condition that is applied
+@export var applied_condition:StringName
+##If the condition will be removed after a certain amount of time
+@export var timed_condition:bool
+##Time the condition is applied for, before being removed
+@export var condition_time:float
 @export_subgroup("Projectiles")
 ##The projectile scene that is instantiated on fire
 @export var projectile:PackedScene

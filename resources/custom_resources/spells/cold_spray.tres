@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://c48r8wt2he51s"]
+
+[ext_resource type="Texture2D" uid="uid://bxo6vqmajr3kc" path="res://assets/projectile_sprites/lines/cold_spray.png" id="1_0fdie"]
+[ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_ddvuy"]
+[ext_resource type="Texture2D" uid="uid://dux1427qi3shs" path="res://assets/ui/spell_icons/cold_spray_icon.png" id="2_hj6em"]
+[ext_resource type="Script" uid="uid://b7rcjnt61u0vt" path="res://scripts/spells/condition_spray.gd" id="4_2ofn8"]
+
+[resource]
+script = ExtResource("1_ddvuy")
+spell_script = ExtResource("4_2ofn8")
+cooldown = 0.1
+mana_cost = 2
+icon = ExtResource("2_hj6em")
+applied_condition = &"Cold"
+timed_condition = true
+condition_time = 5.0
+beam_damage = 0
+beam_texture = ExtResource("1_0fdie")
+metadata/_custom_type_script = "uid://cyr54n3v8xvil"
