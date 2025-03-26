@@ -155,12 +155,13 @@ func decay_current_velocity(start_velocity:Vector2, delta:float, decay_amount:in
 #region DAMAGING AND ACTIONS
 
 func deal_damage():
+	const CONTACT_DAMAGE_COOLDOWN:float = 0.5
 	if not on_contact_damage_cooldown:
 		for body in $DamageBox.get_overlapping_bodies():
 			if body.is_in_group(&"Wizard"):
 				body.take_damage(enemy_stats.contact_damage, &"Physical")
 				on_contact_damage_cooldown = true
-				await get_tree().create_timer(enemy_stats.contact_damage_cooldown).timeout
+				await get_tree().create_timer(CONTACT_DAMAGE_COOLDOWN).timeout
 				on_contact_damage_cooldown = false
 
 func aware_actions():
