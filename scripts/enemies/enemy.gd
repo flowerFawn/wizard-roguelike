@@ -13,6 +13,7 @@ var current_tile_terrain:StringName
 var being_destroyed:bool = false
 var speed_this_frame:float
 var current_conditions:Array[Condition]
+var timers_paused:bool = false
 
 
 @export var enemy_stats: EnemyStats
@@ -40,11 +41,15 @@ func setup():
 
 func _physics_process(delta: float) -> void:
 	const ACTIVE_DISTANCE_FROM_PLAYER = 600
-	speed_this_frame = enemy_stats.speed
-	run_current_conditions(delta)
 	if global_position.distance_squared_to(get_wizard_node().global_position) < ACTIVE_DISTANCE_FROM_PLAYER ** 2:
+		if timers_paused:
+			set_condition_timers_paused(false)
+		speed_this_frame = enemy_stats.speed
+		run_current_conditions(delta)
 		current_tile_effects(delta)
 		run_state(delta)
+	elif not timers_paused:
+		set_condition_timers_paused(true)
 
 #region STATE FUNCTION
 
@@ -249,12 +254,26 @@ func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _l
 func apply_condition(condition:Condition, timed_condition:bool, time:float=0):
 	current_conditions.append(condition)
 	if timed_condition:
-		await get_tree().create_timer(time).timeout
+		#could use SceneTreeTimer but need to pause when out of acting distance
+		var condition_timer:Timer = create_new_condition_timer(time)
+		await condition_timer.timeout
 		remove_condition(condition)
+
+func create_new_condition_timer(time):
+	var condition_timer = Timer.new()
+	add_child(condition_timer)
+	condition_timer.add_to_group("Condition Timers")
+	condition_timer.start(time)
+	return condition_timer
 
 		
 func remove_condition(condition:Condition):
 	current_conditions.erase(condition)
+	print("A")
+	
+func set_condition_timers_paused(paused:bool):
+	get_tree().call_group("Condition Timers", "set_paused", paused)
+	timers_paused = paused
 	
 
 #endregion
