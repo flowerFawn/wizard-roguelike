@@ -10,7 +10,6 @@ spell_script = ExtResource("2_3u26m")
 cooldown = 0.0
 mana_cost = 0
 icon = ExtResource("1_7ja56")
-applied_condition = &""
 timed_condition = false
 condition_time = 0.0
 beam_damage = 0

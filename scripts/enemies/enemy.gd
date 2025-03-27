@@ -235,8 +235,8 @@ func current_tile_effects(delta):
 	##Standard terrain is &"Normal"
 	match current_tile_terrain:
 		&"Burns":
-			#TODO: FIX!!!!!!
-			apply_condition(null, true, 1)
+			if not has_condition(LoadedResources.CONDITIONS_DICT["HeavyBurn"]):
+				apply_condition(LoadedResources.CONDITIONS_DICT["HeavyBurn"], true, 1)
 		&"Pit":
 			fall_to_pit()
 	
@@ -269,13 +269,16 @@ func create_new_condition_timer(time):
 		
 func remove_condition(condition:Condition):
 	current_conditions.erase(condition)
-	print("A")
 	
 func set_condition_timers_paused(paused:bool):
 	get_tree().call_group("Condition Timers", "set_paused", paused)
 	timers_paused = paused
 	
-
+func has_condition(condition:Condition):
+	if condition in current_conditions:
+		return true
+	else:
+		return false
 #endregion
 
 
