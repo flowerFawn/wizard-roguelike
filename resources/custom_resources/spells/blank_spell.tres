@@ -13,3 +13,8 @@ icon = ExtResource("1_7ja56")
 timed_condition = null
 condition_time = null
 beam_damage = null
+particle_emitter_settings = Dictionary[String, float]({
+"amount": 8.0,
+"lifetime": 1.0
+})
+spray_damage = 0.0

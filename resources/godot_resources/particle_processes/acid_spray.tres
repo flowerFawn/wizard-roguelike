@@ -1,7 +1,9 @@
 [gd_resource type="ParticleProcessMaterial" format=3 uid="uid://caid2efvap3su"]
 
 [resource]
+inherit_velocity_ratio = 0.1
 spread = 20.0
 initial_velocity_min = 5.0
-initial_velocity_max = 209.87
+initial_velocity_max = 154.94
 gravity = Vector3(0, 0, 0)
+scale_max = 2.0

@@ -108,6 +108,7 @@ select_click={
 2d_physics/layer_10="Terrain"
 2d_physics/layer_11="No-Go for Navigation"
 2d_physics/layer_12="Walls for Enemy"
+2d_physics/layer_13="Sprays"
 
 [rendering]
 

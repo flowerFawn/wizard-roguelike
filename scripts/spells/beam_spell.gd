@@ -12,7 +12,7 @@ func create_ray_to_mouse(max_ray_length:int):
 	
 func create_targetless_shapecast(shape) -> ShapeCast2D:
 	var new_shapecast:ShapeCast2D = ShapeCast2D.new()
-	new_shapecast.set_collision_mask_value(2, true)
+	new_shapecast.set_collision_mask_value(13, true)
 	new_shapecast.set_collision_mask_value(1, false)
 	new_shapecast.shape = shape
 	return new_shapecast

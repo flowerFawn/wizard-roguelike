@@ -42,3 +42,4 @@ extends Resource
 @export var particle_emitter_settings:Dictionary[String, float] = {"amount":8.0, "lifetime":1.0, }
 ##Damage done each time the spell is actually cast, based on cooldown
 @export var spray_damage:float
+@export var spray_area:Vector2

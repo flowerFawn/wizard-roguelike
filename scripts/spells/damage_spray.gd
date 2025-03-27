@@ -6,10 +6,12 @@ func cast():
 	spell_stats.particle_emitter_settings, spell_stats.particle_process_material, \
 	spell_stats.cooldown, true, Vector3(direction_to_mouse.x, direction_to_mouse.y, 0))
 	start_cooldown(spell_stats.cooldown)
-	var new_shapecast:ShapeCast2D = create_shapecast_rotated_to_point(get_local_mouse_position(), 100, create_new_shape("rectangle", Vector2(20, 100)))
+	var new_shapecast:ShapeCast2D = create_shapecast_rotated_to_point(get_local_mouse_position(), 1, create_new_shape("rectangle", spell_stats.spray_area))
+	new_shapecast.position = Vector2(spell_stats.spray_area.x / 2, 0).rotated(new_shapecast.rotation)
 	var bodies = get_shapecast_colliders(new_shapecast, true)
 	for body:PhysicsBody2D in bodies:
 		if body is Enemy or body is Doodad:
 			body.take_damage(spell_stats.spray_damage, &"Fire")
-	await get_tree().create_timer(1).timeout
+	print(new_shapecast.get_collider(0))
+	print(new_shapecast.get_collision_count())
 	new_shapecast.queue_free()
