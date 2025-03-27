@@ -17,4 +17,8 @@ timed_condition = true
 condition_time = 5.0
 beam_damage = 0
 beam_texture = ExtResource("1_0fdie")
+particle_emitter_settings = Dictionary[String, float]({
+"amount": 8.0,
+"lifetime": 1.0
+})
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

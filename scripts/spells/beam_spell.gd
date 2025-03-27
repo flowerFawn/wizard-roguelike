@@ -10,14 +10,30 @@ func create_ray_to_mouse(max_ray_length:int):
 	new_ray.force_raycast_update()
 	return new_ray
 	
-func create_shapecast_to_mouse(max_length:int, shape:Shape2D):
+func create_targetless_shapecast(shape) -> ShapeCast2D:
 	var new_shapecast:ShapeCast2D = ShapeCast2D.new()
-	new_shapecast.target_position = get_local_mouse_position().limit_length(max_length)
 	new_shapecast.set_collision_mask_value(2, true)
 	new_shapecast.set_collision_mask_value(1, false)
 	new_shapecast.shape = shape
+	return new_shapecast
+	
+	
+func create_shapecast_to_mouse(max_length:int, shape:Shape2D):
+	var new_shapecast:ShapeCast2D = create_shapecast_to_point(get_local_mouse_position(), max_length, shape)
+	return new_shapecast
+
+##point is local
+func create_shapecast_to_point(point:Vector2, max_length:int, shape:Shape2D) -> ShapeCast2D:
+	var new_shapecast:ShapeCast2D = create_targetless_shapecast(shape)
+	new_shapecast.target_position = point.limit_length(max_length)
 	add_child(new_shapecast)
 	new_shapecast.force_shapecast_update()
+	return new_shapecast
+	
+##point is local
+func create_shapecast_rotated_to_point(point:Vector2, max_length:int, shape:Shape2D) -> ShapeCast2D:
+	var new_shapecast:ShapeCast2D = create_shapecast_to_point(Vector2(point.length(), 0), max_length, shape)
+	new_shapecast.global_rotation = position.angle_to_point(point)
 	return new_shapecast
 	
 	
@@ -63,10 +79,14 @@ func create_new_shape(shape_type:String, size:Variant):
 	return new_shape
 	
 
-func get_shapecast_colliders(shapecast:ShapeCast2D) -> Array[Node]:
+func get_shapecast_colliders(shapecast:ShapeCast2D, only_physicsbodies:bool=false) -> Array[Node]:
 	var collider_array:Array[Node] = []
 	for i in range(shapecast.get_collision_count()):
-		collider_array.append(shapecast.get_collider(i))
+		if not only_physicsbodies:
+			collider_array.append(shapecast.get_collider(i))
+		else:
+			if shapecast.get_collider(i) is PhysicsBody2D:
+				collider_array.append(shapecast.get_collider(i))
 	return collider_array
 		
 func get_all_raycast_colliders(raycast:RayCast2D, remove_exception:bool=true) -> Array[Node]:

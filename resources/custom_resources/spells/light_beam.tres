@@ -11,6 +11,12 @@ spell_script = ExtResource("3_y6bkp")
 cooldown = 0.6
 mana_cost = 4
 icon = ExtResource("2_0sdpi")
+timed_condition = false
+condition_time = 0.0
 beam_damage = 8
 beam_texture = ExtResource("1_oykfw")
+particle_emitter_settings = Dictionary[String, float]({
+"amount": 8.0,
+"lifetime": 1.0
+})
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

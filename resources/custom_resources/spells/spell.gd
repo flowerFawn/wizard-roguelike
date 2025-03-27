@@ -36,3 +36,9 @@ extends Resource
 @export var beam_damage:int
 ##If a spell script does not have a specific texture determined inside, it will use this texture
 @export var beam_texture:Texture2D
+@export_subgroup("Spray")
+@export var particle_process_material:ParticleProcessMaterial
+@export var particle_texture:Texture2D
+@export var particle_emitter_settings:Dictionary[String, float] = {"amount":8.0, "lifetime":1.0, }
+##Damage done each time the spell is actually cast, based on cooldown
+@export var spray_damage:float

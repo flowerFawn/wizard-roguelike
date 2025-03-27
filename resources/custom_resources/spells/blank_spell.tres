@@ -7,9 +7,9 @@
 [resource]
 script = ExtResource("1_sr5hb")
 spell_script = ExtResource("2_3u26m")
-cooldown = 0.0
-mana_cost = 0
+cooldown = null
+mana_cost = null
 icon = ExtResource("1_7ja56")
-timed_condition = false
-condition_time = 0.0
-beam_damage = 0
+timed_condition = null
+condition_time = null
+beam_damage = null

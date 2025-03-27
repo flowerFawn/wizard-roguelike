@@ -12,6 +12,12 @@ spell_script = ExtResource("4_m53o2")
 cooldown = 3.0
 mana_cost = 25
 icon = ExtResource("1_vsy4m")
+timed_condition = false
+condition_time = 0.0
 projectile = ExtResource("1_uplt7")
 projectile_stats = ExtResource("2_re5ji")
 beam_damage = 0
+particle_emitter_settings = Dictionary[String, float]({
+"amount": 8.0,
+"lifetime": 1.0
+})
