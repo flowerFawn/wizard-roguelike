@@ -237,7 +237,6 @@ func regain_mana(delta):
 	if $ManaWaitTime.time_left == 0 and current_mana < max_mana:
 		current_mana += mana_gain * delta
 		current_mana = clamp(current_mana, 0, max_mana)
-		print(current_mana)
 	update_gui_bars("mana")
 
 func spend_mana(mana_spent:float, start_mana_wait:bool=true):

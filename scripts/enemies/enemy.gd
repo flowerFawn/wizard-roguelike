@@ -41,9 +41,9 @@ func setup():
 
 func _physics_process(delta: float) -> void:
 	const ACTIVE_DISTANCE_FROM_PLAYER = 600
+	$Label.text = "good"
 	if global_position.distance_squared_to(get_wizard_node().global_position) < ACTIVE_DISTANCE_FROM_PLAYER ** 2:
-		if timers_paused:
-			set_condition_timers_paused(false)
+		set_condition_timers_paused(false)
 		speed_this_frame = enemy_stats.speed
 		run_current_conditions(delta)
 		current_tile_effects(delta)
@@ -257,6 +257,7 @@ func apply_condition(condition:Condition, timed_condition:bool, time:float=0):
 		#could use SceneTreeTimer but need to pause when out of acting distance
 		var condition_timer:Timer = create_new_condition_timer(time)
 		await condition_timer.timeout
+		condition_timer.queue_free()
 		remove_condition(condition)
 
 func create_new_condition_timer(time):
