@@ -18,3 +18,4 @@ particle_emitter_settings = Dictionary[String, float]({
 "lifetime": 1.0
 })
 spray_damage = 0.0
+spray_area = Vector2(0, 0)

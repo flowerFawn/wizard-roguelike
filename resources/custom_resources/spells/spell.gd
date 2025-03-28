@@ -20,6 +20,8 @@ extends Resource
 ##Only set these values if they are noted as required by the selected spell script
 @export_group("As Required")
 @export_subgroup("Conditions")
+##If this spell applies a condition
+@export var applies_condition:bool = false
 ##Condition that is applied
 @export var applied_condition:Condition
 ##If the condition will be removed after a certain amount of time

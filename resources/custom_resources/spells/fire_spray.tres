@@ -1,26 +1,29 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://ii84w62w0ehj"]
+[gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://ii84w62w0ehj"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_e1i5r"]
-[ext_resource type="Texture2D" uid="uid://yyjvl68gqfxh" path="res://assets/projectile_sprites/lines/fire_spray.png" id="1_pqaak"]
 [ext_resource type="Texture2D" uid="uid://ke8m6y2vimca" path="res://assets/ui/spell_icons/fire_spray_icon.png" id="1_r0vht"]
-[ext_resource type="Resource" uid="uid://cpywqfss4dy3u" path="res://resources/custom_resources/conditions/heavy_burn.tres" id="1_txtk6"]
-[ext_resource type="Script" uid="uid://b7rcjnt61u0vt" path="res://scripts/spells/condition_spray.gd" id="4_pqaak"]
+[ext_resource type="Resource" uid="uid://8i8yxk80c8jm" path="res://resources/custom_resources/conditions/light_burn.tres" id="1_vp056"]
+[ext_resource type="Material" uid="uid://dattwvy440jm7" path="res://resources/godot_resources/particle_processes/fire_spray.tres" id="3_j5tod"]
+[ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="4_tmtbr"]
+[ext_resource type="Script" uid="uid://bbo581bcxapom" path="res://scripts/spells/damage_spray.gd" id="6_vp056"]
 
 [resource]
 script = ExtResource("1_e1i5r")
-spell_script = ExtResource("4_pqaak")
+spell_script = ExtResource("6_vp056")
 cooldown = 0.05
-mana_cost = 2
+mana_cost = 1
 icon = ExtResource("1_r0vht")
-applied_condition = ExtResource("1_txtk6")
+applies_condition = true
+applied_condition = ExtResource("1_vp056")
 timed_condition = true
-condition_time = 3.0
+condition_time = 0.1
 beam_damage = 0
-beam_texture = ExtResource("1_pqaak")
+particle_process_material = ExtResource("3_j5tod")
+particle_texture = ExtResource("4_tmtbr")
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
 spray_damage = 0.0
-spray_area = Vector2(0, 0)
+spray_area = Vector2(120, 80)
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"
