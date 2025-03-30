@@ -1,0 +1,17 @@
+[gd_resource type="ParticleProcessMaterial" load_steps=3 format=3 uid="uid://cqwhj5ikvtk1t"]
+
+[sub_resource type="Curve" id="Curve_6ntkr"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.701613, 0.94382), 0.0, 0.0, 0, 0, Vector2(0.887097, 0.617978), -0.870786, -0.870786, 0, 0, Vector2(1, 0.202247), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_jw1th"]
+curve = SubResource("Curve_6ntkr")
+
+[resource]
+spread = 30.0
+initial_velocity_min = 30.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_jw1th")
