@@ -41,7 +41,6 @@ func setup():
 
 func _physics_process(delta: float) -> void:
 	const ACTIVE_DISTANCE_FROM_PLAYER = 600
-	$Label.text = "good"
 	if global_position.distance_squared_to(get_wizard_node().global_position) < ACTIVE_DISTANCE_FROM_PLAYER ** 2:
 		set_condition_timers_paused(false)
 		speed_this_frame = enemy_stats.speed

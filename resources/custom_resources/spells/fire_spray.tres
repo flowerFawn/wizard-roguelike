@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ke8m6y2vimca" path="res://assets/ui/spell_icons/fire_spray_icon.png" id="1_r0vht"]
 [ext_resource type="Resource" uid="uid://8i8yxk80c8jm" path="res://resources/custom_resources/conditions/light_burn.tres" id="1_vp056"]
 [ext_resource type="Material" uid="uid://dattwvy440jm7" path="res://resources/godot_resources/particle_processes/fire_spray.tres" id="3_j5tod"]
-[ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="4_tmtbr"]
+[ext_resource type="Texture2D" uid="uid://bqho4j70xbk4f" path="res://assets/projectile_sprites/particles/flame.png" id="4_vp056"]
 [ext_resource type="Script" uid="uid://bbo581bcxapom" path="res://scripts/spells/damage_spray.gd" id="6_vp056"]
 
 [resource]
@@ -19,10 +19,10 @@ timed_condition = true
 condition_time = 0.5
 beam_damage = 0
 particle_process_material = ExtResource("3_j5tod")
-particle_texture = ExtResource("4_tmtbr")
+particle_texture = ExtResource("4_vp056")
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
-"lifetime": 1.0
+"lifetime": 2.0
 })
 spray_damage = 0.0
 spray_area = Vector2(120, 80)

@@ -1,7 +1,17 @@
-[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dattwvy440jm7"]
+[gd_resource type="ParticleProcessMaterial" load_steps=3 format=3 uid="uid://dattwvy440jm7"]
+
+[sub_resource type="Curve" id="Curve_bbfyq"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.709677, 0.573034), 0.0366647, 0.0366647, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_e51p2"]
+curve = SubResource("Curve_bbfyq")
 
 [resource]
-spread = 30.0
+spread = 15.0
 initial_velocity_min = 60.0
 initial_velocity_max = 100.0
 gravity = Vector3(0, 0, 0)
+scale_min = 1.5
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_e51p2")
