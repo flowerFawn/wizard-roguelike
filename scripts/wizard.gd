@@ -114,7 +114,7 @@ func set_spells_from_wizardinfo():
 
 	
 #region HEALTH
-func take_damage(damage:float, damage_type:StringName, can_be_lethal:bool=true):
+func take_damage(damage:float, damage_type:DamageType, can_be_lethal:bool=true):
 	current_hp -= damage
 	print(current_hp)
 	if current_hp <= 0 and can_be_lethal:
@@ -135,7 +135,7 @@ func fall_to_pit():
 	set_state("stuck")
 	fall_tweener.tween_property(self, "scale", Vector2(0, 0), 1)
 	await  fall_tweener.finished
-	take_damage(max_hp / 4, &"Physical", false)
+	take_damage(max_hp / 4, LoadedResources.DAMAGE_TYPES_DICT["Physical"], false)
 	scale = Vector2(1, 1)
 	set_state(previous_state)
 	current_tile_terrain = &"Normal"
@@ -214,9 +214,11 @@ func remove_condition(condition:StringName):
 #region CONDITION EFFECTS
 
 func run_current_conditions(delta:float):
-	if is_in_group(&"Burning"):
-		const FIRE_DPS = 10
-		take_damage(FIRE_DPS * delta, &"Fire")
+	pass
+	#TODO: add conditions to also affect the player
+	#if is_in_group(&"Burning"):
+		#const FIRE_DPS = 10
+		#take_damage(FIRE_DPS * delta, &"Fire")
 
 
 #endregion

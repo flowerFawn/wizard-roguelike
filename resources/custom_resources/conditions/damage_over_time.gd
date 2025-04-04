@@ -5,5 +5,5 @@ class_name DamageOverTimeCondition
 ##damage type of damage dealt by this condition
 @export var damage_type:DamageType
 
-func apply_condition(body:Enemy, delta):
+func run_condition(body:PhysicsBody2D, delta:float):
 	body.take_damage(damage_per_second * delta, damage_type)

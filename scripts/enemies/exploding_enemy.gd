@@ -21,7 +21,7 @@ func explode_self():
 	await get_tree().create_timer(enemy_stats.time_to_explode).timeout
 	for body in get_bodies_in_radius(enemy_stats.explosion_radius):
 		if not body == self:
-			body.take_damage(enemy_stats.explosion_damage, &"Fire")
+			body.take_damage(enemy_stats.explosion_damage, LoadedResources.DAMAGE_TYPES_DICT[&"Fire"])
 	visible = false
 	$CollisionShape2D.disabled = true
 	await create_fading_effect_at_projectile(enemy_stats.explosion_sprite, 1, 1)

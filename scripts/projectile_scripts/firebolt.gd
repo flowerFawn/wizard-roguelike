@@ -7,7 +7,7 @@ func on_hit_effect(_body):
 	const EXPLOSION_DAMAGE = 10
 	var enemies_in_radius:Array[Node] = get_enemies_in_radius(EXPLOSION_RADIUS)
 	for enemy in enemies_in_radius:
-		enemy.take_damage(EXPLOSION_DAMAGE, &"Fire")
+		enemy.take_damage(EXPLOSION_DAMAGE, LoadedResources.DAMAGE_TYPES_DICT[&"Fire"])
 
 func prepare_to_destroy_self(from_hit:bool=false):
 	being_destroyed = true

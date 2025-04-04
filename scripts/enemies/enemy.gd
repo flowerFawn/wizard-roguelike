@@ -256,6 +256,7 @@ func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _l
 #region CONDITIONS
 func apply_condition(condition:Condition, timed_condition:bool, time:float=0):
 	current_conditions.append(condition)
+	condition.on_apply(self)
 	if timed_condition:
 		#could use SceneTreeTimer but need to pause when out of acting distance
 		var condition_timer:Timer = create_new_condition_timer(time)
@@ -272,6 +273,7 @@ func create_new_condition_timer(time):
 
 		
 func remove_condition(condition:Condition):
+	condition.on_remove(self)
 	current_conditions.erase(condition)
 	
 func set_condition_timers_paused(paused:bool):
@@ -289,7 +291,7 @@ func has_condition(condition:Condition):
 #region CONDITION EFFECTS
 func run_current_conditions(delta:float):
 	for condition in current_conditions:
-		condition.apply_condition(self, delta)
+		condition.run_condition(self, delta)
 
 
 

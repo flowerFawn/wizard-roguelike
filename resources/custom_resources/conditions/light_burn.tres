@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="DamageOverTimeCondition" load_steps=2 format=3 uid="uid://8i8yxk80c8jm"]
+[gd_resource type="Resource" script_class="DamageOverTimeCondition" load_steps=3 format=3 uid="uid://8i8yxk80c8jm"]
 
 [ext_resource type="Script" uid="uid://blnc2krwcclud" path="res://resources/custom_resources/conditions/damage_over_time.gd" id="1_fe44m"]
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_gmfg6"]
 
 [resource]
 script = ExtResource("1_fe44m")
 damage_per_second = 2.0
-damage_type = &"Fire"
+damage_type = ExtResource("1_gmfg6")
 metadata/_custom_type_script = "uid://blnc2krwcclud"
