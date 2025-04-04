@@ -1,7 +1,7 @@
 extends "res://scripts/spells/beam_spell.gd"
 
 
-
+##Deprecated, used beams before sprays were implemented. please don't use this :(
 func cast():
 	var new_ray:RayCast2D = create_ray_to_mouse(100)
 	#create_temporary_line_to_point(new_ray.target_position, texture, 0.8)

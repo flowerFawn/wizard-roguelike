@@ -1,9 +1,9 @@
 extends "res://scripts/spells/beam_spell.gd"
 
-const PARTICLE_EMITTER_SCENE:PackedScene = preload("uid://cjcb0s3mxusug")
+
 
 func create_particle_emitter(texture:Texture2D, particle_emitter_settings:Dictionary[String, float], process_material:ParticleProcessMaterial, change_direction:bool=false, new_direction:Vector3=Vector3(0, 0, 0)) -> GPUParticles2D:
-	var new_particle_emitter:GPUParticles2D = PARTICLE_EMITTER_SCENE.instantiate()
+	var new_particle_emitter:GPUParticles2D = GPUParticles2D.new()
 	new_particle_emitter.texture = texture
 	new_particle_emitter.amount = particle_emitter_settings["amount"]
 	new_particle_emitter.lifetime = particle_emitter_settings["lifetime"]

@@ -1,15 +1,19 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://dx1wpoe0iylex"]
+[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://dx1wpoe0iylex"]
 
 [ext_resource type="Texture2D" uid="uid://d3gus21rqv4cn" path="res://assets/ui/spell_icons/invisibility_icon.png" id="1_jq6c4"]
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_tknsa"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_ycs3l"]
 [ext_resource type="Script" uid="uid://b4nwod8bnwhsx" path="res://scripts/spells/become_invisible.gd" id="3_tknsa"]
 
 [resource]
 script = ExtResource("1_ycs3l")
 spell_script = ExtResource("3_tknsa")
+damage_type = ExtResource("1_tknsa")
+spell_damage = 0.0
 cooldown = 10.0
 mana_cost = 10
 icon = ExtResource("1_jq6c4")
+applies_condition = false
 timed_condition = false
 condition_time = 0.0
 beam_damage = 0

@@ -12,6 +12,7 @@ spell_script = ExtResource("4_m53o2")
 cooldown = 3.0
 mana_cost = 25
 icon = ExtResource("1_vsy4m")
+applies_condition = false
 timed_condition = false
 condition_time = 0.0
 projectile = ExtResource("1_uplt7")

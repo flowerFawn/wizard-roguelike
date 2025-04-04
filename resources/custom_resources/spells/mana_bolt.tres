@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://cqwefqjh4d6bo"]
+[gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://cqwefqjh4d6bo"]
 
 [ext_resource type="Texture2D" uid="uid://bk2yrk7663an6" path="res://assets/ui/spell_icons/manabolt_icon.png" id="1_4nxuf"]
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_17aup"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_j2ocp"]
 [ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/bolt.tscn" id="2_17aup"]
 [ext_resource type="Resource" uid="uid://baunu80wehrip" path="res://resources/custom_resources/projectiles/mana_bolt.tres" id="3_tiagx"]
@@ -9,9 +10,12 @@
 [resource]
 script = ExtResource("1_j2ocp")
 spell_script = ExtResource("5_477no")
+damage_type = ExtResource("1_17aup")
+spell_damage = 0.0
 cooldown = 0.4
 mana_cost = 3
 icon = ExtResource("1_4nxuf")
+applies_condition = false
 timed_condition = false
 condition_time = 0.0
 projectile = ExtResource("2_17aup")

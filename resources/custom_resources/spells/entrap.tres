@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://dithajtgf7t3i"]
+[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://dithajtgf7t3i"]
 
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_3rxax"]
 [ext_resource type="Texture2D" uid="uid://xwhvksd6hu6d" path="res://assets/ui/spell_icons/entrap_icon.png" id="1_bwfpk"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_u5hhe"]
 [ext_resource type="Script" uid="uid://cim17vfv8pdd5" path="res://scripts/spells/entrap.gd" id="3_2c5c4"]
@@ -7,9 +8,12 @@
 [resource]
 script = ExtResource("1_u5hhe")
 spell_script = ExtResource("3_2c5c4")
+damage_type = ExtResource("1_3rxax")
+spell_damage = 0.0
 cooldown = 10.0
 mana_cost = 15
 icon = ExtResource("1_bwfpk")
+applies_condition = false
 timed_condition = false
 condition_time = 0.0
 beam_damage = 0

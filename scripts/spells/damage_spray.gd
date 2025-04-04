@@ -10,7 +10,7 @@ func cast():
 	var bodies = get_shapecast_colliders(new_shapecast, true)
 	for body:PhysicsBody2D in bodies:
 		if body is Enemy or body is Doodad:
-			body.take_damage(spell_stats.spray_damage, &"Fire")
+			body.take_damage(spell_stats.spell_damage, spell_stats.damage_type)
 		if body is Enemy and spell_stats.applies_condition:
 			body.apply_condition(spell_stats.applied_condition, spell_stats.timed_condition, spell_stats.condition_time)
 	new_shapecast.queue_free()

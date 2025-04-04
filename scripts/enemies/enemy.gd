@@ -105,7 +105,7 @@ func knocked_state(delta):
 		if collision.get_collider() is Enemy:
 			collision.get_collider().knock(velocity)
 		leave_knocked()
-		take_damage(velocity.length() / 2, &"Physical")
+		take_damage(velocity.length() / 2, LoadedResources.DAMAGE_TYPES_DICT[&"Physical"])
 #endregion
 
 
@@ -170,16 +170,20 @@ func aware_actions():
 
 
 #region DAMAGE AND DEATH
-func take_damage(damage:float, damage_type:StringName):
-	current_hp -= damage
-	if current_hp < 0:
-		prepare_to_destroy_self()
-	else:
-		for _x in range(4):
-			visible = false
-			await get_tree().create_timer(0.05).timeout
-			visible = true
-			await get_tree().create_timer(0.05).timeout
+func take_damage(base_damage:float, damage_type:DamageType):
+	var dealt_damage:float = 0
+	dealt_damage = damage_type.get_dealt_damage(self, base_damage)
+	if dealt_damage > 0:
+		damage_type.apply_damage_effects(self, base_damage)
+		current_hp -= dealt_damage
+		if current_hp < 0:
+			prepare_to_destroy_self()
+		else:
+			for _x in range(4):
+				visible = false
+				await get_tree().create_timer(0.05).timeout
+				visible = true
+				await get_tree().create_timer(0.05).timeout
 	
 func fall_to_pit():
 	var fall_tweener:Tween = create_tween()

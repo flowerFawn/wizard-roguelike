@@ -27,7 +27,7 @@ extends Resource
 ##If true the projectile will multiply it's damage based on speed when hitting (speed / start_speed).
 @export var change_damage_based_on_speed:bool = true
 ##The type of damage done by the projectile
-@export_enum(&"Fire", &"Ice", &"Mana",&"Physical") var damage_type:String
+@export var damage_type:DamageType = preload("uid://bh32esc1jh15")
 ##Which groups the projectile will affect. Environment, Enemy, Wizard.
 @export var targeted_groups:Array[String]
 

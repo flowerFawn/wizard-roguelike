@@ -4,6 +4,10 @@ extends Resource
 @export_group("Effects")
 ##The script that is loaded and used for the spell.
 @export var spell_script:Script
+##The DamageType resource used when this spell deals damage. Projectiles have their own damage type, and this will not override a projectiles damage type
+@export var damage_type:DamageType = preload("uid://bh32esc1jh15")
+##Damage done by the spell. Projectiles have their own damage, and this will not override a projectiles damage
+@export var spell_damage:float
 
 @export_group("Cost")
 ##Time to wait between casting and being able to cast again. called in the spell script, so may not be used in certain cases.

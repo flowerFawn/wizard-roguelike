@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://cegyyrc347y4s"]
+[gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://cegyyrc347y4s"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_gvemk"]
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_kwkb2"]
 [ext_resource type="Texture2D" uid="uid://c2ya8suwm63t3" path="res://assets/ui/spell_icons/whirlwind_icon.png" id="1_mk0ap"]
 [ext_resource type="PackedScene" uid="uid://cufihppwtaec4" path="res://scenes/projectiles/whirlwind.tscn" id="1_oc8pt"]
 [ext_resource type="Resource" uid="uid://bsu1pnilcfjql" path="res://resources/custom_resources/projectiles/whirlwind.tres" id="2_agj0x"]
@@ -9,9 +10,12 @@
 [resource]
 script = ExtResource("1_gvemk")
 spell_script = ExtResource("4_mk0ap")
+damage_type = ExtResource("1_kwkb2")
+spell_damage = 0.0
 cooldown = 20.0
 mana_cost = 30
 icon = ExtResource("1_mk0ap")
+applies_condition = false
 timed_condition = false
 condition_time = 0.0
 projectile = ExtResource("1_oc8pt")

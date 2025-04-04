@@ -6,7 +6,7 @@ func cast():
 
 	for body in targeted_bodies:
 		if body is Enemy or body is Doodad:
-			body.take_damage(spell_stats.beam_damage, &"Holy")
+			body.take_damage(spell_stats.spell_damage, spell_stats.damage_type)
 	#this will happen if something it was colliding with was not an enemy or doodad, and so didn't have its exception removed
 	if new_ray.is_colliding():
 		create_fading_line_to_point(to_local(new_ray.get_collision_point()), spell_stats.beam_texture,0.1, 0.1)

@@ -11,6 +11,7 @@
 [resource]
 script = ExtResource("1_ddvuy")
 spell_script = ExtResource("7_k754b")
+spell_damage = 0.0
 cooldown = 0.3
 mana_cost = 2
 icon = ExtResource("2_hj6em")

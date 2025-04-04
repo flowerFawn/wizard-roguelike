@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://ii84w62w0ehj"]
+[gd_resource type="Resource" script_class="Spell" load_steps=8 format=3 uid="uid://ii84w62w0ehj"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_e1i5r"]
 [ext_resource type="Texture2D" uid="uid://ke8m6y2vimca" path="res://assets/ui/spell_icons/fire_spray_icon.png" id="1_r0vht"]
 [ext_resource type="Resource" uid="uid://8i8yxk80c8jm" path="res://resources/custom_resources/conditions/light_burn.tres" id="1_vp056"]
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="2_j5tod"]
 [ext_resource type="Material" uid="uid://dattwvy440jm7" path="res://resources/godot_resources/particle_processes/fire_spray.tres" id="3_j5tod"]
 [ext_resource type="Texture2D" uid="uid://bqho4j70xbk4f" path="res://assets/projectile_sprites/particles/flame.png" id="4_vp056"]
 [ext_resource type="Script" uid="uid://bbo581bcxapom" path="res://scripts/spells/damage_spray.gd" id="6_vp056"]
@@ -10,6 +11,8 @@
 [resource]
 script = ExtResource("1_e1i5r")
 spell_script = ExtResource("6_vp056")
+damage_type = ExtResource("2_j5tod")
+spell_damage = 0.0
 cooldown = 0.05
 mana_cost = 1
 icon = ExtResource("1_r0vht")

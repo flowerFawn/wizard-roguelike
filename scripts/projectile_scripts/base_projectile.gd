@@ -115,7 +115,7 @@ func collision_impact(body):
 		body.knock(Vector2(projectile_stats.impact, 0).rotated(rotation))
 		
 		
-func deal_damage(body, damage, damage_type):
+func deal_damage(body:Node2D, damage:float, damage_type:DamageType):
 	if body.has_method("take_damage"):
 		if projectile_stats.change_damage_based_on_speed:
 			body.take_damage(damage * (speed_with_acceleration(current_speed_sans_acceleration, projectile_stats.speed_gain, 0)/ projectile_stats.speed), damage_type)
