@@ -158,7 +158,7 @@ func deal_damage():
 	if not on_contact_damage_cooldown:
 		for body in $DamageBox.get_overlapping_bodies():
 			if body.is_in_group(&"Wizard"):
-				body.take_damage(enemy_stats.contact_damage, &"Physical")
+				body.take_damage(enemy_stats.contact_damage, LoadedResources.DAMAGE_TYPES_DICT[&"Physical"])
 				on_contact_damage_cooldown = true
 				await get_tree().create_timer(CONTACT_DAMAGE_COOLDOWN).timeout
 				on_contact_damage_cooldown = false

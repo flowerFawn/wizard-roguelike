@@ -34,7 +34,7 @@ func charging_state(delta):
 	var collision = move_and_collide(charging_vector.rotated(charge_direction) * delta)
 	if collision != null:
 		if collision.get_collider() is Wizard:
-			collision.get_collider().take_damage(enemy_stats.charge_damage, &"Physical")
+			collision.get_collider().take_damage(enemy_stats.charge_damage, LoadedResources.DAMAGE_TYPES_DICT[&"Physical"])
 		end_charge()
 	
 func start_charge(delayed:bool = true):

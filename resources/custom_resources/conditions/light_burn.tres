@@ -7,4 +7,5 @@
 script = ExtResource("1_fe44m")
 damage_per_second = 2.0
 damage_type = ExtResource("1_gmfg6")
+colour_shift = Color(0.0588235, 0, 0, 0)
 metadata/_custom_type_script = "uid://blnc2krwcclud"
