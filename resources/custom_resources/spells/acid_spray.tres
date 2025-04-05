@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_i7rpm"]
 [ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="1_nkjj3"]
-[ext_resource type="Material" uid="uid://caid2efvap3su" path="res://resources/godot_resources/particle_processes/acid_spray.tres" id="2_4y2wl"]
-[ext_resource type="Texture2D" uid="uid://es18jvob5hmq" path="res://assets/projectile_sprites/particles/acid_glob.png" id="3_4y2wl"]
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_q1bsc"]
+[ext_resource type="Resource" uid="uid://ck4o37ner2xia" path="res://resources/custom_resources/particle_emitters/acid_spray.tres" id="3_4y2wl"]
 [ext_resource type="Script" uid="uid://bbo581bcxapom" path="res://scripts/spells/damage_spray.gd" id="4_q1bsc"]
 
 [resource]
 script = ExtResource("1_i7rpm")
 spell_script = ExtResource("4_q1bsc")
+damage_type = ExtResource("1_q1bsc")
+spell_damage = 0.0
 cooldown = 0.2
 mana_cost = 0
 icon = ExtResource("1_nkjj3")
@@ -16,12 +18,7 @@ applies_condition = false
 timed_condition = false
 condition_time = 0.0
 beam_damage = 0
-particle_process_material = ExtResource("2_4y2wl")
-particle_texture = ExtResource("3_4y2wl")
-particle_emitter_settings = Dictionary[String, float]({
-"amount": 100.0,
-"lifetime": 0.5
-})
+particle_emitter_settings = ExtResource("3_4y2wl")
 spray_damage = 5.0
 spray_area = Vector2(120, 80)
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

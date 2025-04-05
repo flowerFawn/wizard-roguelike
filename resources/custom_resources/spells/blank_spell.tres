@@ -1,12 +1,15 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://g0b3y7r6fusb"]
+[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://g0b3y7r6fusb"]
 
 [ext_resource type="Texture2D" uid="uid://sjo45pqqdpx6" path="res://assets/ui/blank_spell_icon.png" id="1_7ja56"]
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_d36wb"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_sr5hb"]
 [ext_resource type="Script" uid="uid://txv6lx7rpahq" path="res://scripts/spells/base_spell.gd" id="2_3u26m"]
 
 [resource]
 script = ExtResource("1_sr5hb")
 spell_script = ExtResource("2_3u26m")
+damage_type = ExtResource("1_d36wb")
+spell_damage = 0.0
 cooldown = null
 mana_cost = null
 icon = ExtResource("1_7ja56")

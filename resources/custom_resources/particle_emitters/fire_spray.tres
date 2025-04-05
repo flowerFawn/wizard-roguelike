@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ParticleEmitterSettings" load_steps=4 format=3 uid="uid://7sb52qm4ovko"]
+
+[ext_resource type="Script" uid="uid://bu448cbrpdhlu" path="res://resources/custom_resources/particle_emitters/particle_emitter_settings.gd" id="1_3dnk3"]
+[ext_resource type="Material" uid="uid://dattwvy440jm7" path="res://resources/godot_resources/particle_processes/fire_spray.tres" id="1_ai7kk"]
+[ext_resource type="Texture2D" uid="uid://bqho4j70xbk4f" path="res://assets/projectile_sprites/particles/flame.png" id="2_vew1r"]
+
+[resource]
+script = ExtResource("1_3dnk3")
+particle_process_material = ExtResource("1_ai7kk")
+particle_texture = ExtResource("2_vew1r")
+amount = 8
+lifetime = 2.0
+metadata/_custom_type_script = "uid://bu448cbrpdhlu"

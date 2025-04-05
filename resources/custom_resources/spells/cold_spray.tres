@@ -4,13 +4,14 @@
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_ddvuy"]
 [ext_resource type="Resource" uid="uid://brq37icy1n4yl" path="res://resources/custom_resources/conditions/cold.tres" id="1_hj6em"]
 [ext_resource type="Texture2D" uid="uid://dux1427qi3shs" path="res://assets/ui/spell_icons/cold_spray_icon.png" id="2_hj6em"]
-[ext_resource type="Material" uid="uid://cqwhj5ikvtk1t" path="res://resources/godot_resources/particle_processes/cold_spray.tres" id="4_5jidf"]
-[ext_resource type="Texture2D" uid="uid://c02d3xwjtk5fl" path="res://assets/projectile_sprites/particles/frost.png" id="5_ntyyy"]
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="3_ntyyy"]
+[ext_resource type="Resource" uid="uid://bkbseq1jqfigt" path="res://resources/custom_resources/particle_emitters/cold_spray.tres" id="5_5jidf"]
 [ext_resource type="Script" uid="uid://bbo581bcxapom" path="res://scripts/spells/damage_spray.gd" id="7_k754b"]
 
 [resource]
 script = ExtResource("1_ddvuy")
 spell_script = ExtResource("7_k754b")
+damage_type = ExtResource("3_ntyyy")
 spell_damage = 0.0
 cooldown = 0.3
 mana_cost = 2
@@ -21,12 +22,7 @@ timed_condition = true
 condition_time = 5.0
 beam_damage = 0
 beam_texture = ExtResource("1_0fdie")
-particle_process_material = ExtResource("4_5jidf")
-particle_texture = ExtResource("5_ntyyy")
-particle_emitter_settings = Dictionary[String, float]({
-"amount": 32.0,
-"lifetime": 1.0
-})
+particle_emitter_settings = ExtResource("5_5jidf")
 spray_damage = 0.0
 spray_area = Vector2(80, 60)
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

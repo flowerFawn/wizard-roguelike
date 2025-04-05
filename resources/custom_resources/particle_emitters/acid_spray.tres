@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ParticleEmitterSettings" load_steps=4 format=3 uid="uid://ck4o37ner2xia"]
+
+[ext_resource type="Script" uid="uid://bu448cbrpdhlu" path="res://resources/custom_resources/particle_emitters/particle_emitter_settings.gd" id="1_d03d1"]
+[ext_resource type="Material" uid="uid://caid2efvap3su" path="res://resources/godot_resources/particle_processes/acid_spray.tres" id="1_lvc7e"]
+[ext_resource type="Texture2D" uid="uid://es18jvob5hmq" path="res://assets/projectile_sprites/particles/acid_glob.png" id="2_5v8km"]
+
+[resource]
+script = ExtResource("1_d03d1")
+particle_process_material = ExtResource("1_lvc7e")
+particle_texture = ExtResource("2_5v8km")
+amount = 100
+lifetime = 0.5
+metadata/_custom_type_script = "uid://bu448cbrpdhlu"
