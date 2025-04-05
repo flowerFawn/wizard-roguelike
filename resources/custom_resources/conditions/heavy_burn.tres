@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="DamageOverTimeCondition" load_steps=3 format=3 uid="uid://cpywqfss4dy3u"]
+[gd_resource type="Resource" script_class="DamageOverTimeCondition" load_steps=4 format=3 uid="uid://cpywqfss4dy3u"]
 
+[ext_resource type="Resource" uid="uid://bs0mcv58c6y3v" path="res://resources/custom_resources/particle_emitters/on_fire.tres" id="1_8ep6v"]
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_8hdtu"]
 [ext_resource type="Script" uid="uid://blnc2krwcclud" path="res://resources/custom_resources/conditions/damage_over_time.gd" id="1_i8mbu"]
 
@@ -10,4 +11,5 @@ damage_type = ExtResource("1_8hdtu")
 tags = Array[StringName]([])
 unique_condition_name = &"HeavyBurn"
 colour_shift = Color(0.156863, 0, 0, 0)
+applied_particles = ExtResource("1_8ep6v")
 metadata/_custom_type_script = "uid://blnc2krwcclud"

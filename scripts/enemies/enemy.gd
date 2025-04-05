@@ -172,9 +172,9 @@ func aware_actions():
 #region DAMAGE AND DEATH
 func take_damage(base_damage:float, damage_type:DamageType):
 	var dealt_damage:float = 0
+	damage_type.apply_damage_effects(self, base_damage)
 	dealt_damage = damage_type.get_dealt_damage(self, base_damage)
 	if dealt_damage > 0:
-		damage_type.apply_damage_effects(self, base_damage)
 		current_hp -= dealt_damage
 		if current_hp < 0:
 			prepare_to_destroy_self()
@@ -259,20 +259,29 @@ func apply_condition(condition:Condition, timed_condition:bool, time:float=0) ->
 	condition.on_apply(self)
 	if timed_condition:
 		#could use SceneTreeTimer but need to pause when out of acting distance
-		var condition_timer:Timer = create_new_condition_timer(time)
+		var condition_timer:Timer = create_new_condition_timer(time, condition.unique_condition_name)
 		await condition_timer.timeout
 		condition_timer.queue_free()
-		remove_condition(condition)
+		if has_exact_condition(condition):
+			remove_condition(condition, true)
 
-func create_new_condition_timer(time:float) -> Timer:
+func create_new_condition_timer(time:float, condition_name:StringName) -> Timer:
 	var condition_timer:Timer = Timer.new()
 	add_child(condition_timer)
 	condition_timer.add_to_group("Condition Timers")
+	condition_timer.add_to_group(condition_name + " Timer")
 	condition_timer.start(time)
 	return condition_timer
 
 		
-func remove_condition(condition:Condition) -> void:
+func remove_condition(condition:Condition, timer_already_removed:bool=false) -> void:
+	#removes oldest timer (if removing timer) and oldest version of that condition in the list
+	#it just works ig
+	if not timer_already_removed:
+		for child in get_children():
+			if child.is_in_group(condition.unique_condition_name + " Timer"):
+				child.queue_free()
+				break
 	condition.on_remove(self)
 	current_conditions.erase(condition)
 	

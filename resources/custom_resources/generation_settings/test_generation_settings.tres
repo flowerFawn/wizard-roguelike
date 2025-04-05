@@ -15,6 +15,6 @@
 script = ExtResource("1_0hwch")
 cell_count = 10
 possible_cells = Array[PackedScene]([ExtResource("1_qu6q6"), ExtResource("2_owvqd"), ExtResource("3_00jhe"), ExtResource("4_yg0g1")])
-danger_points = 200
+danger_points = 100
 possible_enemies = Array[PackedScene]([ExtResource("2_6wefq"), ExtResource("3_owvqd"), ExtResource("4_00jhe"), ExtResource("8_yg0g1"), ExtResource("9_uys3y")])
 metadata/_custom_type_script = "uid://cicw4oy2oboe0"

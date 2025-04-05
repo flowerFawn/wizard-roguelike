@@ -3,14 +3,14 @@
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_e1i5r"]
 [ext_resource type="Texture2D" uid="uid://ke8m6y2vimca" path="res://assets/ui/spell_icons/fire_spray_icon.png" id="1_r0vht"]
 [ext_resource type="Resource" uid="uid://8i8yxk80c8jm" path="res://resources/custom_resources/conditions/light_burn.tres" id="1_vp056"]
-[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="2_j5tod"]
+[ext_resource type="Resource" uid="uid://cgd6o4bkpmr33" path="res://resources/custom_resources/damage_types/fire_damage.tres" id="2_vp056"]
 [ext_resource type="Resource" uid="uid://7sb52qm4ovko" path="res://resources/custom_resources/particle_emitters/fire_spray.tres" id="4_vp056"]
 [ext_resource type="Script" uid="uid://bbo581bcxapom" path="res://scripts/spells/damage_spray.gd" id="6_vp056"]
 
 [resource]
 script = ExtResource("1_e1i5r")
 spell_script = ExtResource("6_vp056")
-damage_type = ExtResource("2_j5tod")
+damage_type = ExtResource("2_vp056")
 spell_damage = 0.0
 cooldown = 0.05
 mana_cost = 1

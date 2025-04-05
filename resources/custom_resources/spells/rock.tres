@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://un1e5dcmh6d5"]
+[gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://un1e5dcmh6d5"]
 
+[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_0lb4j"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_2fypj"]
 [ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/bolt.tscn" id="1_uplt7"]
 [ext_resource type="Texture2D" uid="uid://bbbgq4lo3s1rc" path="res://assets/ui/spell_icons/rock_icon.png" id="1_vsy4m"]
@@ -9,6 +10,8 @@
 [resource]
 script = ExtResource("1_2fypj")
 spell_script = ExtResource("4_m53o2")
+damage_type = ExtResource("1_0lb4j")
+spell_damage = 0.0
 cooldown = 3.0
 mana_cost = 25
 icon = ExtResource("1_vsy4m")

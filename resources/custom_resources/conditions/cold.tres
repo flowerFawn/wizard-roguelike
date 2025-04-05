@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_7xala")
 slow_multiplier = 0.5
-tags = Array[StringName]([])
+tags = Array[StringName]([&"Cold"])
 unique_condition_name = &"Cold"
 colour_shift = Color(0, 0, 0.352941, 0)
 metadata/_custom_type_script = "uid://cesiw4khr05bc"
