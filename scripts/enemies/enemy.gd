@@ -238,7 +238,7 @@ func current_tile_effects(delta):
 	##Standard terrain is &"Normal"
 	match current_tile_terrain:
 		&"Burns":
-			if not has_condition(LoadedResources.CONDITIONS_DICT["HeavyBurn"]):
+			if not has_exact_condition(LoadedResources.CONDITIONS_DICT["HeavyBurn"]):
 				apply_condition(LoadedResources.CONDITIONS_DICT["HeavyBurn"], true, 1)
 		&"Pit":
 			fall_to_pit()
@@ -254,7 +254,7 @@ func update_current_tile(tile_rid:RID, tilemap:Node2D, _body_shape_index:int, _l
 
 
 #region CONDITIONS
-func apply_condition(condition:Condition, timed_condition:bool, time:float=0):
+func apply_condition(condition:Condition, timed_condition:bool, time:float=0) -> void:
 	current_conditions.append(condition)
 	condition.on_apply(self)
 	if timed_condition:
@@ -264,27 +264,52 @@ func apply_condition(condition:Condition, timed_condition:bool, time:float=0):
 		condition_timer.queue_free()
 		remove_condition(condition)
 
-func create_new_condition_timer(time):
-	var condition_timer = Timer.new()
+func create_new_condition_timer(time:float) -> Timer:
+	var condition_timer:Timer = Timer.new()
 	add_child(condition_timer)
 	condition_timer.add_to_group("Condition Timers")
 	condition_timer.start(time)
 	return condition_timer
 
 		
-func remove_condition(condition:Condition):
+func remove_condition(condition:Condition) -> void:
 	condition.on_remove(self)
 	current_conditions.erase(condition)
 	
-func set_condition_timers_paused(paused:bool):
+func set_condition_timers_paused(paused:bool) -> void:
 	get_tree().call_group("Condition Timers", "set_paused", paused)
 	timers_paused = paused
 	
-func has_condition(condition:Condition):
+func has_exact_condition(condition:Condition) -> bool:
 	if condition in current_conditions:
 		return true
 	else:
 		return false
+		
+func has_condition_with_tag(checked_tag:StringName) -> bool:
+	for condition in current_conditions:
+		if checked_tag in condition.tags:
+			return true
+	return false
+	
+func get_amount_of_conditions_with_tag(checked_tag:StringName) -> int:
+	var total_conditions_with_tag:int = 0
+	for condition in current_conditions:
+		if checked_tag in condition.tags:
+			total_conditions_with_tag += 1
+	return total_conditions_with_tag
+	
+func remove_conditions_with_tag(tag:StringName, amount:int=-1):
+	var remaining_conditions_to_remove:int = amount
+	for condition in current_conditions:
+		if tag in condition.tags:
+			remove_condition(condition)
+			if remaining_conditions_to_remove != -1:
+				if remaining_conditions_to_remove == 0:
+					break
+				else:
+					remaining_conditions_to_remove -1
+	
 #endregion
 
 
