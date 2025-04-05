@@ -17,12 +17,10 @@ icon = ExtResource("2_0sdpi")
 applies_condition = false
 timed_condition = false
 condition_time = 0.0
-beam_damage = 8
 beam_texture = ExtResource("1_oykfw")
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
-spray_damage = 0.0
 spray_area = Vector2(0, 0)
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

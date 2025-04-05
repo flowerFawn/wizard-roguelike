@@ -38,13 +38,10 @@ extends Resource
 ##The projectile stats applied to the projectile scene
 @export var projectile_stats:ProjectileStats
 @export_subgroup("Beams")
-##If a beam does damage, it will do this much
-@export var beam_damage:int
 ##If a spell script does not have a specific texture determined inside, it will use this texture
 @export var beam_texture:Texture2D
 @export_subgroup("Spray")
 ##Resource used when creating a particle emitter for this spell
 @export var particle_emitter_settings:ParticleEmitterSettings
 ##Damage done each time the spell is actually cast, based on cooldown
-@export var spray_damage:float
 @export var spray_area:Vector2

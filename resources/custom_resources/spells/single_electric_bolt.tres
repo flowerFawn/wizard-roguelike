@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://c1jm1vvr86wry"]
+
+[ext_resource type="Texture2D" uid="uid://dgr370b3ow17r" path="res://assets/projectile_sprites/lines/electricity.png" id="1_4s5vr"]
+[ext_resource type="Resource" uid="uid://hrrcmwpe802h" path="res://resources/custom_resources/damage_types/electric_damage.tres" id="2_4s5vr"]
+[ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="2_6nd7l"]
+[ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="3_xxyqs"]
+[ext_resource type="Script" uid="uid://c25vh1vtgtedq" path="res://scripts/spells/damaging_singlehit_beam_spell.gd" id="5_2w4be"]
+
+[resource]
+script = ExtResource("2_6nd7l")
+spell_script = ExtResource("5_2w4be")
+damage_type = ExtResource("2_4s5vr")
+spell_damage = 5.0
+cooldown = 0.1
+mana_cost = 4
+icon = ExtResource("3_xxyqs")
+applies_condition = false
+timed_condition = false
+condition_time = 0.0
+beam_texture = ExtResource("1_4s5vr")
+spray_area = Vector2(0, 0)
+metadata/_custom_type_script = "uid://cyr54n3v8xvil"

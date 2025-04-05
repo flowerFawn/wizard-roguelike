@@ -16,10 +16,8 @@ icon = ExtResource("1_bwfpk")
 applies_condition = false
 timed_condition = false
 condition_time = 0.0
-beam_damage = 0
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
-spray_damage = 0.0
 spray_area = Vector2(0, 0)
