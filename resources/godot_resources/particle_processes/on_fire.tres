@@ -1,0 +1,24 @@
+[gd_resource type="ParticleProcessMaterial" load_steps=5 format=3 uid="uid://bn7w6qmmqj2ty"]
+
+[sub_resource type="Curve" id="Curve_b6si0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.594595, 0.516854), -0.932858, -0.932858, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_5ccw8"]
+curve = SubResource("Curve_b6si0")
+
+[sub_resource type="Curve" id="Curve_kfqwl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.716216, 0.719101), -0.705482, -0.705482, 0, 0, Vector2(1, 0.101124), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_b6si0"]
+curve = SubResource("Curve_kfqwl")
+
+[resource]
+emission_shape_offset = Vector3(0, 0, 10)
+emission_shape = 1
+emission_sphere_radius = 15.0
+gravity = Vector3(0, -30, 0)
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_b6si0")
+alpha_curve = SubResource("CurveTexture_5ccw8")
