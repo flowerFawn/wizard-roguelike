@@ -1,0 +1,14 @@
+[gd_resource type="ParticleProcessMaterial" load_steps=3 format=3 uid="uid://bginqawpvgihj"]
+
+[sub_resource type="Curve" id="Curve_qvtyk"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.898438, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_lldqp"]
+curve = SubResource("Curve_qvtyk")
+
+[resource]
+emission_shape_offset = Vector3(0, -5, 0)
+emission_shape = 1
+emission_sphere_radius = 15.0
+alpha_curve = SubResource("CurveTexture_lldqp")

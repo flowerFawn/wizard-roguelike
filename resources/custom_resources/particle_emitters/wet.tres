@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ParticleEmitterSettings" load_steps=4 format=3 uid="uid://bh4t6irg8ypip"]
+
+[ext_resource type="Material" uid="uid://bginqawpvgihj" path="res://resources/godot_resources/particle_processes/wet.tres" id="1_cfq27"]
+[ext_resource type="Script" uid="uid://bu448cbrpdhlu" path="res://resources/custom_resources/particle_emitters/particle_emitter_settings.gd" id="1_fo71a"]
+[ext_resource type="Texture2D" uid="uid://dcba2vxry06xw" path="res://assets/projectile_sprites/particles/water_drop.png" id="2_yw3dj"]
+
+[resource]
+script = ExtResource("1_fo71a")
+particle_process_material = ExtResource("1_cfq27")
+particle_texture = ExtResource("2_yw3dj")
+amount = 2
+lifetime = 0.4
+local_coords = true
+metadata/_custom_type_script = "uid://bu448cbrpdhlu"
