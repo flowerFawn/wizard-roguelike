@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://o3brqwvdlmoq"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_i7rpm"]
-[ext_resource type="Texture2D" uid="uid://75peq30ukv8m" path="res://assets/ui/sad_wizard.png" id="1_nkjj3"]
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_q1bsc"]
+[ext_resource type="Texture2D" uid="uid://bcl281ext25mf" path="res://assets/ui/spell_icons/acid_spray_icon.png" id="2_4y2wl"]
 [ext_resource type="Resource" uid="uid://ck4o37ner2xia" path="res://resources/custom_resources/particle_emitters/acid_spray.tres" id="3_4y2wl"]
 [ext_resource type="Script" uid="uid://bbo581bcxapom" path="res://scripts/spells/damage_spray.gd" id="4_q1bsc"]
 
@@ -13,7 +13,7 @@ damage_type = ExtResource("1_q1bsc")
 spell_damage = 0.0
 cooldown = 0.2
 mana_cost = 0
-icon = ExtResource("1_nkjj3")
+icon = ExtResource("2_4y2wl")
 applies_condition = false
 timed_condition = false
 condition_time = 0.0
