@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="WaterDamage" load_steps=2 format=3 uid="uid://cp0s4mf6wqm5h"]
+
+[ext_resource type="Script" uid="uid://csol8h5qa6r55" path="res://resources/custom_resources/damage_types/water_damage.gd" id="1_ys6hx"]
+
+[resource]
+script = ExtResource("1_ys6hx")
+metadata/_custom_type_script = "uid://csol8h5qa6r55"

@@ -33,7 +33,10 @@ func on_remove(body:PhysicsBody2D):
 	if applied_particles != null:
 		for child_of_body in body.get_children():
 			if child_of_body.is_in_group(unique_condition_name):
-				child_of_body.queue_free()
+				#don't use queue_free because then if the condition is removed twice in the same frame
+				#eg timer ends and a damage type removes it
+				#then the same particle emitter can be removed twice, meaning some are never destroyed
+				child_of_body.free()
 				break
 	
 	body.modulate -= colour_shift

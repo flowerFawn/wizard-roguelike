@@ -8,7 +8,7 @@
 script = ExtResource("1_i8mbu")
 damage_per_second = 10.0
 damage_type = ExtResource("1_8hdtu")
-tags = Array[StringName]([])
+tags = Array[StringName]([&"Fire"])
 unique_condition_name = &"HeavyBurn"
 colour_shift = Color(0.156863, 0, 0, 0)
 applied_particles = ExtResource("1_8ep6v")

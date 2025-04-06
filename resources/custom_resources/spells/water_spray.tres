@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://ceto68bs16msk"]
 
-[ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_r24ol"]
 [ext_resource type="Resource" uid="uid://jhn8bk24icf6" path="res://resources/custom_resources/conditions/damp.tres" id="1_wc4e0"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="2_o7ndg"]
+[ext_resource type="Resource" uid="uid://cp0s4mf6wqm5h" path="res://resources/custom_resources/damage_types/water_damage.tres" id="2_yjqiy"]
 [ext_resource type="Texture2D" uid="uid://c1fn3xfl1mnq1" path="res://assets/ui/spell_icons/water_jet_icon.png" id="3_yjqiy"]
 [ext_resource type="Resource" uid="uid://ehvex2n36wf8" path="res://resources/custom_resources/particle_emitters/water_spray.tres" id="4_yjqiy"]
 [ext_resource type="Script" uid="uid://bbo581bcxapom" path="res://scripts/spells/damage_spray.gd" id="7_nc2vf"]
@@ -10,7 +10,7 @@
 [resource]
 script = ExtResource("2_o7ndg")
 spell_script = ExtResource("7_nc2vf")
-damage_type = ExtResource("1_r24ol")
+damage_type = ExtResource("2_yjqiy")
 spell_damage = 0.0
 cooldown = 0.1
 mana_cost = 2
