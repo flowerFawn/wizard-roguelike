@@ -1,7 +1,7 @@
 extends "res://scripts/spells/base_spell.gd"
 
 
-func create_ray_to_mouse(max_ray_length:int):
+func create_ray_to_mouse(max_ray_length:int) -> RayCast2D:
 	var new_ray:RayCast2D = RayCast2D.new()
 	new_ray.target_position = get_local_mouse_position().limit_length(max_ray_length)
 	new_ray.set_collision_mask_value(2, true)
@@ -37,13 +37,13 @@ func create_shapecast_rotated_to_point(point:Vector2, max_length:int, shape:Shap
 	return new_shapecast
 	
 	
-func create_temporary_line_to_point(target:Vector2, line_texture:Texture2D, time:float):
-	var temp_line:Line2D = create_line_to_point(target, line_texture)
+func create_temporary_line_to_point(target:Vector2, line_texture:Texture2D, start_point:Vector2, time:float):
+	var temp_line:Line2D = create_line_to_point(target, line_texture, start_point)
 	await get_tree().create_timer(time).timeout
 	temp_line.queue_free()
 	
-func create_fading_line_to_point(target:Vector2, line_texture:Texture2D, time_till_fade:float, time_to_fade:float):
-	var temp_line:Line2D = create_line_to_point(target, line_texture)
+func create_fading_line_to_point(target:Vector2, line_texture:Texture2D, start_point:Vector2, time_till_fade:float, time_to_fade:float):
+	var temp_line:Line2D = create_line_to_point(target, line_texture, start_point)
 	var fade_tween:Tween
 	await get_tree().create_timer(time_till_fade).timeout
 	fade_tween = create_tween()
@@ -52,12 +52,12 @@ func create_fading_line_to_point(target:Vector2, line_texture:Texture2D, time_ti
 	temp_line.queue_free()
 	
 	
-func create_line_to_point(target:Vector2, line_texture:Texture2D):
+func create_line_to_point(target:Vector2, line_texture:Texture2D, start_point:Vector2):
 	var new_line:Line2D = Line2D.new()
 	new_line = line_setup(new_line, line_texture)
 	new_line.add_point(position)
 	new_line.add_point(target)
-	new_line.global_position = global_position
+	new_line.global_position = start_point
 	get_visual_holder_node().add_child(new_line)
 	return new_line
 	

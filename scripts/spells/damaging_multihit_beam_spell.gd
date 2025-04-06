@@ -9,9 +9,9 @@ func cast():
 			body.take_damage(spell_stats.spell_damage, spell_stats.damage_type)
 	#this will happen if something it was colliding with was not an enemy or doodad, and so didn't have its exception removed
 	if new_ray.is_colliding():
-		create_fading_line_to_point(to_local(new_ray.get_collision_point()), spell_stats.beam_texture,0.1, 0.1)
+		create_fading_line_to_point(to_local(new_ray.get_collision_point()), spell_stats.beam_texture, global_position, 0.1, 0.1)
 	else:
-		create_fading_line_to_point(new_ray.target_position, spell_stats.beam_texture,0.1, 0.1)
+		create_fading_line_to_point(new_ray.target_position, spell_stats.beam_texture, global_position, 0.1, 0.1)
 	new_ray.queue_free()
 	start_cooldown(spell_stats.cooldown)
 	spend_mana(spell_stats.mana_cost)
