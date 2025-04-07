@@ -3,9 +3,12 @@ extends Node2D
 @export var level_generation_settings: GenerationSettings
 func _ready() -> void:
 	sort_enemy_list()
-	var link_point = self
+	var link_point:Node2D = self
+	link_point = create_cell(level_generation_settings.start_cell.instantiate(), link_point)
 	for i in range(level_generation_settings.cell_count):
 		link_point = create_cell(level_generation_settings.possible_cells.pick_random().instantiate(), link_point)
+	create_cell(level_generation_settings.final_cell.instantiate(), link_point)
+
 	#I have no idea why this works and only fills in the tilemap area
 	#but it does. so don't mess it up ig?
 	#needs navigation on the tilemap for it to work
@@ -14,12 +17,13 @@ func _ready() -> void:
 		navigation_layer.bake_navigation_polygon()
 		
 #returns the link_point
-func create_cell(cell, link_point):
-	var cell_instance:Node
+func create_cell(cell:Node2D, link_point:Node2D):
+	var cell_instance:Node2D
 	cell_instance = cell
 	$Cells.add_child(cell_instance)
 	cell_instance.global_position = link_point.global_position
-	populate_cell(cell_instance, true)
+	if cell_instance.get_node("EnemySpawns").get_child_count() >= 1:
+		populate_cell(cell_instance, true)
 
 	return cell_instance.get_node("LinkPoint")
 
