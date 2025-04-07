@@ -10,7 +10,7 @@
 script = ExtResource("1_gu1od")
 spell_script = ExtResource("3_y6bkp")
 damage_type = ExtResource("2_wgw7f")
-spell_damage = 0.0
+spell_damage = 8.0
 cooldown = 0.6
 mana_cost = 4
 icon = ExtResource("2_0sdpi")
