@@ -12,13 +12,13 @@ func _ready() -> void:
 	
 	#put in reward cells
 	if level_generation_settings.reward_cell_proportion != 0:
-		var required_offset:int = 0
+		var offset_from_rewards:int = 0
 		for i in range(level_generation_settings.reward_cell_proportion, \
 		(level_generation_settings.encounter_cell_count + 1) \
 		,level_generation_settings.reward_cell_proportion):
-			chosen_cells.insert(i + required_offset,\
+			chosen_cells.insert(i + offset_from_rewards - level_generation_settings.reward_offset,\
 			level_generation_settings.reward_cells.pick_random())
-			required_offset += 1
+			offset_from_rewards += 1
 		
 	#put them all into the level, in order
 	for cell in chosen_cells:

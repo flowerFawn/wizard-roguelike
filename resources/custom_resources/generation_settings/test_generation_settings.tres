@@ -17,7 +17,8 @@
 [resource]
 script = ExtResource("1_0hwch")
 encounter_cell_count = 10
-reward_cell_proportion = 2
+reward_cell_proportion = 4
+reward_offset = 2
 start_cell = ExtResource("11_ht25l")
 possible_cells = Array[PackedScene]([ExtResource("2_65x5d"), ExtResource("3_kmsxq"), ExtResource("4_prr6q"), ExtResource("5_fgnpx")])
 reward_cells = Array[PackedScene]([ExtResource("11_hqlli")])

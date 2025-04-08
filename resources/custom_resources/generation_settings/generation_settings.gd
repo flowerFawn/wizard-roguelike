@@ -5,6 +5,9 @@ extends Resource
 @export var encounter_cell_count:int
 ##The amount of encounter cells that will pass before a reward cell is generated. eg 3 means after 3 encounter cells a reward cell is generated
 @export var reward_cell_proportion:int
+##The amount reward cells are offset from their proportion. Should not be higher than proportion.
+##Should be negative to move rewards forward, positive to move backwards
+@export var reward_offset:int
 ##The first cell to be added at the level generator nodes position, before any possible cells. Not counted in cell_count
 @export var start_cell:PackedScene
 ##The cells (as PackedScenes) that can be chosen.
