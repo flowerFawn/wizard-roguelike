@@ -3,27 +3,13 @@ extends Node2D
 @export var level_generation_settings: GenerationSettings
 func _ready() -> void:
 	sort_enemy_list()
-	var link_point:Node2D = self
 	var chosen_cells:Array[PackedScene] = []
-	link_point = create_cell(level_generation_settings.start_cell.instantiate(), link_point)
-	#put in all the encounter cells
-	for _i in range(level_generation_settings.encounter_cell_count):
-		chosen_cells.append(level_generation_settings.possible_cells.pick_random())
+	chosen_cells = get_random_encounter_cells()
 	
-	#put in reward cells
 	if level_generation_settings.reward_cell_proportion != 0:
-		var offset_from_rewards:int = 0
-		for i in range(level_generation_settings.reward_cell_proportion, \
-		(level_generation_settings.encounter_cell_count + 1) \
-		,level_generation_settings.reward_cell_proportion):
-			chosen_cells.insert(i + offset_from_rewards - level_generation_settings.reward_offset,\
-			level_generation_settings.reward_cells.pick_random())
-			offset_from_rewards += 1
+		chosen_cells = get_chosen_cells_with_inserted_reward_cells(chosen_cells)
 		
-	#put them all into the level, in order
-	for cell in chosen_cells:
-		link_point = create_cell(cell.instantiate(), link_point)
-	create_cell(level_generation_settings.final_cell.instantiate(), link_point)
+	add_chosen_cells(chosen_cells)
 
 	#I have no idea why this works and only fills in the tilemap area
 	#but it does. so don't mess it up ig?
@@ -31,7 +17,35 @@ func _ready() -> void:
 	#just apply a full thing to each tilemap and because they're disabled the navigation region handles it all I think
 	for navigation_layer in get_parent().get_node("NavigationLayers").get_children():
 		navigation_layer.bake_navigation_polygon()
-		
+
+
+#region CELL GENERATION
+func add_chosen_cells(chosen_cells) -> void:
+	var link_point:Node2D = self
+	link_point = create_cell(level_generation_settings.start_cell.instantiate(), link_point)
+	for cell in chosen_cells:
+		link_point = create_cell(cell.instantiate(), link_point)
+	create_cell(level_generation_settings.final_cell.instantiate(), link_point)
+
+
+func get_chosen_cells_with_inserted_reward_cells(chosen_cells) -> Array[PackedScene]:
+	var offset_from_rewards:int = 0
+	for i in range(level_generation_settings.reward_cell_proportion, \
+	(level_generation_settings.encounter_cell_count + 1) \
+	,level_generation_settings.reward_cell_proportion):
+		chosen_cells.insert(i + offset_from_rewards - level_generation_settings.reward_offset,\
+		level_generation_settings.reward_cells.pick_random())
+		offset_from_rewards += 1
+	return chosen_cells
+
+
+func get_random_encounter_cells() -> Array[PackedScene]:
+	var chosen_cells:Array[PackedScene] = []
+	for _i in range(level_generation_settings.encounter_cell_count):
+		chosen_cells.append(level_generation_settings.possible_cells.pick_random())
+	return chosen_cells
+
+
 #returns the link_point
 func create_cell(cell:Node2D, link_point:Node2D):
 	var cell_instance:Node2D
@@ -43,6 +57,9 @@ func create_cell(cell:Node2D, link_point:Node2D):
 
 	return cell_instance.get_node("LinkPoint")
 
+#endregion
+
+#region ENEMY SPAWNS
 func populate_cell(cell_instance, random:bool=true):
 	var danger_points:int = level_generation_settings.danger_points
 	var enemy_spawners:Array[Node] = cell_instance.get_node("EnemySpawns").get_children()
@@ -119,3 +136,4 @@ func get_danger_points(enemy_packed_scene:PackedScene):
 	var danger_points:int = enemy_as_instance.get_node("Enemy").enemy_stats.danger_points
 	enemy_as_instance.free()
 	return danger_points
+#endregion
