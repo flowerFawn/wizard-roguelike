@@ -4,9 +4,25 @@ extends Node2D
 func _ready() -> void:
 	sort_enemy_list()
 	var link_point:Node2D = self
+	var chosen_cells:Array[PackedScene] = []
 	link_point = create_cell(level_generation_settings.start_cell.instantiate(), link_point)
-	for i in range(level_generation_settings.cell_count):
-		link_point = create_cell(level_generation_settings.possible_cells.pick_random().instantiate(), link_point)
+	#put in all the encounter cells
+	for _i in range(level_generation_settings.encounter_cell_count):
+		chosen_cells.append(level_generation_settings.possible_cells.pick_random())
+	
+	#put in reward cells
+	if level_generation_settings.reward_cell_proportion != 0:
+		var required_offset:int = 0
+		for i in range(level_generation_settings.reward_cell_proportion, \
+		(level_generation_settings.encounter_cell_count + 1) \
+		,level_generation_settings.reward_cell_proportion):
+			chosen_cells.insert(i + required_offset,\
+			level_generation_settings.reward_cells.pick_random())
+			required_offset += 1
+		
+	#put them all into the level, in order
+	for cell in chosen_cells:
+		link_point = create_cell(cell.instantiate(), link_point)
 	create_cell(level_generation_settings.final_cell.instantiate(), link_point)
 
 	#I have no idea why this works and only fills in the tilemap area

@@ -1,24 +1,27 @@
-[gd_resource type="Resource" script_class="GenerationSettings" load_steps=13 format=3 uid="uid://b24hknubi7qlq"]
+[gd_resource type="Resource" script_class="GenerationSettings" load_steps=14 format=3 uid="uid://b24hknubi7qlq"]
 
 [ext_resource type="Script" uid="uid://cicw4oy2oboe0" path="res://resources/custom_resources/generation_settings/generation_settings.gd" id="1_0hwch"]
-[ext_resource type="PackedScene" uid="uid://belv62io2wpyq" path="res://scenes/cells/forest_cells/forest_final.tscn" id="1_mr5hf"]
-[ext_resource type="PackedScene" uid="uid://dxocjgviai0sk" path="res://scenes/cells/forest_cells/forest_pond.tscn" id="1_qu6q6"]
+[ext_resource type="PackedScene" uid="uid://belv62io2wpyq" path="res://scenes/cells/forest_cells/forest_encounter_final.tscn" id="1_ocglc"]
 [ext_resource type="PackedScene" uid="uid://bqhfc41qljsaj" path="res://scenes/enemies/goblin.tscn" id="2_6wefq"]
-[ext_resource type="PackedScene" uid="uid://6exhv4u1ty1s" path="res://scenes/cells/forest_cells/forest_thin_cluttered_passage.tscn" id="2_owvqd"]
-[ext_resource type="PackedScene" uid="uid://dkibkoqnm66le" path="res://scenes/cells/forest_cells/forest_clearing.tscn" id="3_00jhe"]
+[ext_resource type="PackedScene" uid="uid://dxocjgviai0sk" path="res://scenes/cells/forest_cells/forest_encounter_pond.tscn" id="2_65x5d"]
+[ext_resource type="PackedScene" uid="uid://6exhv4u1ty1s" path="res://scenes/cells/forest_cells/forest_encounter_thin_cluttered_passage.tscn" id="3_kmsxq"]
 [ext_resource type="PackedScene" uid="uid://deoxyci5vcjci" path="res://scenes/enemies/ranged_goblin.tscn" id="3_owvqd"]
 [ext_resource type="PackedScene" uid="uid://c83h1djseqm5t" path="res://scenes/enemies/hammer_goblin.tscn" id="4_00jhe"]
-[ext_resource type="PackedScene" uid="uid://hrdd6or60xqi" path="res://scenes/cells/forest_cells/forest_bridge_over_river.tscn" id="4_yg0g1"]
+[ext_resource type="PackedScene" uid="uid://dkibkoqnm66le" path="res://scenes/cells/forest_cells/forest_encounter_clearing.tscn" id="4_prr6q"]
+[ext_resource type="PackedScene" uid="uid://hrdd6or60xqi" path="res://scenes/cells/forest_cells/forest_encounter_bridge_over_river.tscn" id="5_fgnpx"]
 [ext_resource type="PackedScene" uid="uid://dcuvk50evebq8" path="res://scenes/enemies/exploder_goblin.tscn" id="8_yg0g1"]
 [ext_resource type="PackedScene" uid="uid://kpivk1hxe0rm" path="res://scenes/enemies/charger.tscn" id="9_uys3y"]
+[ext_resource type="PackedScene" uid="uid://bjhu3feb6s2qm" path="res://scenes/cells/forest_cells/forest_reward_grove.tscn" id="11_hqlli"]
 [ext_resource type="PackedScene" uid="uid://crtwpl52e81mw" path="res://scenes/cells/forest_cells/forest_start.tscn" id="11_ht25l"]
 
 [resource]
 script = ExtResource("1_0hwch")
-cell_count = 10
+encounter_cell_count = 10
+reward_cell_proportion = 2
 start_cell = ExtResource("11_ht25l")
-possible_cells = Array[PackedScene]([ExtResource("1_qu6q6"), ExtResource("2_owvqd"), ExtResource("3_00jhe"), ExtResource("4_yg0g1")])
-final_cell = ExtResource("1_mr5hf")
+possible_cells = Array[PackedScene]([ExtResource("2_65x5d"), ExtResource("3_kmsxq"), ExtResource("4_prr6q"), ExtResource("5_fgnpx")])
+reward_cells = Array[PackedScene]([ExtResource("11_hqlli")])
+final_cell = ExtResource("1_ocglc")
 danger_points = 100
 possible_enemies = Array[PackedScene]([ExtResource("2_6wefq"), ExtResource("3_owvqd"), ExtResource("4_00jhe"), ExtResource("8_yg0g1"), ExtResource("9_uys3y")])
 metadata/_custom_type_script = "uid://cicw4oy2oboe0"
