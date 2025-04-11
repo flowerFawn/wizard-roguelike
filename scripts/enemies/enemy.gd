@@ -31,7 +31,8 @@ func setup():
 	current_hp = enemy_stats.max_hp
 	$PathfindingAgent.set_navigation_layer_value(1, false)
 	$PathfindingAgent.set_navigation_layer_value(enemy_stats.navigation_layer, true)
-	$Sprite.texture = enemy_stats.sprite
+	$Sprite.sprite_frames = enemy_stats.sprite_frames
+	$Sprite.play(&"walk")
 	$CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
 	$DamageBox/CollisionShape2D.shape.radius = enemy_stats.hitbox_radius
 	#$TilemapDetection/CollisionShape2D.shape.radius = enemy_stats.hitbox_radius

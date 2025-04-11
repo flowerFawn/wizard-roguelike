@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=5 format=3 uid="uid://chnmxolws78o2"]
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=6 format=3 uid="uid://chnmxolws78o2"]
 
 [ext_resource type="PackedScene" uid="uid://c2dtiwos0iym2" path="res://scenes/projectiles/bolt.tscn" id="1_angbr"]
 [ext_resource type="Resource" uid="uid://dnbouf5mgsipi" path="res://resources/custom_resources/projectiles/goblin_pebble.tres" id="2_mssrd"]
 [ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="3_sjacs"]
 [ext_resource type="Texture2D" uid="uid://dfd6act1rdr3p" path="res://assets/enemy_sprites/goblin_placeholder.png" id="4_pnhox"]
+[ext_resource type="SpriteFrames" uid="uid://c5cc12phli7n7" path="res://resources/godot_resources/sprite_frames/goblin.tres" id="5_besvd"]
 
 [resource]
 script = ExtResource("3_sjacs")
@@ -15,6 +16,7 @@ danger_points = 15
 contact_damage = 5
 hitbox_radius = 15
 sprite = ExtResource("4_pnhox")
+sprite_frames = ExtResource("5_besvd")
 tome_chance_on_death = 0.0
 projectile = ExtResource("1_angbr")
 projectile_stats = ExtResource("2_mssrd")

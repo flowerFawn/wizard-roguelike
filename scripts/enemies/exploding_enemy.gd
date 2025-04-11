@@ -17,7 +17,7 @@ func prepare_to_destroy_self():
 
 func explode_self():
 	set_state("stuck")
-	$Sprite.texture = enemy_stats.exploding_sprite
+	$Sprite.play("light_fuse")
 	await get_tree().create_timer(enemy_stats.time_to_explode).timeout
 	for body in get_bodies_in_radius(enemy_stats.explosion_radius):
 		if not body == self:

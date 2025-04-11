@@ -24,6 +24,8 @@ extends Resource
 @export var hitbox_radius:int = 16
 ##The displayed sprite of the enemy
 @export var sprite:Texture2D
+##The SpriteFrames holding this enemy's animations
+@export var sprite_frames:SpriteFrames
 
 
 
