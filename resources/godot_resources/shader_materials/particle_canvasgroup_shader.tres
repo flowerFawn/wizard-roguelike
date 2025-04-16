@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cuyuu35svkws4"]
+
+[ext_resource type="Shader" uid="uid://cnhhe7txpydc3" path="res://scripts/shaders/particle_canvasgroup_shader_.gdshader" id="1_r50tr"]
+
+[resource]
+shader = ExtResource("1_r50tr")
+shader_parameter/border_size = 1.0

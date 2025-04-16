@@ -1,42 +1,43 @@
 shader_type canvas_item;
 
 
+uniform float border_size = 1;
 
 
-
-bool is_adjacent_to_colour(sampler2D t, vec2 v) {
+bool is_adjacent_to_colour(sampler2D t, vec2 v, vec2 p) {
 	bool is_adjacent = false;
+	p = p * border_size;
 	// 0.1 should be equivilent to 1 pixel, but idk how to do that
 	// try 1 / height, but idk how to get height
-	if (texture(t, vec2(v.x, v.y + 0.1)).a > 0.0)
+	if (texture(t, vec2(v.x, v.y + p.y)).a > 0.0)
 	{
 		is_adjacent = true;
 	}
-	else if (texture(t, vec2(v.x + 0.1, v.y + 0.1)).a > 0.0)
+	else if (texture(t, vec2(v.x + p.x, v.y + p.y)).a > 0.0)
 	{
 		is_adjacent = true;
 	}
-	else if (texture(t, vec2(v.x + 0.1, v.y)).a > 0.0)
+	else if (texture(t, vec2(v.x + p.x, v.y)).a > 0.0)
 	{
 		is_adjacent = true;
 	}
-	else if (texture(t, vec2(v.x + 0.1, v.y - 0.1)).a > 0.0)
+	else if (texture(t, vec2(v.x + p.x, v.y - p.y)).a > 0.0)
 	{
 		is_adjacent = true;
 	}
-	else if (texture(t, vec2(v.x, v.y - 0.1)).a > 0.0)
+	else if (texture(t, vec2(v.x, v.y - p.y)).a > 0.0)
 	{
 		is_adjacent = true;
 	}
-	else if (texture(t, vec2(v.x - 0.1, v.y - 0.1)).a > 0.0)
+	else if (texture(t, vec2(v.x - p.x, v.y - p.y)).a > 0.0)
 	{
 		is_adjacent = true;
 	}
-	else if (texture(t, vec2(v.x - 0.1, v.y)).a > 0.0)
+	else if (texture(t, vec2(v.x - p.x, v.y)).a > 0.0)
 	{
 		is_adjacent = true;
 	}
-	else if (texture(t, vec2(v.x - 0.1, v.y + 0.1)).a > 0.0)
+	else if (texture(t, vec2(v.x - p.x, v.y + p.y)).a > 0.0)
 	{
 		is_adjacent = true;
 	}
@@ -54,7 +55,7 @@ void fragment() {
 
 	if(COLOR.a < 0.0001)
 	{
-		if (is_adjacent_to_colour(TEXTURE, UV))
+		if (is_adjacent_to_colour(TEXTURE, UV, TEXTURE_PIXEL_SIZE))
 		{
 			COLOR = vec4(0.0, 0.0, 0.0, 1.0);
 		}
