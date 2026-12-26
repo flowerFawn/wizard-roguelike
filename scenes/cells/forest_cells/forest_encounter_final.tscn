@@ -18,6 +18,7 @@ navigation_enabled = false
 
 [node name="FakeGroundTileMap" type="TileMapLayer" parent="." unique_id=1805807959 groups=["Environment"]]
 tile_set = ExtResource("1_0213x")
+physics_quadrant_size = 1
 navigation_enabled = false
 
 [node name="ObjectTileMap" type="TileMapLayer" parent="." unique_id=1091426088 groups=["Environment"]]
