@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://o3brqwvdlmoq"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://o3brqwvdlmoq"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_i7rpm"]
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_q1bsc"]
@@ -9,14 +9,9 @@
 [resource]
 script = ExtResource("1_i7rpm")
 spell_script = ExtResource("4_q1bsc")
-damage_type = ExtResource("1_q1bsc")
 spell_damage = 5.0
 cooldown = 0.2
-mana_cost = 0
 icon = ExtResource("2_4y2wl")
-applies_condition = false
-timed_condition = false
-condition_time = 0.0
 particle_emitter_settings = ExtResource("3_4y2wl")
 spray_area = Vector2(120, 80)
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

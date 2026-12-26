@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ParticleEmitterSettings" load_steps=4 format=3 uid="uid://bkbseq1jqfigt"]
+[gd_resource type="Resource" script_class="ParticleEmitterSettings" format=3 uid="uid://bkbseq1jqfigt"]
 
 [ext_resource type="Material" uid="uid://cqwhj5ikvtk1t" path="res://resources/godot_resources/particle_processes/cold_spray.tres" id="1_i7few"]
 [ext_resource type="Script" uid="uid://bu448cbrpdhlu" path="res://resources/custom_resources/particle_emitters/particle_emitter_settings.gd" id="1_is65l"]
@@ -9,5 +9,4 @@ script = ExtResource("1_is65l")
 particle_process_material = ExtResource("1_i7few")
 particle_texture = ExtResource("2_vtj8o")
 amount = 32
-lifetime = 1.0
 metadata/_custom_type_script = "uid://bu448cbrpdhlu"

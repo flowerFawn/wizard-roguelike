@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://dx1wpoe0iylex"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://dx1wpoe0iylex"]
 
 [ext_resource type="Texture2D" uid="uid://d3gus21rqv4cn" path="res://assets/ui/spell_icons/invisibility_icon.png" id="1_jq6c4"]
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_tknsa"]
@@ -8,17 +8,11 @@
 [resource]
 script = ExtResource("1_ycs3l")
 spell_script = ExtResource("3_tknsa")
-damage_type = ExtResource("1_tknsa")
-spell_damage = 0.0
 cooldown = 10.0
 mana_cost = 10
 icon = ExtResource("1_jq6c4")
-applies_condition = false
-timed_condition = false
-condition_time = 0.0
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
-spray_area = Vector2(0, 0)
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

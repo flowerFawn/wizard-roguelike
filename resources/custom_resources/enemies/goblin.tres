@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=5 format=3 uid="uid://d1hr3bvwb8vxc"]
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://d1hr3bvwb8vxc"]
 
 [ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="1_nutld"]
 [ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="1_tmoej"]
@@ -9,7 +9,6 @@
 script = ExtResource("1_nutld")
 max_hp = 40
 speed = 120
-navigation_layer = 1
 knockback_multiplier = 1.2
 danger_points = 10
 contact_damage = 10
@@ -18,13 +17,3 @@ sprite = ExtResource("2_4716x")
 sprite_frames = ExtResource("4_unpl4")
 tome_chance_on_death = 5.0
 dropped_tome_settings = ExtResource("1_tmoej")
-projectile_cooldown = 0.0
-explosion_radius = 0
-explosion_damage = 0.0
-time_to_explode = 0.0
-explosion_distance = 0
-charge_damage = 0.0
-charge_speed = 0
-chargeup_time = 0.0
-charge_stun_time = 0.0
-charge_cooldown = 0.0

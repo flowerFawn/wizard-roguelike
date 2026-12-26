@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=18 format=3 uid="uid://jqsugjr2bx2s"]
+[gd_resource type="TileSet" format=3 uid="uid://jqsugjr2bx2s"]
 
 [ext_resource type="Texture2D" uid="uid://hbsgp8e2y36r" path="res://assets/tilemaps/placeholder_corner_terrain.png" id="1_1dgok"]
 

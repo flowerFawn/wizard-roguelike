@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="GenerationSettings" load_steps=14 format=3 uid="uid://b24hknubi7qlq"]
+[gd_resource type="Resource" script_class="GenerationSettings" format=3 uid="uid://b24hknubi7qlq"]
 
 [ext_resource type="Script" uid="uid://cicw4oy2oboe0" path="res://resources/custom_resources/generation_settings/generation_settings.gd" id="1_0hwch"]
 [ext_resource type="PackedScene" uid="uid://belv62io2wpyq" path="res://scenes/cells/forest_cells/forest_encounter_final.tscn" id="1_ocglc"]

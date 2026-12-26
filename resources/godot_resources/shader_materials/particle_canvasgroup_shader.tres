@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cuyuu35svkws4"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cuyuu35svkws4"]
 
 [ext_resource type="Shader" uid="uid://cnhhe7txpydc3" path="res://scripts/shaders/particle_canvasgroup_shader_.gdshader" id="1_r50tr"]
 

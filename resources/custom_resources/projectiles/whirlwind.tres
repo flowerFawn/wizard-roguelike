@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ProjectileStats" load_steps=5 format=3 uid="uid://bsu1pnilcfjql"]
+[gd_resource type="Resource" script_class="ProjectileStats" format=3 uid="uid://bsu1pnilcfjql"]
 
 [ext_resource type="Script" uid="uid://dhvylbhn80m3p" path="res://scripts/projectile_scripts/whirlwind.gd" id="1_3syf7"]
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_sdys1"]
@@ -7,18 +7,9 @@
 
 [resource]
 script = ExtResource("2_3syf7")
-speed = 0.0
-pierce = 0
-speed_gain = 0.0
-inaccuracy = 0
-decay_distance = 0
 decay_time = 10
 projectile_script = ExtResource("1_3syf7")
-impact = 0.0
-damage = 0.0
 change_damage_based_on_speed = false
-damage_type = ExtResource("1_sdys1")
-targeted_groups = Array[String]([])
 hitbox_radius = 30
 texture = ExtResource("3_3syf7")
 metadata/_custom_type_script = "uid://b847t4b5stjck"

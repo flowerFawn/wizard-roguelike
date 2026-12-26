@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://c2dtiwos0iym2"]
+[gd_scene format=3 uid="uid://c2dtiwos0iym2"]
 
 [ext_resource type="Script" uid="uid://d30v81tx0xie" path="res://scripts/projectile_scripts/basic_bolt.gd" id="1_l2yun"]
 [ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="2_7tc4p"]
@@ -6,13 +6,13 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_tifkb"]
 resource_local_to_scene = true
 
-[node name="Bolt" type="Area2D" groups=["Projectile"]]
+[node name="Bolt" type="Area2D" unique_id=1144386970 groups=["Projectile"]]
 collision_layer = 256
 collision_mask = 2
 script = ExtResource("1_l2yun")
 
-[node name="BoltSprite" type="Sprite2D" parent="."]
+[node name="BoltSprite" type="Sprite2D" parent="." unique_id=290568440]
 texture = ExtResource("2_7tc4p")
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=549197632]
 shape = SubResource("CircleShape2D_tifkb")

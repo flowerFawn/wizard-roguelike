@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c8iaess6sgl3l"]
+[gd_scene format=3 uid="uid://c8iaess6sgl3l"]
 
 [ext_resource type="PackedScene" uid="uid://bf1ejv7kyrs05" path="res://scenes/doodads/doodad.tscn" id="1_b40cs"]
 [ext_resource type="Script" uid="uid://cobavcboagi8c" path="res://scripts/doodads/explosive_barrel.gd" id="2_xj5g5"]
@@ -10,15 +10,14 @@ resource_local_to_scene = true
 script = ExtResource("3_pmhc8")
 doodad_script = ExtResource("2_xj5g5")
 health = 1.0
-knockback_multiplier = 1.0
 immovable_by_projectile = true
 friction_when_knocked = null
 sprite = ExtResource("4_reg8g")
 hitbox_radius = 15
 metadata/_custom_type_script = "uid://cc26gq1fhqcc1"
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=532173695]
 
-[node name="Doodad" parent="." instance=ExtResource("1_b40cs")]
+[node name="Doodad" parent="." unique_id=1330309365 instance=ExtResource("1_b40cs")]
 script = ExtResource("2_xj5g5")
 doodad_stats = SubResource("Resource_pmhc8")

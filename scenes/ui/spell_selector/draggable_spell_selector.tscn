@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://tf8qmnugkbg8"]
+[gd_scene format=3 uid="uid://tf8qmnugkbg8"]
 
 [ext_resource type="Texture2D" uid="uid://vy7qq37q66nn" path="res://assets/projectile_sprites/firebolt.png" id="1_am5d7"]
 [ext_resource type="Script" uid="uid://djggnpm6e70ej" path="res://scripts/ui/dragable_spell_select.gd" id="2_7js36"]
 [ext_resource type="Texture2D" uid="uid://cdfmhichha03k" path="res://assets/ui/spell_selector_back.png" id="4_am5d7"]
 
-[node name="DraggableSpellSelector" type="TextureRect" groups=["pickable_spells"]]
+[node name="DraggableSpellSelector" type="TextureRect" unique_id=677297714 groups=["pickable_spells"]]
 custom_minimum_size = Vector2(200, 200)
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -12,7 +12,7 @@ texture = ExtResource("1_am5d7")
 stretch_mode = 5
 script = ExtResource("2_7js36")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=161653901]
 z_index = -1
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 0

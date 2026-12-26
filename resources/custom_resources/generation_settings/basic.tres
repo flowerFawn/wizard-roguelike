@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="GenerationSettings" load_steps=7 format=3 uid="uid://c7yswxtqv7ccu"]
+[gd_resource type="Resource" script_class="GenerationSettings" format=3 uid="uid://c7yswxtqv7ccu"]
 
 [ext_resource type="PackedScene" uid="uid://p6effuxkk35j" path="res://scenes/cells/placeholder_cells/cell1.tscn" id="1_u0aud"]
 [ext_resource type="PackedScene" uid="uid://s0gehfrlidjl" path="res://scenes/cells/placeholder_cells/cell2.tscn" id="2_jym5h"]
@@ -9,7 +9,6 @@
 
 [resource]
 script = ExtResource("3_eingi")
-cell_count = 5
 possible_cells = Array[PackedScene]([ExtResource("1_u0aud"), ExtResource("2_jym5h")])
 danger_points = 50
 possible_enemies = Array[PackedScene]([ExtResource("3_uffkc"), ExtResource("4_a8o8p"), ExtResource("5_gcxpj")])

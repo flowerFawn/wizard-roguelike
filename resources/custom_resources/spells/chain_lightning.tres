@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://bw3atdhwxpdpb"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://bw3atdhwxpdpb"]
 
 [ext_resource type="Texture2D" uid="uid://dgr370b3ow17r" path="res://assets/projectile_sprites/lines/electricity.png" id="1_ay5gg"]
 [ext_resource type="Resource" uid="uid://hrrcmwpe802h" path="res://resources/custom_resources/damage_types/electric_damage.tres" id="2_2e53w"]
@@ -14,9 +14,5 @@ spell_damage = 10.0
 cooldown = 3.0
 mana_cost = 20
 icon = ExtResource("3_ebvlp")
-applies_condition = false
-timed_condition = false
-condition_time = 0.0
 beam_texture = ExtResource("1_ay5gg")
-spray_area = Vector2(0, 0)
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

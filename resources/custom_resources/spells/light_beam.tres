@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://bjoa0f5v6834y"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://bjoa0f5v6834y"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_gu1od"]
 [ext_resource type="Texture2D" uid="uid://dqaoioxpld738" path="res://assets/projectile_sprites/lines/light_beam.png" id="1_oykfw"]
@@ -9,18 +9,13 @@
 [resource]
 script = ExtResource("1_gu1od")
 spell_script = ExtResource("3_y6bkp")
-damage_type = ExtResource("2_wgw7f")
 spell_damage = 8.0
 cooldown = 0.6
 mana_cost = 4
 icon = ExtResource("2_0sdpi")
-applies_condition = false
-timed_condition = false
-condition_time = 0.0
 beam_texture = ExtResource("1_oykfw")
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
-spray_area = Vector2(0, 0)
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

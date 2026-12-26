@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://ii84w62w0ehj"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://ii84w62w0ehj"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_e1i5r"]
 [ext_resource type="Texture2D" uid="uid://ke8m6y2vimca" path="res://assets/ui/spell_icons/fire_spray_icon.png" id="1_r0vht"]
@@ -11,7 +11,6 @@
 script = ExtResource("1_e1i5r")
 spell_script = ExtResource("6_vp056")
 damage_type = ExtResource("2_vp056")
-spell_damage = 0.0
 cooldown = 0.05
 mana_cost = 1
 icon = ExtResource("1_r0vht")

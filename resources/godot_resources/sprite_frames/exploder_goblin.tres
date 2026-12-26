@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://buklt0aaqvgrm"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://buklt0aaqvgrm"]
 
 [ext_resource type="Texture2D" uid="uid://yeprv75b1348" path="res://assets/enemy_sprites/exploding_exploder.png" id="1_fbhms"]
 [ext_resource type="Texture2D" uid="uid://cd33kn1nykjfw" path="res://assets/enemy_sprites/walking_exploder.png" id="2_5vawd"]
@@ -9,7 +9,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_fbhms")
 }],
-"loop": true,
+"loop": 1,
 "name": &"light_fuse",
 "speed": 5.0
 }, {
@@ -17,7 +17,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_5vawd")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 5.0
 }]

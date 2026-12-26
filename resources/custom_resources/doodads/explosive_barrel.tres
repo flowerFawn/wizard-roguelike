@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="DoodadStats" load_steps=4 format=3 uid="uid://bpk2ymivdhsle"]
+[gd_resource type="Resource" script_class="DoodadStats" format=3 uid="uid://bpk2ymivdhsle"]
 
 [ext_resource type="Script" uid="uid://cobavcboagi8c" path="res://scripts/doodads/explosive_barrel.gd" id="1_1miie"]
 [ext_resource type="Script" uid="uid://cc26gq1fhqcc1" path="res://resources/custom_resources/doodads/doodad_stats.gd" id="2_1miie"]
@@ -9,7 +9,6 @@ resource_local_to_scene = true
 script = ExtResource("2_1miie")
 doodad_script = ExtResource("1_1miie")
 health = 1.0
-knockback_multiplier = 1.0
 immovable_by_projectile = true
 friction_when_knocked = null
 sprite = ExtResource("3_1miie")

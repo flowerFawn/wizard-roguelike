@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://hq6rwrkwe0ld"]
+[gd_scene format=3 uid="uid://hq6rwrkwe0ld"]
 
 [ext_resource type="Texture2D" uid="uid://bro685c48suai" path="res://assets/ui/bars/bar_under.png" id="1_wt24j"]
 [ext_resource type="Texture2D" uid="uid://pwyvk7kvu4a4" path="res://assets/ui/bars/bar_over.png" id="2_slt2u"]
@@ -6,17 +6,17 @@
 [ext_resource type="Texture2D" uid="uid://d0qqvgorwonec" path="res://assets/ui/bars/mana_bar.png" id="4_slt2u"]
 [ext_resource type="PackedScene" uid="uid://btflhnvn6yefn" path="res://scenes/ui/wizard_gui/wizard_gui_spell_slot.tscn" id="5_ytx0i"]
 
-[node name="CanvasLayer" type="CanvasLayer" groups=["Wizard Gui"]]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2033201382 groups=["Wizard Gui"]]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=861216727]
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="BarContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="BarContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2045508659]
 custom_minimum_size = Vector2(402, 0)
 layout_mode = 2
 
-[node name="HealthBar" type="TextureProgressBar" parent="VBoxContainer/BarContainer"]
+[node name="HealthBar" type="TextureProgressBar" parent="VBoxContainer/BarContainer" unique_id=360297716]
 unique_name_in_owner = true
 layout_mode = 2
 texture_under = ExtResource("1_wt24j")
@@ -24,7 +24,7 @@ texture_over = ExtResource("2_slt2u")
 texture_progress = ExtResource("3_kgrri")
 texture_progress_offset = Vector2(10, 0)
 
-[node name="ManaBar" type="TextureProgressBar" parent="VBoxContainer/BarContainer"]
+[node name="ManaBar" type="TextureProgressBar" parent="VBoxContainer/BarContainer" unique_id=250402955]
 unique_name_in_owner = true
 layout_mode = 2
 texture_under = ExtResource("1_wt24j")
@@ -32,21 +32,21 @@ texture_over = ExtResource("2_slt2u")
 texture_progress = ExtResource("4_slt2u")
 texture_progress_offset = Vector2(10, 0)
 
-[node name="SpellSlots" type="HBoxContainer" parent="VBoxContainer"]
+[node name="SpellSlots" type="HBoxContainer" parent="VBoxContainer" unique_id=1494954227]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="SpellSlotBehind" parent="VBoxContainer/SpellSlots" instance=ExtResource("5_ytx0i")]
+[node name="SpellSlotBehind" parent="VBoxContainer/SpellSlots" unique_id=1615993609 instance=ExtResource("5_ytx0i")]
 layout_mode = 2
 
-[node name="SpellSlotBehind2" parent="VBoxContainer/SpellSlots" instance=ExtResource("5_ytx0i")]
+[node name="SpellSlotBehind2" parent="VBoxContainer/SpellSlots" unique_id=57200264 instance=ExtResource("5_ytx0i")]
 layout_mode = 2
 
-[node name="SpellSlotBehind3" parent="VBoxContainer/SpellSlots" instance=ExtResource("5_ytx0i")]
+[node name="SpellSlotBehind3" parent="VBoxContainer/SpellSlots" unique_id=827111410 instance=ExtResource("5_ytx0i")]
 layout_mode = 2
 
-[node name="SpellSlotBehind4" parent="VBoxContainer/SpellSlots" instance=ExtResource("5_ytx0i")]
+[node name="SpellSlotBehind4" parent="VBoxContainer/SpellSlots" unique_id=1505307178 instance=ExtResource("5_ytx0i")]
 layout_mode = 2
 
-[node name="SpellSlotBehind5" parent="VBoxContainer/SpellSlots" instance=ExtResource("5_ytx0i")]
+[node name="SpellSlotBehind5" parent="VBoxContainer/SpellSlots" unique_id=1730652459 instance=ExtResource("5_ytx0i")]
 layout_mode = 2

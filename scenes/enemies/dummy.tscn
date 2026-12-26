@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://ce5y0d4i3kas4"]
+[gd_scene format=3 uid="uid://ce5y0d4i3kas4"]
 
 [ext_resource type="Script" uid="uid://dsnex7ghi6qye" path="res://scripts/enemies/dummy.gd" id="1_nk5vg"]
 [ext_resource type="Texture2D" uid="uid://27gsadumjga8" path="res://icon.svg" id="1_nwcwp"]
@@ -7,26 +7,19 @@
 [sub_resource type="Resource" id="Resource_7qhtb"]
 script = ExtResource("2_o8un1")
 max_hp = 999
-speed = 0
-knockback_multiplier = 0.0
-danger_points = 0
-contact_damage = 0
-hitbox_radius = 16
-tome_chance_on_death = 0.0
-projectile_cooldown = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4xiwo"]
 radius = 13.0
 
-[node name="Dummy" type="StaticBody2D" groups=["Enemy"]]
+[node name="Dummy" type="StaticBody2D" unique_id=750196841 groups=["Enemy"]]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_nk5vg")
 enemy_stats = SubResource("Resource_7qhtb")
 
-[node name="Icon" type="Sprite2D" parent="."]
+[node name="Icon" type="Sprite2D" parent="." unique_id=1370946914]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_nwcwp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=806308859]
 shape = SubResource("CircleShape2D_4xiwo")

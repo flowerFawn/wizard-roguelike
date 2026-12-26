@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://bfhc1g0w4dgpb"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://bfhc1g0w4dgpb"]
 
 [ext_resource type="Resource" uid="uid://cgd6o4bkpmr33" path="res://resources/custom_resources/damage_types/fire_damage.tres" id="1_6nups"]
 [ext_resource type="Texture2D" uid="uid://0h2nhvnyr16c" path="res://assets/ui/spell_icons/firebolt_icon.png" id="1_cl8tl"]
@@ -11,17 +11,12 @@
 script = ExtResource("3_p07tf")
 spell_script = ExtResource("4_4ga1n")
 damage_type = ExtResource("1_6nups")
-spell_damage = 0.0
 cooldown = 1.0
 mana_cost = 5
 icon = ExtResource("1_cl8tl")
-applies_condition = false
-timed_condition = false
-condition_time = 0.0
 projectile = ExtResource("1_eu4qp")
 projectile_stats = ExtResource("2_d4mbo")
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
-spray_area = Vector2(0, 0)

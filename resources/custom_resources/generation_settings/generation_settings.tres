@@ -1,10 +1,6 @@
-[gd_resource type="Resource" script_class="GenerationSettings" load_steps=2 format=3 uid="uid://74mjam6yguf4"]
+[gd_resource type="Resource" script_class="GenerationSettings" format=3 uid="uid://74mjam6yguf4"]
 
 [ext_resource type="Script" uid="uid://cicw4oy2oboe0" path="res://resources/custom_resources/generation_settings/generation_settings.gd" id="1_u2chy"]
 
 [resource]
 script = ExtResource("1_u2chy")
-cell_count = 0
-possible_cells = Array[PackedScene]([])
-danger_points = 0
-possible_enemies = Array[PackedScene]([])

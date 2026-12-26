@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://bff6ymejqprum"]
+[gd_scene format=3 uid="uid://bff6ymejqprum"]
 
 [ext_resource type="Script" uid="uid://t72bglwk8rjb" path="res://scripts/level_generator.gd" id="1_aowhw"]
 
-[node name="LevelGenerator" type="Node2D"]
+[node name="LevelGenerator" type="Node2D" unique_id=1881655873]
 script = ExtResource("1_aowhw")
 
-[node name="Cells" type="Node2D" parent="."]
+[node name="Cells" type="Node2D" parent="." unique_id=1255254641]

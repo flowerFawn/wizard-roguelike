@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://dithajtgf7t3i"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://dithajtgf7t3i"]
 
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_3rxax"]
 [ext_resource type="Texture2D" uid="uid://xwhvksd6hu6d" path="res://assets/ui/spell_icons/entrap_icon.png" id="1_bwfpk"]
@@ -8,16 +8,10 @@
 [resource]
 script = ExtResource("1_u5hhe")
 spell_script = ExtResource("3_2c5c4")
-damage_type = ExtResource("1_3rxax")
-spell_damage = 0.0
 cooldown = 10.0
 mana_cost = 15
 icon = ExtResource("1_bwfpk")
-applies_condition = false
-timed_condition = false
-condition_time = 0.0
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
-spray_area = Vector2(0, 0)

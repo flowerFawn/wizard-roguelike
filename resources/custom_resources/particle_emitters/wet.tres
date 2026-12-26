@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ParticleEmitterSettings" load_steps=4 format=3 uid="uid://bh4t6irg8ypip"]
+[gd_resource type="Resource" script_class="ParticleEmitterSettings" format=3 uid="uid://bh4t6irg8ypip"]
 
 [ext_resource type="Material" uid="uid://bginqawpvgihj" path="res://resources/godot_resources/particle_processes/wet.tres" id="1_cfq27"]
 [ext_resource type="Script" uid="uid://bu448cbrpdhlu" path="res://resources/custom_resources/particle_emitters/particle_emitter_settings.gd" id="1_fo71a"]

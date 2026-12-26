@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dovdm7llfqy5s"]
+[gd_scene format=3 uid="uid://dovdm7llfqy5s"]
 
 [ext_resource type="PackedScene" uid="uid://bff6ymejqprum" path="res://scenes/level_generator.tscn" id="1_6d0jw"]
 [ext_resource type="Resource" uid="uid://b24hknubi7qlq" path="res://resources/custom_resources/generation_settings/test_generation_settings.tres" id="2_545sf"]
@@ -9,26 +9,26 @@
 [ext_resource type="NavigationPolygon" uid="uid://bl22q0pibcc8j" path="res://resources/godot_resources/navigation_polygons/normal_size.tres" id="8_liae3"]
 [ext_resource type="NavigationPolygon" uid="uid://dv3acf4sgfb2g" path="res://resources/godot_resources/navigation_polygons/big_size.tres" id="9_bkms7"]
 
-[node name="Level" type="Node2D"]
+[node name="Level" type="Node2D" unique_id=327765593]
 texture_repeat = 2
 
-[node name="LevelGenerator" parent="." instance=ExtResource("1_6d0jw")]
+[node name="LevelGenerator" parent="." unique_id=1643853088 instance=ExtResource("1_6d0jw")]
 level_generation_settings = ExtResource("2_545sf")
 
-[node name="LevelNodes" parent="." instance=ExtResource("3_3iql8")]
+[node name="LevelNodes" parent="." unique_id=1633768587 instance=ExtResource("3_3iql8")]
 
-[node name="Wizard" parent="." instance=ExtResource("4_4m1ha")]
+[node name="Wizard" parent="." unique_id=1583925507 instance=ExtResource("4_4m1ha")]
 position = Vector2(26, 0)
 
-[node name="Tome" parent="." instance=ExtResource("5_opel1")]
+[node name="Tome" parent="." unique_id=173776811 instance=ExtResource("5_opel1")]
 position = Vector2(61, 2)
 tome_settings = ExtResource("7_jgrwg")
 
-[node name="NavigationLayers" type="Node2D" parent="."]
+[node name="NavigationLayers" type="Node2D" parent="." unique_id=2066153420]
 
-[node name="Normal" type="NavigationRegion2D" parent="NavigationLayers"]
+[node name="Normal" type="NavigationRegion2D" parent="NavigationLayers" unique_id=69171501]
 navigation_polygon = ExtResource("8_liae3")
 
-[node name="Big" type="NavigationRegion2D" parent="NavigationLayers"]
+[node name="Big" type="NavigationRegion2D" parent="NavigationLayers" unique_id=1022191100]
 navigation_polygon = ExtResource("9_bkms7")
 navigation_layers = 2

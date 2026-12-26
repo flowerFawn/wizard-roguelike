@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=4 format=3 uid="uid://b44s1726yiij5"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://b44s1726yiij5"]
 
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_jm84d"]
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_neaex"]
@@ -7,17 +7,8 @@
 [resource]
 script = ExtResource("1_jm84d")
 spell_script = ExtResource("2_280ki")
-damage_type = ExtResource("1_neaex")
-spell_damage = 0.0
 cooldown = 0.1
-mana_cost = 0
-applies_condition = false
-timed_condition = false
-condition_time = 0.0
-beam_damage = 0
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
-spray_damage = 0.0
-spray_area = Vector2(0, 0)

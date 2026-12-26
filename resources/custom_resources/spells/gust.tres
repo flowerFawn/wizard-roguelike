@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://7ppch2xwb4je"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://7ppch2xwb4je"]
 
 [ext_resource type="Texture2D" uid="uid://du1h4eeab4k4k" path="res://assets/ui/spell_icons/gust_icon.png" id="1_3o8d1"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="1_ia3t3"]
@@ -8,17 +8,11 @@
 [resource]
 script = ExtResource("1_ia3t3")
 spell_script = ExtResource("3_x47dm")
-damage_type = ExtResource("1_x47dm")
-spell_damage = 0.0
 cooldown = 3.0
 mana_cost = 10
 icon = ExtResource("1_3o8d1")
-applies_condition = false
-timed_condition = false
-condition_time = 0.0
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
-spray_area = Vector2(0, 0)
 metadata/_custom_type_script = "uid://cyr54n3v8xvil"

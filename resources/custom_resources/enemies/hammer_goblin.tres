@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=5 format=3 uid="uid://6lt5ya6sqo7g"]
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://6lt5ya6sqo7g"]
 
 [ext_resource type="Resource" uid="uid://cpgxc2ggfoemf" path="res://resources/custom_resources/tome_settings/basic.tres" id="1_5n6mv"]
 [ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="2_5y540"]
@@ -18,13 +18,3 @@ sprite = ExtResource("3_ncenj")
 sprite_frames = ExtResource("4_gkx0l")
 tome_chance_on_death = 20.0
 dropped_tome_settings = ExtResource("1_5n6mv")
-projectile_cooldown = 0.0
-explosion_radius = 0
-explosion_damage = 0.0
-time_to_explode = 0.0
-explosion_distance = 0
-charge_damage = 0.0
-charge_speed = 0
-chargeup_time = 0.0
-charge_stun_time = 0.0
-charge_cooldown = 0.0

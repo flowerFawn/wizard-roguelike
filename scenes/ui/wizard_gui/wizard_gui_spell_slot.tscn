@@ -1,15 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://btflhnvn6yefn"]
+[gd_scene format=3 uid="uid://btflhnvn6yefn"]
 
 [ext_resource type="Texture2D" uid="uid://70i2pi6xggrg" path="res://assets/ui/wizard_gui_spell_slot_back.png" id="1_8p4i5"]
 [ext_resource type="Texture2D" uid="uid://bfmns0xg6e64g" path="res://assets/ui/large_red_x.png" id="2_ngt8i"]
 
-[node name="SpellSlotBehind" type="TextureRect"]
+[node name="SpellSlotBehind" type="TextureRect" unique_id=2106416108]
 custom_minimum_size = Vector2(50, 50)
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_8p4i5")
 
-[node name="SpellIcon" type="TextureProgressBar" parent="."]
+[node name="SpellIcon" type="TextureProgressBar" parent="." unique_id=881993391]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 0
 offset_right = 50.0

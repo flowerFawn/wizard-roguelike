@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ProjectileStats" load_steps=5 format=3 uid="uid://baunu80wehrip"]
+[gd_resource type="Resource" script_class="ProjectileStats" format=3 uid="uid://baunu80wehrip"]
 
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_sgwdk"]
 [ext_resource type="Script" uid="uid://d30v81tx0xie" path="res://scripts/projectile_scripts/basic_bolt.gd" id="1_x47lm"]
@@ -9,16 +9,10 @@
 resource_local_to_scene = true
 script = ExtResource("2_x47lm")
 speed = 500.0
-pierce = 0
-speed_gain = 0.0
 inaccuracy = 5
 decay_distance = 500
-decay_time = 0
-projectile_script = ExtResource("1_x47lm")
 impact = 10.0
 damage = 5.0
-change_damage_based_on_speed = true
-damage_type = ExtResource("1_sgwdk")
 targeted_groups = Array[String](["Enemy", "Environment", "Doodad"])
 hitbox_radius = 10
 texture = ExtResource("3_x47lm")

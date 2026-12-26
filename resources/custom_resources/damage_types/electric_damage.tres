@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ElectricDamage" load_steps=2 format=3 uid="uid://hrrcmwpe802h"]
+[gd_resource type="Resource" script_class="ElectricDamage" format=3 uid="uid://hrrcmwpe802h"]
 
 [ext_resource type="Script" uid="uid://c8fmahowklyru" path="res://resources/custom_resources/damage_types/electric_damage.gd" id="1_dw6qb"]
 

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://blrsy15vjfslx"]
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://blrsy15vjfslx"]
 
 [ext_resource type="Script" uid="uid://bjfduw4rh1abs" path="res://resources/custom_resources/enemies/enemy_stats.gd" id="1_coaci"]
 [ext_resource type="Texture2D" uid="uid://r4ecpscq12gy" path="res://assets/enemy_sprites/goblin_hog.png" id="2_bxjlg"]
@@ -8,19 +8,11 @@
 script = ExtResource("1_coaci")
 max_hp = 60
 speed = 35
-navigation_layer = 1
 knockback_multiplier = 1.0
 danger_points = 20
 contact_damage = 5
-hitbox_radius = 16
 sprite = ExtResource("2_bxjlg")
 sprite_frames = ExtResource("3_4h6fk")
-tome_chance_on_death = 0.0
-projectile_cooldown = 0.0
-explosion_radius = 0
-explosion_damage = 0.0
-time_to_explode = 0.0
-explosion_distance = 0
 charge_damage = 50.0
 charge_speed = 150
 chargeup_time = 1.0

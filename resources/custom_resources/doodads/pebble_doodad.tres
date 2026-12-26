@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="DoodadStats" load_steps=4 format=3 uid="uid://w1fyojffuias"]
+[gd_resource type="Resource" script_class="DoodadStats" format=3 uid="uid://w1fyojffuias"]
 
 [ext_resource type="Script" uid="uid://drkc7ke5e1xnj" path="res://scripts/doodads/doodad.gd" id="1_188y6"]
 [ext_resource type="Script" uid="uid://cc26gq1fhqcc1" path="res://resources/custom_resources/doodads/doodad_stats.gd" id="2_5ngkp"]
@@ -7,10 +7,6 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_5ngkp")
-doodad_script = ExtResource("1_188y6")
-health = 0.0
 knockback_multiplier = 3.0
-friction_when_knocked = 50
 sprite = ExtResource("3_5ngkp")
-hitbox_radius = 10
 metadata/_custom_type_script = "uid://cc26gq1fhqcc1"

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SlowCondition" load_steps=2 format=3 uid="uid://brq37icy1n4yl"]
+[gd_resource type="Resource" script_class="SlowCondition" format=3 uid="uid://brq37icy1n4yl"]
 
 [ext_resource type="Script" uid="uid://cesiw4khr05bc" path="res://resources/custom_resources/conditions/slow.gd" id="1_7xala"]
 

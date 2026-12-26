@@ -1,19 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://cl32m6w8bebgr"]
+[gd_scene format=3 uid="uid://cl32m6w8bebgr"]
 
-[ext_resource type="PackedScene" uid="uid://vi247t7shxcs" path="res://scenes/ui/spell_selector.tscn" id="1_h72b4"]
-[ext_resource type="PackedScene" uid="uid://hq6rwrkwe0ld" path="res://scenes/ui/wizard_gui.tscn" id="2_y5rxd"]
+[ext_resource type="PackedScene" uid="uid://vi247t7shxcs" path="res://scenes/ui/spell_selector/spell_selector.tscn" id="1_h72b4"]
+[ext_resource type="PackedScene" uid="uid://hq6rwrkwe0ld" path="res://scenes/ui/wizard_gui/wizard_gui.tscn" id="2_y5rxd"]
 
-[node name="LevelNodes" type="Node2D"]
+[node name="LevelNodes" type="Node2D" unique_id=1599205103]
 
-[node name="Projectiles" type="Node2D" parent="." groups=["Projectile Holder"]]
+[node name="Projectiles" type="Node2D" parent="." unique_id=123827212 groups=["Projectile Holder"]]
 
-[node name="CanvasLayer" parent="." groups=["Spell Picker Canvas"] instance=ExtResource("1_h72b4")]
+[node name="CanvasLayer" parent="." unique_id=1739413687 groups=["Spell Picker Canvas"] instance=ExtResource("1_h72b4")]
 visible = false
 
-[node name="CanvasLayer2" parent="." instance=ExtResource("2_y5rxd")]
+[node name="CanvasLayer2" parent="." unique_id=1209028127 instance=ExtResource("2_y5rxd")]
 
-[node name="Objects" type="Node2D" parent="." groups=["Object Holder"]]
+[node name="Objects" type="Node2D" parent="." unique_id=340444296 groups=["Object Holder"]]
 
-[node name="Enemies" type="Node2D" parent="." groups=["Enemy Holder"]]
+[node name="Enemies" type="Node2D" parent="." unique_id=715813203 groups=["Enemy Holder"]]
 
-[node name="Visuals" type="Node2D" parent="." groups=["Visual Holder"]]
+[node name="Visuals" type="Node2D" parent="." unique_id=1777578440 groups=["Visual Holder"]]

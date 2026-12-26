@@ -1,16 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://r3ov6vsgb1rg"]
+[gd_scene format=3 uid="uid://r3ov6vsgb1rg"]
 
 [ext_resource type="Texture2D" uid="uid://duw5s0jy7tbr7" path="res://assets/ui/spell_slot_back.png" id="1_exvp5"]
 [ext_resource type="Script" uid="uid://cnjy7j11pbe10" path="res://scripts/ui/spell_slot_selector.gd" id="2_x3k60"]
 [ext_resource type="Texture2D" uid="uid://bfmns0xg6e64g" path="res://assets/ui/large_red_x.png" id="3_feqqj"]
 
-[node name="SpellSlot" type="TextureRect"]
+[node name="SpellSlot" type="TextureRect" unique_id=668896846]
 size_flags_horizontal = 6
 size_flags_vertical = 4
 texture = ExtResource("1_exvp5")
 script = ExtResource("2_x3k60")
 
-[node name="SpellIcon" type="TextureRect" parent="."]
+[node name="SpellIcon" type="TextureRect" parent="." unique_id=348464060]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 0
 offset_right = 100.0

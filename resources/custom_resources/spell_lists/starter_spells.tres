@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SpellList" load_steps=6 format=3 uid="uid://cbhk4h0s02lqi"]
+[gd_resource type="Resource" script_class="SpellList" format=3 uid="uid://cbhk4h0s02lqi"]
 
 [ext_resource type="Script" uid="uid://bvf7fcwx0rnl6" path="res://resources/custom_resources/spell_lists/spell_list.gd" id="1_gco8t"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="2_4wmne"]

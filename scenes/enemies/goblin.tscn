@@ -1,11 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://bqhfc41qljsaj"]
+[gd_scene format=3 uid="uid://bqhfc41qljsaj"]
 
 [ext_resource type="PackedScene" uid="uid://ikceabt3cia7" path="res://scenes/enemies/enemy.tscn" id="1_4iuym"]
 [ext_resource type="Script" uid="uid://scypyuxi2nq6" path="res://scripts/enemies/enemy.gd" id="2_d14gj"]
 [ext_resource type="Resource" uid="uid://d1hr3bvwb8vxc" path="res://resources/custom_resources/enemies/goblin.tres" id="3_eo62g"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=1060666764]
 
-[node name="Enemy" parent="." instance=ExtResource("1_4iuym")]
+[node name="Enemy" parent="." unique_id=543522836 instance=ExtResource("1_4iuym")]
 script = ExtResource("2_d14gj")
 enemy_stats = ExtResource("3_eo62g")

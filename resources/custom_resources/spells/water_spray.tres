@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://ceto68bs16msk"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://ceto68bs16msk"]
 
 [ext_resource type="Resource" uid="uid://jhn8bk24icf6" path="res://resources/custom_resources/conditions/damp.tres" id="1_wc4e0"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="2_o7ndg"]
@@ -11,7 +11,6 @@
 script = ExtResource("2_o7ndg")
 spell_script = ExtResource("7_nc2vf")
 damage_type = ExtResource("2_yjqiy")
-spell_damage = 0.0
 cooldown = 0.1
 mana_cost = 2
 icon = ExtResource("3_yjqiy")

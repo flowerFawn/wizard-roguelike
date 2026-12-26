@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ParticleEmitterSettings" load_steps=4 format=3 uid="uid://bs0mcv58c6y3v"]
+[gd_resource type="Resource" script_class="ParticleEmitterSettings" format=3 uid="uid://bs0mcv58c6y3v"]
 
 [ext_resource type="Material" uid="uid://bn7w6qmmqj2ty" path="res://resources/godot_resources/particle_processes/on_fire.tres" id="1_18uxd"]
 [ext_resource type="Script" uid="uid://bu448cbrpdhlu" path="res://resources/custom_resources/particle_emitters/particle_emitter_settings.gd" id="1_k8tmh"]
@@ -9,6 +9,5 @@ script = ExtResource("1_k8tmh")
 particle_process_material = ExtResource("1_18uxd")
 particle_texture = ExtResource("2_18uxd")
 amount = 2
-lifetime = 1.0
 local_coords = true
 metadata/_custom_type_script = "uid://bu448cbrpdhlu"

@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="SpellList" load_steps=3 format=3 uid="uid://bqtss33n2lm88"]
+[gd_resource type="Resource" script_class="SpellList" format=3 uid="uid://bqtss33n2lm88"]
 
 [ext_resource type="Script" uid="uid://bvf7fcwx0rnl6" path="res://resources/custom_resources/spell_lists/spell_list.gd" id="1_46aq0"]
 [ext_resource type="Script" uid="uid://cyr54n3v8xvil" path="res://resources/custom_resources/spells/spell.gd" id="2_ao2w2"]
 
 [resource]
 script = ExtResource("1_46aq0")
-spell_list = Array[ExtResource("2_ao2w2")]([])

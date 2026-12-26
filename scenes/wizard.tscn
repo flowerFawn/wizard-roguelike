@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dualtyllo73s1"]
+[gd_scene format=3 uid="uid://dualtyllo73s1"]
 
 [ext_resource type="Script" uid="uid://dcwprw0qd5nq5" path="res://scripts/wizard.gd" id="1_7wmjw"]
 [ext_resource type="Texture2D" uid="uid://cv22jobockxof" path="res://assets/wizard sprites/new wizard maybe.png" id="2_8qlyk"]
@@ -13,60 +13,60 @@ radius = 15.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_8qlyk"]
 radius = 1.0
 
-[node name="Wizard" type="CharacterBody2D" groups=["Wizard"]]
+[node name="Wizard" type="CharacterBody2D" unique_id=1361248859 groups=["Wizard"]]
 collision_layer = 123
 collision_mask = 4
 script = ExtResource("1_7wmjw")
 
-[node name="WizardSprite" type="Sprite2D" parent="."]
+[node name="WizardSprite" type="Sprite2D" parent="." unique_id=1410879084]
 texture = ExtResource("2_8qlyk")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1802117583]
 shape = SubResource("CircleShape2D_1qeyr")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=300401408]
 position_smoothing_enabled = true
 
-[node name="TilemapDetection" type="Area2D" parent="."]
+[node name="TilemapDetection" type="Area2D" parent="." unique_id=129099680]
 collision_layer = 0
 collision_mask = 512
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TilemapDetection"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TilemapDetection" unique_id=809381081]
 shape = SubResource("CircleShape2D_8qlyk")
 
-[node name="Spells" type="Node2D" parent="."]
+[node name="Spells" type="Node2D" parent="." unique_id=1768570822]
 script = ExtResource("3_xigks")
 
-[node name="Spell1" type="Node2D" parent="Spells"]
+[node name="Spell1" type="Node2D" parent="Spells" unique_id=556003078]
 script = ExtResource("4_3gmvh")
 equipped_spell = ExtResource("5_ts7fc")
 
-[node name="SpellScript" type="Node2D" parent="Spells/Spell1"]
+[node name="SpellScript" type="Node2D" parent="Spells/Spell1" unique_id=49134438]
 
-[node name="Spell2" type="Node2D" parent="Spells"]
+[node name="Spell2" type="Node2D" parent="Spells" unique_id=781834677]
 script = ExtResource("4_3gmvh")
 equipped_spell = ExtResource("5_mxqvq")
 
-[node name="SpellScript" type="Node2D" parent="Spells/Spell2"]
+[node name="SpellScript" type="Node2D" parent="Spells/Spell2" unique_id=2013035254]
 
-[node name="Spell3" type="Node2D" parent="Spells"]
+[node name="Spell3" type="Node2D" parent="Spells" unique_id=196218182]
 script = ExtResource("4_3gmvh")
 equipped_spell = ExtResource("5_ts7fc")
 
-[node name="SpellScript" type="Node2D" parent="Spells/Spell3"]
+[node name="SpellScript" type="Node2D" parent="Spells/Spell3" unique_id=809254524]
 
-[node name="Spell4" type="Node2D" parent="Spells"]
+[node name="Spell4" type="Node2D" parent="Spells" unique_id=17195225]
 script = ExtResource("4_3gmvh")
 equipped_spell = ExtResource("5_ts7fc")
 
-[node name="SpellScript" type="Node2D" parent="Spells/Spell4"]
+[node name="SpellScript" type="Node2D" parent="Spells/Spell4" unique_id=2124458308]
 
-[node name="Spell5" type="Node2D" parent="Spells"]
+[node name="Spell5" type="Node2D" parent="Spells" unique_id=585026182]
 script = ExtResource("4_3gmvh")
 equipped_spell = ExtResource("5_ts7fc")
 
-[node name="SpellScript" type="Node2D" parent="Spells/Spell5"]
+[node name="SpellScript" type="Node2D" parent="Spells/Spell5" unique_id=1426015941]
 
-[node name="ManaWaitTime" type="Timer" parent="."]
+[node name="ManaWaitTime" type="Timer" parent="." unique_id=405647015]
 wait_time = 0.5
 one_shot = true

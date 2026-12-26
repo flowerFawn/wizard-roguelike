@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://yclsmn5xj33w"]
+[gd_scene format=3 uid="uid://yclsmn5xj33w"]
 
 [ext_resource type="PackedScene" uid="uid://dualtyllo73s1" path="res://scenes/wizard.tscn" id="1_lrm0n"]
 [ext_resource type="PackedScene" uid="uid://ce5y0d4i3kas4" path="res://scenes/enemies/dummy.tscn" id="2_bqm11"]
@@ -7,28 +7,28 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ounrc"]
 size = Vector2(181, 152)
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=437437323]
 
-[node name="Wizard" parent="." instance=ExtResource("1_lrm0n")]
+[node name="Wizard" parent="." unique_id=201740704 instance=ExtResource("1_lrm0n")]
 collision_mask = 0
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=498880936]
 offset_left = -23.0
 offset_top = -18.0
 offset_right = 17.0
 offset_bottom = 22.0
 
-[node name="Projectiles" type="Node2D" parent="."]
+[node name="Projectiles" type="Node2D" parent="." unique_id=1952111239]
 
-[node name="Dummy" parent="." instance=ExtResource("2_bqm11")]
+[node name="Dummy" parent="." unique_id=2075037448 instance=ExtResource("2_bqm11")]
 position = Vector2(188, 85)
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=234347244]
 position = Vector2(-160, 64)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("3_n3hyh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1293300490]
 position = Vector2(-80.5, 66)
 shape = SubResource("RectangleShape2D_ounrc")

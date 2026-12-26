@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ProjectileStats" load_steps=4 format=3 uid="uid://cwhyf22hb2np5"]
+[gd_resource type="Resource" script_class="ProjectileStats" format=3 uid="uid://cwhyf22hb2np5"]
 
 [ext_resource type="Script" uid="uid://d30v81tx0xie" path="res://scripts/projectile_scripts/basic_bolt.gd" id="1_0i3go"]
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_pq7k3"]
@@ -7,16 +7,3 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_pwqn2")
-speed = 0.0
-pierce = 0
-speed_gain = 0.0
-inaccuracy = 0
-decay_distance = 0
-decay_time = 0
-projectile_script = ExtResource("1_0i3go")
-impact = 0.0
-damage = 0.0
-change_damage_based_on_speed = true
-damage_type = ExtResource("1_pq7k3")
-targeted_groups = Array[String]([])
-hitbox_radius = 0

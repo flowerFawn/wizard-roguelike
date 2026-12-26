@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="FireDamage" load_steps=2 format=3 uid="uid://cgd6o4bkpmr33"]
+[gd_resource type="Resource" script_class="FireDamage" format=3 uid="uid://cgd6o4bkpmr33"]
 
 [ext_resource type="Script" uid="uid://ctgjnr67cx8eo" path="res://resources/custom_resources/damage_types/fire_damage.gd" id="1_8cbe6"]
 

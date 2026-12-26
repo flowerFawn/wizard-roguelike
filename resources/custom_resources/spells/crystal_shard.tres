@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Spell" load_steps=7 format=3 uid="uid://c6jhns5slejrh"]
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://c6jhns5slejrh"]
 
 [ext_resource type="Texture2D" uid="uid://bb54dlahby8sm" path="res://assets/ui/spell_icons/crystal_shard_icon.png" id="1_ejabi"]
 [ext_resource type="Resource" uid="uid://bh32esc1jh15" path="res://resources/custom_resources/damage_types/physical_damage.tres" id="1_ul68j"]
@@ -10,18 +10,12 @@
 [resource]
 script = ExtResource("3_217ho")
 spell_script = ExtResource("4_xrsuo")
-damage_type = ExtResource("1_ul68j")
-spell_damage = 0.0
 cooldown = 0.05
 mana_cost = 1
 icon = ExtResource("1_ejabi")
-applies_condition = false
-timed_condition = false
-condition_time = 0.0
 projectile = ExtResource("1_ympc8")
 projectile_stats = ExtResource("2_so0we")
 particle_emitter_settings = Dictionary[String, float]({
 "amount": 8.0,
 "lifetime": 1.0
 })
-spray_area = Vector2(0, 0)

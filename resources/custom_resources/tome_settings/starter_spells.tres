@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="TomeSettings" load_steps=3 format=3 uid="uid://382o51rk2dt6"]
+[gd_resource type="Resource" script_class="TomeSettings" format=3 uid="uid://382o51rk2dt6"]
 
 [ext_resource type="Script" uid="uid://cqaul5kkrsn4x" path="res://resources/custom_resources/tome_settings/tome_settings.gd" id="1_8ie7k"]
 [ext_resource type="Resource" uid="uid://cbhk4h0s02lqi" path="res://resources/custom_resources/spell_lists/starter_spells.tres" id="2_kxoc1"]
@@ -7,6 +7,4 @@
 script = ExtResource("1_8ie7k")
 spell_list = ExtResource("2_kxoc1")
 gambling_tome = false
-option_count = 3
-single_spell_takeable = true
 metadata/_custom_type_script = "uid://cqaul5kkrsn4x"

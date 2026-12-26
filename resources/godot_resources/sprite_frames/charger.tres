@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=2 format=3 uid="uid://d1qgejjsy8av3"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://d1qgejjsy8av3"]
 
 [ext_resource type="Texture2D" uid="uid://r4ecpscq12gy" path="res://assets/enemy_sprites/goblin_hog.png" id="1_f2gvl"]
 
@@ -8,7 +8,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_f2gvl")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 5.0
 }]

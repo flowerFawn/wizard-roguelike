@@ -1,16 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://bf1ejv7kyrs05"]
+[gd_scene format=3 uid="uid://bf1ejv7kyrs05"]
 
 [ext_resource type="Texture2D" uid="uid://hei1gchysnk3" path="res://assets/doodads/explosive_barrel.png" id="1_xu6ls"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dio2m"]
 resource_local_to_scene = true
 
-[node name="Doodad" type="StaticBody2D" groups=["Doodad"]]
+[node name="Doodad" type="StaticBody2D" unique_id=511872084 groups=["Doodad"]]
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=189299607]
 texture = ExtResource("1_xu6ls")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1269398684]
 shape = SubResource("CircleShape2D_dio2m")

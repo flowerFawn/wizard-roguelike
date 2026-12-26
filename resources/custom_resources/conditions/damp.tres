@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Condition" load_steps=3 format=3 uid="uid://jhn8bk24icf6"]
+[gd_resource type="Resource" script_class="Condition" format=3 uid="uid://jhn8bk24icf6"]
 
 [ext_resource type="Script" uid="uid://cliaw8ft2k45w" path="res://resources/custom_resources/conditions/base_condition.gd" id="1_fp2fv"]
 [ext_resource type="Resource" uid="uid://bh4t6irg8ypip" path="res://resources/custom_resources/particle_emitters/wet.tres" id="1_vyec4"]
@@ -7,6 +7,5 @@
 script = ExtResource("1_fp2fv")
 tags = Array[StringName]([&"Wet"])
 unique_condition_name = &"Damp"
-colour_shift = Color(0, 0, 0, 0)
 applied_particles = ExtResource("1_vyec4")
 metadata/_custom_type_script = "uid://cliaw8ft2k45w"

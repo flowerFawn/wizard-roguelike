@@ -1,4 +1,4 @@
-[gd_resource type="ParticleProcessMaterial" load_steps=3 format=3 uid="uid://cqwhj5ikvtk1t"]
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://cqwhj5ikvtk1t"]
 
 [sub_resource type="Curve" id="Curve_6ntkr"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.701613, 0.94382), 0.0, 0.0, 0, 0, Vector2(0.887097, 0.617978), -0.870786, -0.870786, 0, 0, Vector2(1, 0.202247), 0.0, 0.0, 0, 0]

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ParticleEmitterSettings" load_steps=4 format=3 uid="uid://ck4o37ner2xia"]
+[gd_resource type="Resource" script_class="ParticleEmitterSettings" format=3 uid="uid://ck4o37ner2xia"]
 
 [ext_resource type="Script" uid="uid://bu448cbrpdhlu" path="res://resources/custom_resources/particle_emitters/particle_emitter_settings.gd" id="1_d03d1"]
 [ext_resource type="Material" uid="uid://caid2efvap3su" path="res://resources/godot_resources/particle_processes/acid_spray.tres" id="1_lvc7e"]
